@@ -1,6 +1,6 @@
 # Nuxt
 
-<PackagesReference :packages="[{ name: 'nuxt', version: '4.6.2' }, { name: 'vue', version: '3.5.44' }, { name: 'vue-router', version: '5.4.0' }]" />
+<PackagesReference :packages="[{ name: 'nuxt', version: '4.7.1' }, { name: 'vue', version: '3.5.46' }, { name: 'vue-router', version: '5.6.1' }]" />
 
 The goal of Nuxt Ignis is to bring [Nuxt framework](https://nuxt.com/) into your apps.
 

@@ -6,18 +6,18 @@ This section contains the full list of NPM packages included in Nuxt Ignis. More
 
 | Package | Version | Detail | Description |
 | --- | :---: | :---: | :-- |
-| `nuxt` | `4.6.2` | [👁️‍🗨️](/3-10-features-nuxt.html) | Underlying Nuxt application itself |
-| `vue` | `3.5.44` | [👁️‍🗨️](/3-10-features-nuxt.html)  | Explicit devDependency to align with Nuxt defaults and also due to [Netlify behavior](https://github.com/nuxt/nuxt/discussions/30187) |
-| `vue-router` | `5.4.0` | [👁️‍🗨️](/3-10-features-nuxt.html)  | Explicit devDependency to align with Nuxt defaults and also due to [Netlify behavior](https://github.com/nuxt/nuxt/discussions/30187) |
-| `vue-tsc` | `3.3.13` | [👁️‍🗨️](/3-9-features-devex.html#vue-language-tools) | Vue-aware typechecking tool (zero runtime dependency) |
-| `vue-component-meta` | `3.3.13` | [👁️‍🗨️](/3-9-features-devex.html#vue-language-tools) | Helpers for extracting metadata from components (zero runtime dependency if not explicitly used) |
+| `nuxt` | `4.7.1` | [👁️‍🗨️](/3-10-features-nuxt.html) | Underlying Nuxt application itself |
+| `vue` | `3.5.46` | [👁️‍🗨️](/3-10-features-nuxt.html)  | Explicit devDependency to align with Nuxt defaults and also due to [Netlify behavior](https://github.com/nuxt/nuxt/discussions/30187) |
+| `vue-router` | `5.6.1` | [👁️‍🗨️](/3-10-features-nuxt.html)  | Explicit devDependency to align with Nuxt defaults and also due to [Netlify behavior](https://github.com/nuxt/nuxt/discussions/30187) |
+| `vue-tsc` | `3.3.14` | [👁️‍🗨️](/3-9-features-devex.html#vue-language-tools) | Vue-aware typechecking tool (zero runtime dependency) |
+| `vue-component-meta` | `3.3.14` | [👁️‍🗨️](/3-9-features-devex.html#vue-language-tools) | Helpers for extracting metadata from components (zero runtime dependency if not explicitly used) |
 | `vue-vue-component-type-helpers` | `3.3.13` | [👁️‍🗨️](/3-9-features-devex.html#vue-language-tools) | Helpers for extracting types from components (zero runtime dependency, only type definitions) |
 | `typescript` | `6.0.3` | [👁️‍🗨️](/3-9-features-devex.html#eslint) | Explicit dependency included to ensure correct `eslint` functionality |
 | `defu` | `6.1.7` | [👁️‍🗨️](/2-1-configuration.html#defu-merge) | Used for merging user configurations with defaults |
 | `date-fns` | `4.4.0` | [👁️‍🗨️](/3-9-features-devex.html#logging) | Used to get timestamps in readable format |
 | `consola` | `3.4.2` | [👁️‍🗨️](/3-9-features-devex.html#logging) | Improved centralized logging solution |
-| `nuxt-spec` | `0.4.0` | [👁️‍🗨️](/5-1-contributing.html#testing) | Experimental aggregated testing solution (`vitest` && `playwright` && Nuxt/Vue test utils) |
-| `elrh-cosca` | `0.4.3` | [👁️‍🗨️](/3-9-features-devex.html#cli-tools) | Experimental library for code-scaffolding Node scripts |
+| `nuxt-spec` | `0.4.3` | [👁️‍🗨️](/5-1-contributing.html#testing) | Experimental aggregated testing solution (`vitest` && `playwright` && Nuxt/Vue test utils) |
+| `elrh-cosca` | `0.6.0` | [👁️‍🗨️](/3-9-features-devex.html#cli-tools) | Experimental library for code-scaffolding Node scripts |
 | `cross-env` | `10.1.0` | [👁️‍🗨️](/3-9-features-devex.html#cross-env) | Used in development to set .env variables in Node scripts |
 
 ## Packages of default features
@@ -25,13 +25,13 @@ This section contains the full list of NPM packages included in Nuxt Ignis. More
 | Package | Version | Detail | Description |
 | --- | :---: | :---: | :-- |
 | `@nuxt/eslint` | `1.17.0` | [👁️‍🗨️](/3-9-features-devex.html#eslint) | Official module for code linting via `eslint` |
-| `@nuxt/fonts` | `1.0.1` | [👁️‍🗨️](/3-8-features-performance.html#nuxt-fonts) | Official module for working with web fonts |
-| `@nuxt/image` | `2.2.0` | [👁️‍🗨️](/3-8-features-performance.html#nuxt-image) | Official module for optimizing images |
-| `@nuxt/scripts` | `1.3.12` | [👁️‍🗨️](/3-8-features-performance.html#nuxt-scripts) | Official module for integrating 3rd party scripts |
-| `nuxt-security` | `2.6.0` | [👁️‍🗨️](/3-9-features-devex.html#nuxt-security) | Module for establishing best security practices |
-| `nuxt-auth-utils` | `0.5.32` | [👁️‍🗨️](/3-7-features-utils.html#nuxt-auth-utils) | Module for easier authentication |
-| `@vueuse/core` | `15.0.0` | [👁️‍🗨️](/3-7-features-utils.html#vueuse) | Collection of handy Vue utility functions |
-| `@vueuse/nuxt` | `15.0.0` | [👁️‍🗨️](/3-7-features-utils.html#vueuse) | Nuxt connector for `VueUse` |
+| `@nuxt/fonts` | `1.2.2` | [👁️‍🗨️](/3-8-features-performance.html#nuxt-fonts) | Official module for working with web fonts |
+| `@nuxt/image` | `2.2.1` | [👁️‍🗨️](/3-8-features-performance.html#nuxt-image) | Official module for optimizing images |
+| `@nuxt/scripts` | `1.3.15` | [👁️‍🗨️](/3-8-features-performance.html#nuxt-scripts) | Official module for integrating 3rd party scripts |
+| `nuxt-security` | `2.7.0` | [👁️‍🗨️](/3-9-features-devex.html#nuxt-security) | Module for establishing best security practices |
+| `nuxt-auth-utils` | `0.6.2` | [👁️‍🗨️](/3-7-features-utils.html#nuxt-auth-utils) | Module for easier authentication |
+| `@vueuse/core` | `15.1.0` | [👁️‍🗨️](/3-7-features-utils.html#vueuse) | Collection of handy Vue utility functions |
+| `@vueuse/nuxt` | `15.1.0` | [👁️‍🗨️](/3-7-features-utils.html#vueuse) | Nuxt connector for `VueUse` |
 | `pinia` | `4.1.0` | [👁️‍🗨️](/3-8-features-performance.html#pinia) | Current ecosystem standard for state management |
 | `@pinia/nuxt` | `1.0.3` | [👁️‍🗨️](/3-8-features-performance.html#pinia) | Nuxt connector for `pinia` |
 
@@ -39,20 +39,20 @@ This section contains the full list of NPM packages included in Nuxt Ignis. More
 
 | Package | Version | Detail | Description |
 | --- | :---: | :---: | :-- |
-| `@nuxt/ui` | `4.12.0` | [👁️‍🗨️](/3-2-features-ui.html#nuxt-ui) | Official open-source UI library for Nuxt |
+| `@nuxt/ui` | `4.13.1` | [👁️‍🗨️](/3-2-features-ui.html#nuxt-ui) | Official open-source UI library for Nuxt |
 | `@nuxtjs/tailwindcss` | `6.14.0` | [👁️‍🗨️](/3-2-features-ui.html#tailwind-css) | Connector module for `Tailwind CSS` (**TEMP DISABLED**) |
 | `@tailwindcss` | `4.3.3` | [👁️‍🗨️](/3-2-features-ui.html#tailwind-css) | Base module for `Tailwind CSS` (**TEMP WORKAROUND**) |
-| `@tailwindcss/vite` | `4.3.3` | [👁️‍🗨️](/3-2-features-ui.html#tailwind-css) | Vite connector for `Tailwind CSS` (**TEMP WORKAROUND**) |
-| `nuxt-neon` | `0.9.0` | [👁️‍🗨️](/3-3-features-db.html#neon) | Connector module for `Neon` database |
+| `@tailwindcss/vite` | `4.3.5` | [👁️‍🗨️](/3-2-features-ui.html#tailwind-css) | Vite connector for `Tailwind CSS` (**TEMP WORKAROUND**) |
+| `nuxt-neon` | `0.9.1` | [👁️‍🗨️](/3-3-features-db.html#neon) | Connector module for `Neon` database |
 | `@nuxtjs/supabase` | `2.1.0` | [👁️‍🗨️](/3-3-features-db.html#supabase) | Connector module for `Supabase` database |
 | `@vueform/nuxt` | `1.31.0` | [👁️‍🗨️](/3-4-features-forms.html#vueform) | Connector module for `Vueform` form builder |
 | `@vueform/vueform` | `1.13.13` | [👁️‍🗨️](/3-4-features-forms.html#vueform) | Core library for `Vueform` form builder |
-| `@formkit/nuxt` | `2.1.2` | [👁️‍🗨️](/3-4-features-forms.html#formkit) | Connector module for `FormKit` form builder |
-| `@nuxt/content` | `3.16.2` | [👁️‍🗨️](/3-6-features-content.html#nuxt-content) | Official module for displaying `.md` content |
-| `@nuxtjs/i18n` | `10.6.0` | [👁️‍🗨️](/3-6-features-content.html#i18n) | Module for adding `i18n` internationalization into apps |
-| `@nuxtjs/seo` | `6.0.1` | [👁️‍🗨️](/3-7-features-utils.html#nuxt-seo) | Official module for easier SEO configuration |
-| `@stefanobartoletti/nuxt-social-share` | `3.3.0` | [👁️‍🗨️](/3-7-features-utils.html#nuxt-social-share) | Module for simple sharing to social networks |
-| `magic-regexp` | `0.11.2` | [👁️‍🗨️](/3-7-features-utils.html#magic-regexp) | Library for easier working with regular expressions |
+| `@formkit/nuxt` | `2.10.0` | [👁️‍🗨️](/3-4-features-forms.html#formkit) | Connector module for `FormKit` form builder |
+| `@nuxt/content` | `3.17.0` | [👁️‍🗨️](/3-6-features-content.html#nuxt-content) | Official module for displaying `.md` content |
+| `@nuxtjs/i18n` | `10.7.0` | [👁️‍🗨️](/3-6-features-content.html#i18n) | Module for adding `i18n` internationalization into apps |
+| `@nuxtjs/seo` | `6.1.0` | [👁️‍🗨️](/3-7-features-utils.html#nuxt-seo) | Official module for easier SEO configuration |
+| `@stefanobartoletti/nuxt-social-share` | `3.3.2` | [👁️‍🗨️](/3-7-features-utils.html#nuxt-social-share) | Module for simple sharing to social networks |
+| `magic-regexp` | `0.11.3` | [👁️‍🗨️](/3-7-features-utils.html#magic-regexp) | Library for easier working with regular expressions |
 | `nuxt-charts` | `2.2.3` | [👁️‍🗨️](/3-2-features-ui.html#nuxt-charts) | Library for easier working with charts |
 
 ## Packages of optional features

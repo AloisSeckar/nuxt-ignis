@@ -94,7 +94,7 @@ If you don't want to rely on the default behavior, you can disable those handler
 
 ## Testing
 
-<PackagesReference :packages="[{ name: 'nuxt-spec', version: '0.4.0' }]" />
+<PackagesReference :packages="[{ name: 'nuxt-spec', version: '0.4.3' }]" />
 
 Nuxt Ignis embraces [Vitest](https://vitest.dev/) as its test runner library. More specifically, it uses proprietary **Nuxt Spec** package that provides a base layer for testing Nuxt modules and applications united under single dependency. With that you have out-of-the-box access to:
 
@@ -140,7 +140,7 @@ Read more in the project [DOCUMENTATION](https://nuxt-spec.netlify.app/2-1-confi
 
 ## Nuxt Security
 
-<PackagesReference :packages="[{ name: 'nuxt-security', version: '2.6.0' }]" />
+<PackagesReference :packages="[{ name: 'nuxt-security', version: '2.7.0' }]" />
 
 Nuxt Ignis includes [`nuxt-security` module](https://nuxt-security.vercel.app/) by default to help you establish best security practices in your Nuxt application. It provides a set of security headers and other features to protect your app from common vulnerabilities.
 
@@ -165,7 +165,7 @@ export default defineNuxtConfig({
 
 ## Vue Language Tools
 
-<PackagesReference :packages="[{ name: 'vue-tsc', version: '3.3.13' }, { name: 'vue-component-meta', version: '3.3.13' }, { name: 'vue-component-type-helpers', version: '3.3.13' }]" />
+<PackagesReference :packages="[{ name: 'vue-tsc', version: '3.3.14' }, { name: 'vue-component-meta', version: '3.3.14' }, { name: 'vue-component-type-helpers', version: '3.3.14' }]" />
 
 Following pacakges are automatically made available:
 
@@ -177,7 +177,7 @@ As of now, this cannot be configured. But unless some of the functions from `vue
 
 ## CLI tools
 
-<PackagesReference :packages="[{ name: 'elrh-cosca', version: '0.4.3' }]" />
+<PackagesReference :packages="[{ name: 'elrh-cosca', version: '0.6.0' }]" />
 
 Using experimental [elrh-cosca](https://github.com/AloisSeckar/elrh-cosca) library, Nuxt Ignis provides couple of CLI tools to help you set up your project:
 

@@ -4,7 +4,7 @@ Following modules helps you with your app performance:
 
 ## Nuxt Fonts
 
-<PackagesReference :packages="[{ name: '@nuxt/fonts', version: '1.0.1' }]" />
+<PackagesReference :packages="[{ name: '@nuxt/fonts', version: '1.2.2' }]" />
 
 [Nuxt Fonts](https://fonts.nuxt.com/) is an official module for working with web fonts. It allows you to easily integrate and optimize web fonts.
 
@@ -27,7 +27,7 @@ export default defineNuxtConfig({
 
 ## Nuxt Image
 
-<PackagesReference :packages="[{ name: '@nuxt/image', version: '2.2.0' }]" />
+<PackagesReference :packages="[{ name: '@nuxt/image', version: '2.2.1' }]" />
 
 [Nuxt Image](https://image.nuxt.com/) is an official module for working with images. Resize and transform your images using built-in optimizer or your favorite images CDN.
 
@@ -56,7 +56,7 @@ Keep in mind that with the default `ipx` provider, [sharp](https://sharp.pixelpl
 
 ## Nuxt Scripts
 
-<PackagesReference :packages="[{ name: '@nuxt/scripts', version: '1.3.12' }]" />
+<PackagesReference :packages="[{ name: '@nuxt/scripts', version: '1.3.15' }]" />
 
 [Nuxt Scripts](https://scripts.nuxt.com/) is an official module for working with scripts. It lets you load third-party scripts with better performance, privacy, security and DX. It includes many popular third-parties out of the box.
 

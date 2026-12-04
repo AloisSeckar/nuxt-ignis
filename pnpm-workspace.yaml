@@ -19,7 +19,7 @@ peerDependencyRules:
     focus-trap: '8'
 
 catalog:
-  '@formkit/nuxt': 2.1.2
+  '@formkit/nuxt': 2.10.0
   '@maas/vue-equipment': 1.0.0-beta.88
   '@nuxt-ignis/content': 0.2.0
   '@nuxt-ignis/db': 0.2.0
@@ -28,61 +28,61 @@ catalog:
   '@nuxt-ignis/ui': 0.2.0
   '@nuxt-ignis/utils': 0.2.0
   '@nuxt-ignis/validation': 0.2.0
-  '@nuxt/content': 3.16.2
+  '@nuxt/content': 3.17.0
   '@nuxt/devtools': ^4.0.0-alpha.20
   '@nuxt/eslint': 1.17.0
   '@nuxt/eslint-config': 1.17.0
-  '@nuxt/fonts': 1.0.1
-  '@nuxt/image': 2.2.0
-  '@nuxt/kit': 4.6.2
-  '@nuxt/module-builder': ^1.0.3
-  '@nuxt/schema': 4.6.2
-  '@nuxt/scripts': 1.3.12
-  '@nuxt/test-utils': ^4.3.4
-  '@nuxt/ui': 4.12.0
-  '@nuxtjs/i18n': 10.6.0
+  '@nuxt/fonts': 1.2.2
+  '@nuxt/image': 2.2.1
+  '@nuxt/kit': 4.7.1
+  '@nuxt/module-builder': ^1.0.4
+  '@nuxt/schema': 4.7.1
+  '@nuxt/scripts': 1.3.15
+  '@nuxt/test-utils': ^4.4.0
+  '@nuxt/ui': 4.13.1
+  '@nuxtjs/i18n': 10.7.0
   '@nuxtjs/tailwindcss': 6.14.0
-  '@nuxtjs/seo': 6.0.1
+  '@nuxtjs/seo': 6.1.0
   '@nuxtjs/supabase': 2.1.0
   '@pinia/nuxt': 1.0.3
-  '@stefanobartoletti/nuxt-social-share': 3.3.0
-  '@tailwindcss/vite': 4.3.3
-  '@types/node': ^26.6.5
+  '@stefanobartoletti/nuxt-social-share': 3.3.2
+  '@tailwindcss/vite': 4.3.5
+  '@types/node': ^26.6.11
   '@vueform/nuxt': 1.31.0
   '@vueform/vueform': 1.13.13
-  '@vueuse/core': 15.0.0
-  '@vueuse/nuxt': 15.0.0
+  '@vueuse/core': 15.1.0
+  '@vueuse/nuxt': 15.1.0
   'changelogen': ^0.6.2
   'consola': 3.4.2
   'cross-env': ^10.1.0
   'date-fns': 4.4.0
   'defu': 6.1.7
-  'elrh-cosca': 0.4.3
+  'elrh-cosca': 0.6.0
   'elrh-pslo': 1.1.6
-  'eslint': ^10.13.0
-  'magic-regexp': 0.11.2
-  'nuxt': 4.6.2
-  'nuxt-auth-utils': 0.5.32
+  'eslint': ^10.16.0
+  'magic-regexp': 0.11.3
+  'nuxt': 4.7.1
+  'nuxt-auth-utils': 0.6.2
   'nuxt-charts': 2.2.3
-  'nuxt-neon': 0.9.0
-  'nuxt-security': 2.6.0
-  'nuxt-spec': 0.4.0
+  'nuxt-neon': 0.9.1
+  'nuxt-security': 2.7.0
+  'nuxt-spec': 0.4.3
   'open-props': 1.7.23
-  'oxc-minify': ^0.154.0
+  'oxc-minify': ^0.161.0
   'pinia': 4.1.0
   'postcss-jit-props': 1.0.16
-  'semver': ^7.8.5
-  'tailwindcss': 4.3.3
+  'semver': ^7.8.6
+  'tailwindcss': 4.3.5
   'typescript': 6.0.3
   'valibot': 1.5.0
-  'vitepress': ^2.0.0-alpha.20
-  'vitepress-plugin-group-icons': ^1.8.1
-  'vitest': ^5.0.5
-  'vue': 3.5.44
-  'vue-component-meta': '3.3.13'
-  'vue-component-type-helpers': '3.3.13'
-  'vue-router': 5.4.0
-  'vue-tsc': 3.3.13
+  'vitepress': ^2.0.0-alpha.21
+  'vitepress-plugin-group-icons': ^1.8.2
+  'vitest': ^5.1.2
+  'vue': 3.5.46
+  'vue-component-meta': '3.3.14'
+  'vue-component-type-helpers': '3.3.14'
+  'vue-router': 5.6.1
+  'vue-tsc': 3.3.14
   'zod': 4.6.7
 
 trustPolicy: no-downgrade
@@ -100,12 +100,22 @@ minimumReleaseAgeExclude:
   - '@nuxt-ignis/validation'
   # exclusions for trusted Vue/Nuxt packages
   # and manually checked one-time exceptions
-  # build 2026-10-22
-  - '@nuxt/image@2.2.0'
-  - 'nuxt-spec@0.4.0'
-  - '@nuxt/devtools-assets@4.0.0-beta.7'
-  - '@nuxt/devtools-kit@4.0.0-beta.7'
-  - '@nuxt/devtools@4.0.0-beta.7'
+  # build 2026-12-04
+  - 'nuxt-spec@0.4.3'
+  - 'vue@3.5.47'
+  - 'vue-router@5.6.1'
+  - '@vitejs/plugin-vue@6.1.1'
+  - '@vue/compiler-core@3.5.47'
+  - '@vue/compiler-dom@3.5.47'
+  - '@vue/compiler-sfc@3.5.47'
+  - '@vue/compiler-ssr@3.5.47'
+  - '@vue/reactivity@3.5.47'
+  - '@vue/runtime-core@3.5.47'
+  - '@vue/runtime-dom@3.5.47'
+  - '@vue/server-renderer@3.5.47'
+  - '@vue/shared@3.5.47'
+  - playwright-core@1.65.2
+  - playwright@1.65.2
 
 allowBuilds:
   # allows node-gyp build of associated native binaries from local sources
@@ -132,7 +142,7 @@ allowBuilds:
 
 overrides:
   # Vite v8
-  vite: ^8.3.0
+  vite: ^8.4.0
   # TypeScript v6
   typescript: ^6.0.0
   # suspicious v4 comming from @formkit/nuxt@2.1.2
@@ -141,6 +151,14 @@ overrides:
   semver: ^7.7.0
   # suspicious v6 comming from nuxt-neon@0.9.0 (via @neondatabase/serverless@1.0.2)
   undici-types: ^8.0.0
+  # security bump (2026-12-04)
+  esbuild@>=0.27.3 <0.28.1: ^0.28.1
+  glob@>=13.0.5 <=14.0.5: ^14.0.6
+  minimatch@>=7.0.0 <11.0.1: ^11.0.1
+  minimatch@>=7.4.0 <=11.0.7: ^11.0.8
+  tar@<8.0.2: ^8.0.2
+  ws@>=8.0.0 <8.23.0: ^8.23.0
+  zod@<4.6.6: ^4.6.6
 
 verifyDepsBeforeRun: error
 
