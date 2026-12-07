@@ -145,6 +145,8 @@ overrides:
   vite: ^8.4.0
   # TypeScript v6
   typescript: ^6.0.0
+  # @nuxtjs/sitemap require v7 in @nuxt/seo module bundle
+  '@nuxtjs/robots': ^7.0.0
   # suspicious v4 comming from @formkit/nuxt@2.1.2
   chokidar: ^5.0.0
   # suspicious v6 comming from nuxt-security@2.6.0
