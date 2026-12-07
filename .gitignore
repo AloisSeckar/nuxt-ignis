@@ -24,3 +24,6 @@ _nuxt-config.json
 
 # nuxt-spec test files
 __current__
+
+# nuxt-spec HTML test reports folder
+__reports__
