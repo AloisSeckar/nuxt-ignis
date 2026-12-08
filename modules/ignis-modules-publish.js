@@ -124,12 +124,45 @@ function sleep(ms) {
 
 (async () => {
   await sleep(10000);
+})();
 
+// Returns false when the registry does not serve the new versions yet; other failures throw
+function tryInstallCore() {
+  try {
+    const output = execSync('pnpm install', {
+      cwd: join(ROOT_DIR, 'core'),
+      stdio: 'pipe',
+      encoding: 'utf8',
+    });
+    process.stdout.write(output);
+    return true;
+  } catch (error) {
+    const output = `${error.message}${error.stdout ?? ''}${error.stderr ?? ''}`;
+    if (output.includes('No matching version found for @nuxt-ignis')) {
+      process.stderr.write('Requested @nuxt-ignis module(s) not available yet');
+      return false;
+    } else {
+      process.stderr.write(output);
+      throw error;
+    }
+  }
+}
+
+const MAX_RETRIES = 10;
+
+(async () => {
   console.log('');
   console.log('=== Running pnpm install in /core ===');
   console.log('');
 
-  run('pnpm install', join(ROOT_DIR, 'core'));
+  for (let retry = 0; !tryInstallCore(); retry++) {
+    if (retry === MAX_RETRIES) {
+      console.error(`pnpm install failed after ${MAX_RETRIES} retries:\n NPM registry still missing new @nuxt-ignis modules`);
+      process.exit(1);
+    }
+    console.log(`=== Retry ${retry + 1}/${MAX_RETRIES} in 10s ===`);
+    await sleep(10000);
+  }
 
   const duration = ((performance.now() - startTime) / 1000).toFixed(1);
 
