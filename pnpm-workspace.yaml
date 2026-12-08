@@ -22,7 +22,7 @@ catalog:
   '@formkit/nuxt': 2.10.0
   '@maas/vue-equipment': 1.0.0-beta.88
   '@nuxt-ignis/content': 0.2.1
-  '@nuxt-ignis/db': 0.2.1
+  '@nuxt-ignis/db': 0.2.2
   '@nuxt-ignis/default': 0.2.1
   '@nuxt-ignis/forms': 0.2.1
   '@nuxt-ignis/ui': 0.2.1
@@ -64,7 +64,7 @@ catalog:
   'nuxt': 4.7.1
   'nuxt-auth-utils': 0.6.2
   'nuxt-charts': 2.2.3
-  'nuxt-neon': 0.9.1
+  'nuxt-neon': 0.9.2
   'nuxt-security': 2.7.0
   'nuxt-spec': 0.4.3
   'open-props': 1.7.23
@@ -100,6 +100,8 @@ minimumReleaseAgeExclude:
   - '@nuxt-ignis/validation'
   # exclusions for trusted Vue/Nuxt packages
   # and manually checked one-time exceptions
+  # build 2026-12-08
+  - 'nuxt-neon@0.9.2'
 
 allowBuilds:
   # allows node-gyp build of associated native binaries from local sources
