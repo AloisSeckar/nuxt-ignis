@@ -106,6 +106,12 @@ allowBuilds:
   # add more if needed
   # - package-name: boolean
 
+permissions:
+  # Nuxt Ignis does not allow Nuxt SEO `SKILL.md` to be auto-installed
+  # remove this setting to be prompted upon next `pnpm install`
+  '@nuxtjs/seo':
+    skills: false
+
 ```
 
 <details>

@@ -105,6 +105,13 @@ verifyDepsBeforeRun: error
 # allow iterating over sub-module versions without commit being enforced
 # before the feature is finally settled
 gitChecks: false
+
+# https://pnpm.io/settings/build#permissions
+permissions:
+  # Nuxt Ignis does not allow Nuxt SEO `SKILL.md` to be auto-installed
+  '@nuxtjs/seo':
+    skills: false
+
 ```
 
 ## Testing

@@ -140,6 +140,10 @@ It is **DISCOURAGED** to use the auto-generated secret from development in produ
 
 Rather than reuse the local value, generate a fresh value with `npx nuxt-og-image generate-secret` for your production environment.
 
+### Nuxt SEO skill
+
+By default, `@nuxtjs/seo` offers its own `SKILL.md` that can be set-up during installation if permitted in `pnpm`. For Nuxt Ignis, we decided to disable this feature through `permissions` key of `pnpm-workspace.yaml` (including the shipped default template). If you want to get it installed in your project, change or remove the `skills: false`.
+
 ## Nuxt Auth Utils
 
 <PackagesReference :packages="[{ name: 'nuxt-auth-utils', version: '0.6.2' }]" />

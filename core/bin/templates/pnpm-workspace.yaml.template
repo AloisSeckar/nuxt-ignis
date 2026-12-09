@@ -72,3 +72,10 @@ overrides:
   sharp: ^0.35.3
   shell-quote: ^1.10.0
   tar: ^7.5.22
+
+# https://pnpm.io/settings/build#permissions
+permissions:
+  # Nuxt Ignis does not allow Nuxt SEO `SKILL.md` to be auto-installed
+  # remove this setting to be prompted upon next `pnpm install`
+  '@nuxtjs/seo':
+    skills: false

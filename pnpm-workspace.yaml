@@ -153,3 +153,8 @@ verifyDepsBeforeRun: error
 # allow iterating over sub-module versions without having to commit
 # before the feature is finally settled
 gitChecks: false
+
+permissions:
+  # Nuxt Ignis does not allow Nuxt SEO `SKILL.md` to be auto-installed
+  '@nuxtjs/seo':
+    skills: false
