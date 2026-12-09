@@ -21,13 +21,13 @@ peerDependencyRules:
 catalog:
   '@formkit/nuxt': 2.10.0
   '@maas/vue-equipment': 1.0.0-beta.88
-  '@nuxt-ignis/content': 0.2.1
-  '@nuxt-ignis/db': 0.2.2
-  '@nuxt-ignis/default': 0.2.2
-  '@nuxt-ignis/forms': 0.2.1
-  '@nuxt-ignis/ui': 0.2.2
-  '@nuxt-ignis/utils': 0.2.2
-  '@nuxt-ignis/validation': 0.2.2
+  '@nuxt-ignis/content': 0.3.0
+  '@nuxt-ignis/db': 0.3.0
+  '@nuxt-ignis/default': 0.3.0
+  '@nuxt-ignis/forms': 0.3.0
+  '@nuxt-ignis/ui': 0.3.0
+  '@nuxt-ignis/utils': 0.3.0
+  '@nuxt-ignis/validation': 0.3.0
   '@nuxt/content': 3.17.0
   '@nuxt/devtools': ^4.0.0-alpha.20
   '@nuxt/eslint': 1.17.0
