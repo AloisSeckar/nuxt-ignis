@@ -1,11 +1,13 @@
 export default defineNuxtConfig({
-  modules: ['@nuxt-ignis/forms'],
+  modules: ['../src/module'],
   devtools: { enabled: true },
   compatibilityDate: 'latest',
-  ignisForms: {
-    ignisFormkit: {
-      enabled: true,
-      default: 'en',
+  ignis: {
+    forms: {
+      formkit: {
+        enabled: true,
+        default: 'en',
+      },
     },
   },
 })

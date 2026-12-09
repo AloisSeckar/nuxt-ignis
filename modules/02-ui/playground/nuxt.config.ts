@@ -1,8 +1,10 @@
 export default defineNuxtConfig({
-  modules: ['@nuxt-ignis/ui'],
+  modules: ['../src/module'],
   devtools: { enabled: true },
   compatibilityDate: 'latest',
-  ignisUI: {
-    nuxtUI: true,
+  ignis: {
+    ui: {
+      ui: true,
+    },
   },
 })

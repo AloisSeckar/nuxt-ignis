@@ -6,7 +6,7 @@ import type { Nuxt, PublicRuntimeConfig, RuntimeConfig, NuxtOptions } from 'nuxt
 import type { IgnisContentOptions, NuxtIgnisContentOptions } from './module'
 import type { ModuleOptions as NuxtContentModuleOptions } from '@nuxt/content'
 
-type NuxtContentOptions = NuxtOptions & {
+type NuxtContentOptions = Omit<NuxtOptions, 'content'> & {
   content?: Partial<NuxtContentModuleOptions>
 }
 

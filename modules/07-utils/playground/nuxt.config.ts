@@ -1,11 +1,15 @@
 export default defineNuxtConfig({
-  modules: ['@nuxt-ignis/utils'],
+  modules: ['../src/module'],
   devtools: { enabled: true },
   compatibilityDate: 'latest',
-  ignisUtils: {
-    equipment: {
-      enabled: true,
+  ignis: {
+    utils: {
+      equipment: {
+        enabled: true,
+      },
+      regexp: {
+        enabled: true,
+      },
     },
-    regexp: true,
   },
 })

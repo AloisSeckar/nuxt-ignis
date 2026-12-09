@@ -19,6 +19,12 @@ declare module 'nuxt/schema' {
   interface IgnisPublicRuntimeConfig {
     ui?: IgnisUIOptions
   }
+  interface IgnisOptions {
+    ui?: IgnisUIOptions
+  }
+  interface NuxtConfig {
+    ignis?: Partial<IgnisOptions> | false
+  }
 }
 
 export default defineNuxtModule<IgnisUIOptions>({

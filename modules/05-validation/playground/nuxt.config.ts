@@ -1,8 +1,10 @@
 export default defineNuxtConfig({
-  modules: ['@nuxt-ignis/validation'],
+  modules: ['../src/module'],
   devtools: { enabled: true },
   compatibilityDate: 'latest',
-  ignisValidation: {
-    ignisValibot: true,
+  ignis: {
+    validation: {
+      valibot: true,
+    },
   },
 })

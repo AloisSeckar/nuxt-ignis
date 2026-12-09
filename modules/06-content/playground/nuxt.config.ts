@@ -1,5 +1,5 @@
 export default defineNuxtConfig({
-  modules: ['@nuxt-ignis/content'],
+  modules: ['../src/module'],
   devtools: { enabled: true },
   compatibilityDate: 'latest',
   ignis: {

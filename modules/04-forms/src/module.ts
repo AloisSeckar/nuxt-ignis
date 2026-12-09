@@ -23,6 +23,12 @@ declare module 'nuxt/schema' {
   interface IgnisPublicRuntimeConfig {
     forms?: IgnisFormsOptions
   }
+  interface IgnisOptions {
+    forms?: IgnisFormsOptions
+  }
+  interface NuxtConfig {
+    ignis?: Partial<IgnisOptions> | false
+  }
 }
 
 export default defineNuxtModule<IgnisFormsOptions>({

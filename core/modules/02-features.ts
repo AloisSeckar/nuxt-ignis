@@ -1,5 +1,5 @@
 import { defineNuxtModule } from 'nuxt/kit'
-import type { NuxtOptions } from 'nuxt/schema'
+import type { IgnisOptions, NuxtOptions } from 'nuxt/schema'
 import type { IgnisConfigOptions } from './01-config'
 import type { IgnisDefaultOptions } from '@nuxt-ignis/default'
 import type { IgnisUIOptions } from '@nuxt-ignis/ui'
@@ -24,34 +24,35 @@ declare module 'nuxt/schema' {
     content?: IgnisContentOptions
     utils?: IgnisUtilsOptions
   }
+  interface IgnisOptions {
+    // core/modules/config.ts
+    config?: IgnisConfigOptions
+    // core/modules/features.ts
+    preset?: IgnisPresetOptions
+    // @nuxt-ignis/default module
+    default?: IgnisDefaultOptions
+    // @nuxt-ignis/ui module
+    ui?: IgnisUIOptions
+    // @nuxt-ignis/db module
+    db?: IgnisDBOptions
+    // @nuxt-ignis/forms module
+    forms?: IgnisFormsOptions
+    // @nuxt-ignis/validation module
+    validation?: IgnisValidationOptions
+    // @nuxt-ignis/content module
+    content?: IgnisContentOptions
+    // @nuxt-ignis/utils module
+    utils?: IgnisUtilsOptions
+  }
 }
+
+export type { IgnisOptions } from 'nuxt/schema'
 
 export interface IgnisPresetOptions {
   ui?: 'nuxt-ui' | 'tailwind' | 'off'
   db?: 'neon' | 'supabase' | 'off'
   forms?: 'vueform' | 'formkit' | 'off'
   validation?: 'zod' | 'valibot' | 'off'
-}
-
-export interface IgnisOptions {
-  // core/modules/config.ts
-  config?: IgnisConfigOptions
-  // core/modules/features.ts
-  preset?: IgnisPresetOptions
-  // @nuxt-ignis/default module
-  default?: IgnisDefaultOptions
-  // @nuxt-ignis/ui module
-  ui?: IgnisUIOptions
-  // @nuxt-ignis/db module
-  db?: IgnisDBOptions
-  // @nuxt-ignis/forms module
-  forms?: IgnisFormsOptions
-  // @nuxt-ignis/validation module
-  validation?: IgnisValidationOptions
-  // @nuxt-ignis/content module
-  content?: IgnisContentOptions
-  // @nuxt-ignis/utils module
-  utils?: IgnisUtilsOptions
 }
 
 export default defineNuxtModule<IgnisOptions>({

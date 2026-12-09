@@ -96,8 +96,9 @@
 </template>
 
 <script setup lang="ts">
-// @ts-expect-error no-implicit-any
-const submitForm = async (_FormData: unknown, form$: VueformData) => {
+import type { Vueform } from '@vueform/vueform'
+
+const submitForm = async (_FormData: unknown, form$: Vueform) => {
   console.log(form$.data)
   return {
     status: 200,
@@ -105,12 +106,12 @@ const submitForm = async (_FormData: unknown, form$: VueformData) => {
   }
 }
 
-const vueformResponse = (response, _form$) => {
+const vueformResponse = (response: unknown, _form$: Vueform) => {
   console.info(response)
   alert('Form was handled and OK response from API was received')
 }
 
-const vueformError = (error, details, _form$) => {
+const vueformError = (error: unknown, details: unknown, _form$: Vueform) => {
   console.error(error)
   console.error(details)
   alert('Error occured! (see console for details)')

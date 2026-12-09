@@ -17,6 +17,12 @@ declare module 'nuxt/schema' {
   interface IgnisPublicRuntimeConfig {
     validation?: IgnisValidationOptions
   }
+  interface IgnisOptions {
+    validation?: IgnisValidationOptions
+  }
+  interface NuxtConfig {
+    ignis?: Partial<IgnisOptions> | false
+  }
 }
 
 export default defineNuxtModule<IgnisValidationOptions>({
