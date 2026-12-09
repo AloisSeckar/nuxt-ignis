@@ -90,9 +90,6 @@ allowBuilds:
   # compatibility feature for Vue 2 and Vue 3
   # disabled because project is Vue 3 only
   vue-demi: false
-  # post-install script is empty in published package
-  # disabled because there is no action executed
-  maplibre-gl: false
 
 # https://pnpm.io/settings/dependency-resolution#overrides
 # specific package versions (mostly temporary because known vulnerabilities)
