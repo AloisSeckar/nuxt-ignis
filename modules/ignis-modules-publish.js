@@ -148,7 +148,7 @@ function tryInstallCore() {
   }
 }
 
-const MAX_RETRIES = 10;
+const MAX_RETRIES = 6;
 
 (async () => {
   console.log('');
@@ -160,8 +160,9 @@ const MAX_RETRIES = 10;
       console.error(`pnpm install failed after ${MAX_RETRIES} retries:\n NPM registry still missing new @nuxt-ignis modules`);
       process.exit(1);
     }
-    console.log(`=== Retry ${retry + 1}/${MAX_RETRIES} in 10s ===`);
-    await sleep(10000);
+    const next = retry + 1;
+    console.log(`=== Retry ${next}/${MAX_RETRIES} in ${next * 10}s ===`);
+    await sleep(next * 10 * 1000);
   }
 
   const duration = ((performance.now() - startTime) / 1000).toFixed(1);
