@@ -16,7 +16,7 @@ It is possible to pick from three options:
 
 Set the value via `NUXT_PUBLIC_IGNIS_PRESET_UI` env variable.
 
-You can still use individual settings for `nuxt-ui` and  `tailwind` modules (check [optional modules](/2-3-optional-features.html#optional-modules) section).
+You can still use individual settings for `nuxt-ui` and `tailwind` modules (check [optional modules](/2-3-optional-features.html#optional-modules) section).
 
 **NOTE:** Currently, this isn't actually _"one or another"_, as `nuxt-ui` is including `tailwind` (v4) automatically.
 
@@ -30,7 +30,7 @@ It is possible to pick from three options:
 
 Set the value via `NUXT_PUBLIC_IGNIS_PRESET_DB` env variable.
 
-You can still use individual settings for `neon` and  `supabase` modules (check [optional modules](/2-3-optional-features.html#optional-modules) section).
+You can still use individual settings for `neon` and `supabase` modules (check [optional modules](/2-3-optional-features.html#optional-modules) section).
 
 ### Forms preset
 
@@ -42,7 +42,7 @@ It is possible to pick from three options:
 
 Set the value via `NUXT_PUBLIC_IGNIS_PRESET_FORMS` env variable.
 
-You can still use individual settings for `vueform` and  `formkit` modules (check [optional modules](/2-3-optional-features.html#optional-modules) section).
+You can still use individual settings for `vueform` and `formkit` modules (check [optional modules](/2-3-optional-features.html#optional-modules) section).
 
 ### Validation preset
 
@@ -54,7 +54,7 @@ It is possible to pick from three options:
 
 Set the value via `NUXT_PUBLIC_IGNIS_PRESET_VALIDATION` env variable.
 
-You can still use individual settings for `valibot` and  `zod` modules (check [optional features](/2-3-optional-features.html#optional-features) section).
+You can still use individual settings for `valibot` and `zod` modules (check [optional features](/2-3-optional-features.html#extra-features) section).
 
 ## Warning for duplicates
 

@@ -98,7 +98,7 @@ If you don't want to rely on the default behavior, you can disable those handler
 
 Nuxt Ignis embraces [Vitest](https://vitest.dev/) as its test runner library. More specifically, it uses proprietary **Nuxt Spec** package that provides a base layer for testing Nuxt modules and applications united under single dependency. With that you have out-of-the-box access to:
 
-- [vitest](https://www.npmjs.com/package/vitest) **v4** as the fundamental testing framework
+- [vitest](https://www.npmjs.com/package/vitest) **v5** as the fundamental testing framework
 - [@vitest/browser](https://www.npmjs.com/package/@vitest/browser) as more advanced browser-native testing runner
 - [@vitest/ui](https://www.npmjs.com/package/@vitest/ui) as graphic UI above the Vitest test runner
 - [happy-dom](https://www.npmjs.com/package/happy-dom) as the headless browser runtime
@@ -107,7 +107,7 @@ Nuxt Ignis embraces [Vitest](https://vitest.dev/) as its test runner library. Mo
 - [@nuxt/test-utils](https://www.npmjs.com/package/@nuxt/test-utils) for testing Nuxt stuff
 - [@nuxt/hints](https://nuxt.com/modules/hints) for DevTools performance, hydration, and security tips
 
-It also provides couple of nice features like side-by-side screenshot comparator for more streamlined visual regression testing.
+It also provides a couple of nice features like side-by-side screenshot comparator for more streamlined visual regression testing.
 
 Nuxt Spec is currently an opinionated solution and one of the few features that are fully baked into Nuxt Ignis without an opt-out. I am sorry for that, but hopefully it will provide you enough options to test your apps in a meaningful and convenient way.
 
@@ -167,7 +167,7 @@ export default defineNuxtConfig({
 
 <PackagesReference :packages="[{ name: 'vue-tsc', version: '3.3.14' }, { name: 'vue-component-meta', version: '3.3.14' }, { name: 'vue-component-type-helpers', version: '3.3.14' }]" />
 
-Following pacakges are automatically made available:
+Following packages are automatically made available:
 
 - [vue-tsc](https://www.npmjs.com/package/vue-tsc) - CLI type checking tool for Vue that is aware of `.vue` files
 - [vue-component-meta](https://www.npmjs.com/package/vue-component-meta) - a tool for extracting components metadata (i.e. exposed props, emits and slots)
@@ -179,13 +179,13 @@ As of now, this cannot be configured. But unless some of the functions from `vue
 
 <PackagesReference :packages="[{ name: 'elrh-cosca', version: '0.6.0' }]" />
 
-Using experimental [elrh-cosca](https://github.com/AloisSeckar/elrh-cosca) library, Nuxt Ignis provides couple of CLI tools to help you set up your project:
+Using experimental [elrh-cosca](https://github.com/AloisSeckar/elrh-cosca) library, Nuxt Ignis provides a couple of CLI tools to help you set up your project:
 
-- `npx set-app-vue`: Copies Nuxt Ignis default `app.vue` file into target project to allow modifications.
-- `npx set-css`: Copies Nuxt Ignis default CSS file into target project to allow modifications.
-- `npx set-eslint`: Creates a new ESLint configuration file with Nuxt Ignis defaults.
-- `npx set-netlify`: Creates a new `netlify.toml` configuration file for seamless deplyoment to Netlify.
-- `npx set-vscode`: Creates a default `.vscode/settings.json` file with recommended VS Code settings.
+- `npx nuxt-ignis set-app-vue`: Copies Nuxt Ignis default `app.vue` file into target project to allow modifications.
+- `npx nuxt-ignis set-css`: Copies Nuxt Ignis default CSS file into target project to allow modifications.
+- `npx nuxt-ignis set-eslint`: Creates a new ESLint configuration file with Nuxt Ignis defaults.
+- `npx nuxt-ignis set-netlify`: Creates a new `netlify.toml` configuration file for seamless deployment to Netlify.
+- `npx nuxt-ignis set-vscode`: Creates a default `.vscode/settings.json` file with recommended VS Code settings.
 
 The library is also used internally in CLI setup script and for some tests.
 
@@ -195,4 +195,4 @@ The library is also used internally in CLI setup script and for some tests.
 
 Used internally for development to bridge differences between Windows and Unix-like OS.
 
-The main use-case is to set `DEBUG` log level early enough to observe interal sub-modules initialization logs. This cannot be done via classic Nuxt `.env` configuration as this gets resolved later.
+The main use-case is to set `DEBUG` log level early enough to observe internal sub-modules initialization logs. This cannot be done via classic Nuxt `.env` configuration as this gets resolved later.

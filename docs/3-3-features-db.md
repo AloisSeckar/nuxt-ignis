@@ -16,7 +16,7 @@ The [`nuxt-neon`](https://github.com/AloisSeckar/nuxt-neon) module integrates `N
 NUXT_PUBLIC_IGNIS_DB_NEON_ENABLED=true
 ```
 
-Or [DB preset](/2-3-optional-features.html#db-preset):
+Or [DB preset](/2-4-presets.html#database-preset):
 
 ```dotenv [.env]
 NUXT_PUBLIC_IGNIS_PRESET_DB=neon
@@ -60,7 +60,7 @@ The integration is provided via [`@nuxtjs/supabase` module](https://supabase.nux
 NUXT_PUBLIC_IGNIS_DB_SUPABASE_ENABLED=true
 ```
 
-Or [DB preset](/2-3-optional-features.html#db-preset):
+Or [DB preset](/2-4-presets.html#database-preset):
 
 ```dotenv [.env]
 NUXT_PUBLIC_IGNIS_PRESET_DB=supabase

@@ -4,7 +4,7 @@
 
 [`https://pragvue.com/`](https://pragvue.com/)
 
-**PragVue** is an annual Vue.js conference in Prague, Czechia. The event landing page is mostly static but stil leveraging couple of Vue and Nuxt features. Styling is made with [`Tailwind CSS`](/3-2-features-ui.html#tailwind-css) and despite not being actively used right now, the [`I18N`](/3-6-features-content.html#i18n) integration is already prepared for future multilingual support.
+**PragVue** is an annual Vue.js conference in Prague, Czechia. The event landing page is mostly static but still leveraging a couple of Vue and Nuxt features. Styling is made with [`Tailwind CSS`](/3-2-features-ui.html#tailwind-css) and despite not being actively used right now, the [`I18N`](/3-6-features-content.html#i18n) integration is already prepared for future multilingual support.
 
 [![PragVue.com](/thumbs/pragvue.jpg)](https://pragvue.com/)
 
@@ -72,7 +72,7 @@ To demonstrate the biggest benefit of using Nuxt Ignis, let's compare the number
 
 [`https://alois-seckar.cz/`](https://alois-seckar.cz/)
 
-Nuxt Ignis author's simple personal website with links to socials, blog and other projects. [`Tailwind CSS`](/3-2-features-ui.html#tailwind-css) and [`Nuxt UI`](/3-2-features-ui.html#nuxt-ui) are used on frontend in combination with custom CSS. Page also has few Nuxt server-side endpoints like [`https://alois-seckar.cz/nuxt-news`](https://alois-seckar.cz/nuxt-news). Under [`https://alois-seckar.cz/run`](https://alois-seckar.cz/run) there is also a test implementation of [`nuxt-neon`](/3-3-features-db.html#neon) module along with little of [`Vueform`](/3-4-features-forms.html#vueform).
+Nuxt Ignis author's simple personal website with links to socials, blog and other projects. [`Tailwind CSS`](/3-2-features-ui.html#tailwind-css) and [`Nuxt UI`](/3-2-features-ui.html#nuxt-ui) are used on frontend in combination with custom CSS. Page also has a few Nuxt server-side endpoints like [`https://alois-seckar.cz/nuxt-news`](https://alois-seckar.cz/nuxt-news). Under [`https://alois-seckar.cz/run`](https://alois-seckar.cz/run) there is also a test implementation of [`nuxt-neon`](/3-3-features-db.html#neon) module along with a little of [`Vueform`](/3-4-features-forms.html#vueform).
 
 [![Alois-Seckar.cz](/thumbs/alois-seckar.jpg)](https://alois-seckar.cz/)
 

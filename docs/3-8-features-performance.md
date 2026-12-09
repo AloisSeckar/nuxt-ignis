@@ -1,6 +1,6 @@
 # Performance
 
-Following modules helps you with your app performance:
+Following modules help you with your app performance:
 
 ## Nuxt Fonts
 
@@ -52,7 +52,7 @@ export default defineNuxtConfig({
 
 ### Usage notice
 
-Keep in mind that with the default `ipx` provider, [sharp](https://sharp.pixelplumbing.com/) runtime is being bundled into server-side code. This both increases the server bundle size (by more than 20 MB) and especially makes the build potentially platform-dependant. See the [Sharp Cross-Platform Installation](https://image.nuxt.com/get-started/installation#sharp-cross-platform-installation) in the module docs.
+Keep in mind that with the default `ipx` provider, [sharp](https://sharp.pixelplumbing.com/) runtime is being bundled into server-side code. This both increases the server bundle size (by more than 20 MB) and especially makes the build potentially platform-dependent. See the [Sharp Cross-Platform Installation](https://image.nuxt.com/get-started/installation#sharp-cross-platform-installation) in the module docs.
 
 ## Nuxt Scripts
 

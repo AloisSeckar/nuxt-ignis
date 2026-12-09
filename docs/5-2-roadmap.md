@@ -8,7 +8,7 @@ Do you have other ideas? Feel free to [open an issue](https://github.com/AloisSe
 
 ## (build) Set staged publishing + GitHub provenance
 
-To harden Nuxt Ignis from future supply-chain attacks, better publishing process should be established. Right now it is a manual action requiring to login and fill 2FA code every time. This is sub-optimal and current best practices should be adopted as soon as possible.
+To harden Nuxt Ignis from future supply-chain attacks, better publishing process should be established. Right now it is a manual action requiring a login and filling in a 2FA code every time. This is sub-optimal and current best practices should be adopted as soon as possible.
 
 ## (docs) Rewrite to honor new modular structure
 
@@ -16,9 +16,9 @@ The features described in chapter 3 were divided by some domain-driven logic, bu
 
 ## (config) Unify config keys (for real)
 
-The config keys were significatnly update just recently in `v0.6.0` with the new modular structure. But I am still not 100% happy about it. Some integrations are turned on via `<MODULE>.<PACKAGE_NAME>: true` (i.e. in "default" and "ui" sub-modules). Others require `<MODULE>.<PACKAGE_NAME>: { enabled: true }` - this is mostly when more options are supported. But for some of them it is just to have it the same for the whole module. The user can never be sure what to use without checking the docs.
+The config keys were significantly updated just recently in `v0.6.0` with the new modular structure. But I am still not 100% happy about it. Some integrations are turned on via `<MODULE>.<PACKAGE_NAME>: true` (i.e. in "default" and "ui" sub-modules). Others require `<MODULE>.<PACKAGE_NAME>: { enabled: true }` - this is mostly when more options are supported. But for some of them it is just to have it the same for the whole module. The user can never be sure what to use without checking the docs.
 
-My proposed solutiuon I plan to implement soon: For EVERY integration allow the same following pattern:
+My proposed solution I plan to implement soon: For EVERY integration allow the same following pattern:
 
 - `<MODULE>.<PACKAGE_NAME>: false` - disable the integration
 - `<MODULE>.<PACKAGE_NAME>: true` - enable the integration with defaults
@@ -29,7 +29,7 @@ Like this, the configuration will be unified and predictable for all current and
 
 ## (docs) Interactive configuration editor
 
-Nuxt Ignis relies heavily on configuration and we know it might not be easy to set it up properly (after all, we see it when working with demo apps). Therefore, we plan to enhance the docs website with a _WYSIWYG_ editor allowing you to pick features you want to have and immediately see the `nuxt.ignis.ts` config object or `.env` values required to make it work in your app.
+Nuxt Ignis relies heavily on configuration and we know it might not be easy to set it up properly (after all, we see it when working with demo apps). Therefore, we plan to enhance the docs website with a _WYSIWYG_ editor allowing you to pick features you want to have and immediately see the `nuxt.config.ts` config object or `.env` values required to make it work in your app.
 
 ## (cli) CLI configuration editor
 
@@ -41,7 +41,7 @@ We try to keep the basic Nuxt Ignis package rather small. But with every new int
 
 ## (test) Optimize testing
 
-Right now, we have some number of Vitest unit tests both in core `nuxt-ignis` package and the `@nuxt-ignis/*` internal modules. Those always run before attempting to publish a new version. In addition, we are able to run e2e tests that - will start each demo application in `/demo` and do basic visual verification that the app starts correctly by comparing a screenshot taken with stored baselines.
+Right now, we have some number of Vitest unit tests both in core `nuxt-ignis` package and the `@nuxt-ignis/*` internal modules. Those always run before attempting to publish a new version. In addition, we are able to run e2e tests that will start each demo application in `/demos` and do basic visual verification that the app starts correctly by comparing a screenshot taken with stored baselines.
 
 The problems are:
 

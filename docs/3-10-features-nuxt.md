@@ -1,6 +1,6 @@
 # Nuxt
 
-<PackagesReference :packages="[{ name: 'nuxt', version: '4.7.1' }, { name: 'vue', version: '3.5.46' }, { name: 'vue-router', version: '5.6.1' }]" />
+<PackagesReference :packages="[{ name: 'nuxt', version: '4.7.1' }, { name: 'vue', version: '3.5.47' }, { name: 'vue-router', version: '5.6.1' }]" />
 
 The goal of Nuxt Ignis is to bring [Nuxt framework](https://nuxt.com/) into your apps.
 
@@ -44,7 +44,7 @@ export default defineNuxtConfig({
 
 Aside from that, some config options can be controlled via **special Nuxt Ignis environment variables** as well. There is a reason behind that. While the direct edits to `nuxt.config.ts` are always possible, this allows us to provide out-of-the-box solutions for some scenarios.
 
-For example, disabling SSR has an impact on [`Nuxt SEO`](/3-7-features-utils.html#nuxt-seo) module as some of its parts cannot work without SSR. If you set `ssr: false` in `nuxt.config.ts`, you would need additional config to resolve the warnings. But with `NUXT_PUBLIC_IGNIS_CONFIG_NUXT_SSR=false` (or `ignis.config.nuxt.ssr: false` in `nuxt.config.ts`) we provide, Nuxt Ignis handles this automatically, because it the value be accessed during evaluating features for the final build and process can act accordingly.
+For example, disabling SSR has an impact on [`Nuxt SEO`](/3-7-features-utils.html#nuxt-seo) module as some of its parts cannot work without SSR. If you set `ssr: false` in `nuxt.config.ts`, you would need additional config to resolve the warnings. But with `NUXT_PUBLIC_IGNIS_CONFIG_NUXT_SSR=false` (or `ignis.config.nuxt.ssr: false` in `nuxt.config.ts`) we provide, Nuxt Ignis handles this automatically, because the value can be accessed during evaluating features for the final build and process can act accordingly.
 
 Currently, following Nuxt config options can be controlled via environment variables (or via the `ignis` key in `nuxt.config.ts`):
 
@@ -92,7 +92,7 @@ export default defineNuxtConfig({
 
 ### HTML attrs
 
-Couple of HTML attributes can be automatically set via environment variables. Provided values will be [defu-merged](/2-1-configuration.html#defu-merge) into `nuxt.config.ts`as:
+A couple of HTML attributes can be automatically set via environment variables. Provided values will be [defu-merged](/2-1-configuration.html#defu-merge) into `nuxt.config.ts` as:
 
 ```ts [nuxt.config.ts]
 export default defineNuxtConfig({

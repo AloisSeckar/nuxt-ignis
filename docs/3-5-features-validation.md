@@ -14,7 +14,7 @@ Nuxt Ignis offers two alternatives for schema validation:
 NUXT_PUBLIC_IGNIS_VALIDATION_ZOD=true
 ```
 
-Or [Validation preset](/2-3-optional-features.html#validation-preset):
+Or [Validation preset](/2-4-presets.html#validation-preset):
 
 ```dotenv [.env]
 NUXT_PUBLIC_IGNIS_PRESET_VALIDATION=zod
@@ -35,7 +35,7 @@ export default defineNuxtConfig({
 
 ### Usage notice
 
-In order to use `zod` in Nuxt Ignis conditionally, we wrapped its import into a composable. In order to use it, you need to import it in a file like this:
+In order to use `zod` in Nuxt Ignis conditionally, we wrapped its import into a composable. In order to use it, you need to call it in a file like this:
 
 ```ts [your-zod-validator.ts]
 const z = (await useZod())!
@@ -73,7 +73,7 @@ const isValid: boolean = await isValidByZod(ZodSchema, object)
 NUXT_PUBLIC_IGNIS_VALIDATION_VALIBOT=true
 ```
 
-Or [Validation preset](/2-3-optional-features.html#validation-preset):
+Or [Validation preset](/2-4-presets.html#validation-preset):
 
 ```dotenv [.env]
 NUXT_PUBLIC_IGNIS_PRESET_VALIDATION=valibot
@@ -94,7 +94,7 @@ export default defineNuxtConfig({
 
 ### Usage notice
 
-In order to use `valibot` in Nuxt Ignis conditionally, we wrapped its import into a composable. In order to use it, you need to import it in a file like this:
+In order to use `valibot` in Nuxt Ignis conditionally, we wrapped its import into a composable. In order to use it, you need to call it in a file like this:
 
 ```ts [your-valibot-validator.ts]
 const v = (await useValibot())!

@@ -36,7 +36,7 @@ If you want to do small adjustments or add more default rules, you can use the C
 NUXT_PUBLIC_IGNIS_UI_UI=true
 ```
 
-Or [UI preset](/2-3-optional-features.html#ui-preset):
+Or [UI preset](/2-4-presets.html#ui-preset):
 
 ```dotenv [.env]
 NUXT_PUBLIC_IGNIS_PRESET_UI=nuxt-ui
@@ -80,7 +80,7 @@ Your custom CSS files may be added via [dedicated option](/3-10-features-nuxt.ht
 NUXT_PUBLIC_IGNIS_UI_TAILWIND=true
 ```
 
-Or [UI preset](/2-3-optional-features.html#ui-preset):
+Or [UI preset](/2-4-presets.html#ui-preset):
 
 ```dotenv [.env]
 NUXT_PUBLIC_IGNIS_PRESET_UI=tailwind
@@ -103,7 +103,7 @@ export default defineNuxtConfig({
 
 ### Usage notice
 
-To abstract users from the requirment of [adding CSS files manually](https://tailwindcss.com/docs/installation/), Nuxt Ignis is automatically including `ignis-tailwind.css` with necessary import directive:
+To abstract users from the requirement of [adding CSS files manually](https://tailwindcss.com/docs/installation/), Nuxt Ignis is automatically including `ignis-tailwind.css` with necessary import directive:
 
 ```css [ignis-tailwind.css]
 @import "tailwindcss";
@@ -144,7 +144,7 @@ export default defineNuxtConfig({
 
 ### Usage notice
 
-To abstract users from the requirment of adding CSS files manually, Nuxt Ignis is automatically including `ignis-open-props.css` with necessary import directives. The file also contains definition for style shown on the `Ignis Features` overview page:
+To abstract users from the requirement of adding CSS files manually, Nuxt Ignis is automatically including `ignis-open-props.css` with necessary import directives. The file also contains definition for style shown on the `Ignis Features` overview page:
 
 ```css [ignis-open-props.css]
 @import "open-props/normalize";
@@ -162,7 +162,7 @@ Your custom CSS files may be added via [dedicated option](/3-10-features-nuxt.ht
 
 <PackagesReference :packages="[{ name: 'nuxt-charts', version: '3.4.0' }]" />
 
-[Nuxt Charts](https://nuxt.com/modules/charts) is a module for creating visualy appealing charts in your Nuxt application.
+[Nuxt Charts](https://nuxt.com/modules/charts) is a module for creating visually appealing charts in your Nuxt application.
 
 `Nuxt Charts` integration is an [optional module](/2-3-optional-features.html#optional-modules) and it is **disabled** by default. To enable it, you can use following environment variable:
 
@@ -183,7 +183,7 @@ export default defineNuxtConfig({
 
 ### Usage notice
 
-Because `Nuxt Charts` don't work with SSR, you need either to disable SSR in your app or make your charts client only. Check the [dedicated docs page](https://nuxtcharts.com/docs/customize/server-side-rendering) for more details.
+Because `Nuxt Charts` doesn't work with SSR, you need either to disable SSR in your app or make your charts client only. Check the [dedicated docs page](https://nuxtcharts.com/docs/customize/server-side-rendering) for more details.
 
 ## Custom CSS
 

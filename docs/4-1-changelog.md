@@ -165,12 +165,12 @@ Overview of the newest features in Nuxt Ignis.
 - feat: internal CSS files are now prefixed with `ignis-` to avoid conflicts
 - feat: new built-in page for configuration overview
 - feat: built-in pages (Welcome page, Features overview and Configuration overview) redesigned
-- feat: re-wamped Nuxt Ignis logo
+- feat: re-vamped Nuxt Ignis logo
 - refactor: dropped `app.config.ts` file
 - fix: made `pslo` and `Nuxt Content integration` work again
 - fix: `<CurrentTime>` component is an always active feature
 - fix: `<CurrentTime>` output format set to "YYYY-MM-DD, HH:mm:ss"
-- fix: re-wamped `useT` composable function
+- fix: re-vamped `useT` composable function
 - test: improved tests (still WIP)
 - build: bump `Nuxt` to `3.17.7` + update other deps to latest versions (as of 2025-07-07)
 - build: experimental `rolldown-vite` used for docs
@@ -211,7 +211,7 @@ Overview of the newest features in Nuxt Ignis.
 
 - BREAKING CHANGE: migrated to `Tailwind CSS v4` - see [migration guide](https://tailwindcss.com/docs/upgrade-guide)
 - BREAKING CHANGE: changed way of locating i18n JSON files from `@assets/lang` to `@/i18n/locales` to match current `i18n` module default structure
-- feat: `@nuxtjs/seo`, `nuxt-auth-utils`, `Vueform`  added as optional modules
+- feat: `@nuxtjs/seo`, `nuxt-auth-utils`, `Vueform` added as optional modules
 - feat: new preset for `forms` to choose between `Vueform` and `FormKit`
 - feat: warn when duplicate db/forms solutions are used (can be suppressed by config)
 - feat: even "core" modules can be disabled by configuration
@@ -256,7 +256,7 @@ Overview of the newest features in Nuxt Ignis.
 
 - feat: `@nuxt/fonts` included into built-in dependencies
 - fix: added default content.config.ts to avoid warning on startup
-- build: fixed couple of version issues in lock file
+- build: fixed a couple of version issues in lock file
 
 ## 0.2.0
 

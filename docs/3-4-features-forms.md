@@ -16,7 +16,7 @@ The integration is provided via [`@vueform/nuxt` module](https://vueform.com/doc
 NUXT_PUBLIC_IGNIS_FORMS_VUEFORM_ENABLED=true
 ```
 
-Or [Forms preset](/2-3-optional-features.html#forms-preset):
+Or [Forms preset](/2-4-presets.html#forms-preset):
 
 ```dotenv [.env]
 NUXT_PUBLIC_IGNIS_PRESET_FORMS=vueform
@@ -67,7 +67,7 @@ The integration is provided via [`@formkit/nuxt` module](https://formkit.com/get
 NUXT_PUBLIC_IGNIS_FORMS_FORMKIT_ENABLED=true
 ```
 
-Or [Forms preset](/2-3-optional-features.html#forms-preset):
+Or [Forms preset](/2-4-presets.html#forms-preset):
 
 ```dotenv [.env]
 NUXT_PUBLIC_IGNIS_PRESET_FORMS=formkit

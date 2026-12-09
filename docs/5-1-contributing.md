@@ -16,11 +16,11 @@ Thank you for your interest in contributing to our project! We welcome contribut
 
 <p style="color: gold">TODO instructions</p>
 
-Necessary prerequisite is to have Node.js installed on your machine. At least `v22.5.0` is required, but we recommend using the latest LTS version.
+Necessary prerequisite is to have Node.js installed on your machine. At least `v22.12.0` is required, but we recommend using the latest LTS version.
 
 Recommended IDE is [Visual Studio Code](https://code.visualstudio.com/).
 
-Recommended package manager is [pnpm](https://pnpm.io/) (version `12.15.0` is used across the project).
+Recommended package manager is [pnpm](https://pnpm.io/) (version `12.26.0` is used across the project).
 
 ## Package Management
 
@@ -45,7 +45,7 @@ packages:
 nodeLinker: hoisted
 
 # https://pnpm.io/settings/peer-dependencies#peerdependencyrules
-# pnpm notoriously warn about some dependency issues that are actually not a problem
+# pnpm notoriously warns about some dependency issues that are actually not a problem
 # in current Nuxt Ignis setup - thus we are ignoring them to avoid noise 
 peerDependencyRules:
   # see https://github.com/AloisSeckar/nuxt-ignis/blob/v0.6.1/pnpm-workspace.yaml for current values
@@ -126,9 +126,9 @@ To run the test suite, use the following command:
 pnpm test
 ```
 
-This runs `vitest run` under the hood, which executes all tests in the project. We prefer to have test files located in the `/core/tests` directory and follow the naming convention `*.test.ts`.
+This runs `vitest run` under the hood, which executes all tests in the project. We prefer to have test files located in the `/core/test` directory and follow the naming convention `*.test.ts`.
 
-Vitest snapshot files should be stored in the `/core/tests/[test_file_name]` directory. If you need to create/update snapshot files, you can run:
+Vitest snapshot files should be stored in the `/core/test/[test_file_name]` directory. If you need to create/update snapshot files, you can run:
 
 ```[pnpm]
 pnpm test -u
@@ -156,7 +156,7 @@ export default defineNuxtConfig({
 
 This allows us to immediately test new changes without the need to publish them first as a new version of `nuxt-ignis` NPM package.
 
-Technically, the apps only require to be directly dependent on `nuxt` itself.
+Technically, the apps only require a direct dependency on `nuxt` itself.
 
 We are adding `@nuxt/eslint` and `typescript` dependencies as well to allow lint checks and updates on save via VS Code [`ESLint` extension](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint). The required eslint configuration is defined inside `/.vscode/settings.json` file and should be thus automatically applied when you open Nuxt Ignis in VS Code.
 

@@ -1,6 +1,6 @@
 # CLI
 
-Nuxt Ignis comes with couple of CLI commands to help you move faster.
+Nuxt Ignis comes with a couple of CLI commands to help you move faster.
 
 ## Quick-start
 
@@ -39,7 +39,7 @@ All the setup steps are described in detail in the [installation guide](/1-4-ins
 
 ## Code scaffolding
 
-As a base [layer](https://nuxt.com/docs/getting-started/layers), Nuxt Ignis includes a number of built-ins that are automatically brought into your project just by extending from it. Since this might not always be exactly what you need and want, you are free to overwrite everything by your own files. However, sometimes you might just need a little tweak to the defaults and not a complete rewrite. To save you from digging into the source code and copy-pasting things into new files manually, there is a collection of CLI commands to scaffold the default files into your project so you can start editing them with little to no effort.
+As a base [layer](https://nuxt.com/docs/getting-started/layers), Nuxt Ignis includes a number of built-ins that are automatically brought into your project just by extending from it. Since this might not always be exactly what you need and want, you are free to overwrite everything with your own files. However, sometimes you might just need a little tweak to the defaults and not a complete rewrite. To save you from digging into the source code and copy-pasting things into new files manually, there is a collection of CLI commands to scaffold the default files into your project so you can start editing them with little to no effort.
 
 Currently, following options are available:
 

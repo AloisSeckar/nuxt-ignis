@@ -27,7 +27,7 @@ export default defineNuxtConfig({
 
 ### Usage notice
 
-In order to use `@nuxt-content` via Nuxt Ignis, it is currently required to create a custom config file in the root of your project named `content.config.ts` with following contents:
+In order to use `@nuxt/content` via Nuxt Ignis, it is currently required to create a custom config file in the root of your project named `content.config.ts` with following contents:
 
 ```ts [content.config.ts]
 import { loadContentConfig } from '@nuxt-ignis/content/config'
@@ -39,7 +39,7 @@ export default loadContentConfig({
 
 Nuxt Ignis will scaffold default `content.config.ts` file on startup if none exists yet.
 
-This will reference the default config provided by `@nuxt-ignis/content` that enables the default `@nuxt-content` collection in your project. The extra step is required as it seems not possible to transfer the config file from the layer.
+This will reference the default config provided by `@nuxt-ignis/content` that enables the default `@nuxt/content` collection in your project. The extra step is required as it seems not possible to transfer the config file from the layer.
 
 To alter the default behavior, you can enhance the empty `{}` object passed to `loadContentConfig()` with your custom config.
 
@@ -69,7 +69,7 @@ Referencing config like this allows to pass in a custom config that will be [def
 
 Currently, integration relies on [Node native SQLite connector](https://content.nuxt.com/docs/getting-started/configuration#experimentalsqliteconnector) by default to eliminate external dependencies. This requires Node.js `v22.5.0` or higher.
 
-If you need backward compatibility with older Node versions, you can use `content.experimental.sqliteConnector` option in `nuxt.config.ts` to set different connector. Note that this will force you to **add an explicit depenency** on selected package (either `sqlite` or `better-sqlite3`) to your `package.json`.
+If you need backward compatibility with older Node versions, you can use `content.experimental.sqliteConnector` option in `nuxt.config.ts` to set different connector. Note that this will force you to **add an explicit dependency** on selected package (either `sqlite` or `better-sqlite3`) to your `package.json`.
 
 ## I18N
 
@@ -115,7 +115,7 @@ const translation: string = useT(key: string)
 
 <PackagesReference :packages="[{ name: 'elrh-pslo', version: '1.1.6' }]" />
 
-This feature exists mainly because Nuxt Ignis origins in Czechia. In Czech language it is considered a typography error to have a single-letter word at the end of a line. To avoid this [`elrh-pslo` package](https://www.npmjs.com/package/elrh-pslo) was created to provide a function to _"**P**revent **S**ingle **L**etter **O**rphans_. The effect is achieved by replacing ordinary spaces with `\xa0` Unicode character using regular expressions.
+This feature exists mainly because Nuxt Ignis originates in Czechia. In Czech language it is considered a typography error to have a single-letter word at the end of a line. To avoid this [`elrh-pslo` package](https://www.npmjs.com/package/elrh-pslo) was created to provide a function to _"**P**revent **S**ingle **L**etter **O**rphans_. The effect is achieved by replacing ordinary spaces with `\xa0` Unicode character using regular expressions.
 
 Nuxt Ignis allows simple integration of this function for more convenience.
 

@@ -13,7 +13,7 @@ However, you are not limited to presets only. Every optional module or feature c
 Currently, following modules are optional to use:
 
 - [`@nuxt/ui`](/3-2-features-ui.html#nuxt-ui) - set `NUXT_PUBLIC_IGNIS_UI_UI` to `true | false`
-- [`@nuxtjs/tailwindcss`](/3-2-features-ui.html#tailwindcss) - set `NUXT_PUBLIC_IGNIS_UI_TAILWIND` to `true | false` (ignored if `NUXT_PUBLIC_IGNIS_UI_UI=true`)
+- [`@nuxtjs/tailwindcss`](/3-2-features-ui.html#tailwind-css) - set `NUXT_PUBLIC_IGNIS_UI_TAILWIND` to `true | false` (ignored if `NUXT_PUBLIC_IGNIS_UI_UI=true`)
 - [`nuxt-neon`](/3-3-features-db.html#neon) - set `NUXT_PUBLIC_IGNIS_DB_NEON_ENABLED` to `true | false`
 - [`@nuxtjs/supabase`](/3-3-features-db.html#supabase) - set `NUXT_PUBLIC_IGNIS_DB_SUPABASE_ENABLED` to `true | false`
 - [`@vueform/nuxt`](/3-4-features-forms.html#vueform) - set `NUXT_PUBLIC_IGNIS_FORMS_VUEFORM_ENABLED` to `true | false`

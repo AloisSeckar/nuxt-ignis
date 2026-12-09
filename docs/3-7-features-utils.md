@@ -57,7 +57,7 @@ There are two config values for this purpose:
 - `NUXT_PUBLIC_IGNIS_UTILS_EQUIPMENT_COMPOSABLES` (or `ignis.utils.equipment.composables` in `nuxt.config.ts`) - which `Vue Equipment` composables should be imported (comma-separated list)
 - `NUXT_PUBLIC_IGNIS_UTILS_EQUIPMENT_PLUGINS` (or `ignis.utils.equipment.plugins` in `nuxt.config.ts`) - which `Vue Equipment` plugins should be imported (comma-separated list)
 
-The values must be a comma-separated list of available composables and plugins(see [the docs](https://www.vue.equipment/overview/getting-started.html)).
+The values must be a comma-separated list of available composables and plugins (see [the docs](https://www.vue.equipment/overview/getting-started.html)).
 
 For example:
 
@@ -89,7 +89,7 @@ Whitespaces around will be trimmed, so it doesn't matter if you add or omit them
 
 <PackagesReference :packages="[{ name: '@nuxtjs/seo', version: '6.1.0' }]" />
 
-[Nuxt SEO](https://nuxtseo.com/) is a collection of Nuxt modules that handles all of the technical aspects in growing your sites organic traffic.
+[Nuxt SEO](https://nuxtseo.com/) is a collection of Nuxt modules that handles all of the technical aspects in growing your site's organic traffic.
 
 `Nuxt SEO` integration is an [optional module](/2-3-optional-features.html#optional-modules) and it is **disabled** by default. To enable it, you can use following environment variable:
 
@@ -192,13 +192,13 @@ export default defineNuxtConfig({
 
 ### Additional options
 
-- `NUXT_PUBLIC_IGNIS_CONTENT_SOCIAL_URL` (or `ignis.content.social.url` in `nuxt.config.ts`) - this is a **required** option that defines the URL to be shared on social networks. Set it to your application's URL or any other relevant link. It falls back to `http://nuxt-ignis.com` if not set manually and a warning is produced to the console.
+- `NUXT_PUBLIC_IGNIS_CONTENT_SOCIAL_URL` (or `ignis.content.social.url` in `nuxt.config.ts`) - this is a **required** option that defines the URL to be shared on social networks. Set it to your application's URL or any other relevant link. If not set manually, a warning is produced to the console.
 
 ## Magic Regexp
 
 <PackagesReference :packages="[{ name: 'magic-regexp', version: '0.11.3' }]" />
 
-[Magic Regexp](https://regexp.dev/) is a utility library for working with regular expressions in more natural way.
+[Magic Regexp](https://regexp.dev/) is a utility library for working with regular expressions in a more natural way.
 
 `Magic Regexp` integration is an [optional module](/2-3-optional-features.html#optional-modules) and it is **disabled** by default. To enable it, you can use following environment variable:
 

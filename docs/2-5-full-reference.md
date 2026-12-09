@@ -51,10 +51,10 @@ For some common functional areas there are choices from 2+ options:
 
 | .env variable | `nuxt.config.ts` (`ignis.*`) | Values | Default | Description |
 | --- | --- | --- | --- | :--  |
-| `NUXT_PUBLIC_IGNIS_PRESET_UI` | `preset.ui` | `nuxt-ui \| tailwind \| off` | `off` | Set UI solution - `@nuxt/ui` or  `Tailwind CSS` |
-| `NUXT_PUBLIC_IGNIS_PRESET_DB` | `preset.db` | `neon \| supabase \| off` | `off` | Set DB solution - `nuxt-neon` or  `@nuxtjs/supabase` |
-| `NUXT_PUBLIC_IGNIS_PRESET_FORMS` | `preset.forms` | `vueform \| formkit \| off` | `off` | Set forms solution - `@vueform/nuxt` or  `@formkit/nuxt` |
-| `NUXT_PUBLIC_IGNIS_PRESET_VALIDATION` | `preset.validation` | `valibot \| zod \| off` | `off` | Set validation solution - `valibot` or  `zod` |
+| `NUXT_PUBLIC_IGNIS_PRESET_UI` | `preset.ui` | `nuxt-ui \| tailwind \| off` | `off` | Set UI solution - `@nuxt/ui` or `Tailwind CSS` |
+| `NUXT_PUBLIC_IGNIS_PRESET_DB` | `preset.db` | `neon \| supabase \| off` | `off` | Set DB solution - `nuxt-neon` or `@nuxtjs/supabase` |
+| `NUXT_PUBLIC_IGNIS_PRESET_FORMS` | `preset.forms` | `vueform \| formkit \| off` | `off` | Set forms solution - `@vueform/nuxt` or `@formkit/nuxt` |
+| `NUXT_PUBLIC_IGNIS_PRESET_VALIDATION` | `preset.validation` | `valibot \| zod \| off` | `off` | Set validation solution - `valibot` or `zod` |
 
 ## Other config
 
@@ -62,7 +62,7 @@ Other configurable options:
 
 | .env variable | `nuxt.config.ts` (`ignis.*`) | Values | Default | Description |
 | --- | --- | --- | --- | :--  |
-| `NUXT_PUBLIC_IGNIS_CONTENT_I18N_DEFAULT` | `content.i18n.default` | `string` | `''` | Set default locale for `i18n` (falls back to `en` at runtime) |
+| `NUXT_PUBLIC_IGNIS_CONTENT_I18N_DEFAULT` | `content.i18n.default` | `string` | `en` | Set default locale for `i18n` (falls back to `en` at runtime) |
 | `NUXT_PUBLIC_IGNIS_DB_SUPABASE_TYPES` | `db.supabase.types` | `string` or `false` | `false` | Set path to Supabase types definition file |
 | `NUXT_PUBLIC_IGNIS_FORMS_FORMKIT_DEFAULT` | `forms.formkit.default` | `string` | `''` | Set default locale for `@formkit/nuxt` |
 | `NUXT_PUBLIC_IGNIS_FORMS_FORMKIT_CONFIG` | `forms.formkit.config` | `string` | `''` | Set path to `@formkit/nuxt` config file |

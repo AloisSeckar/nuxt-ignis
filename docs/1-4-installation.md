@@ -2,7 +2,7 @@
 
 `nuxt-ignis` is available as an [NPM package](https://www.npmjs.com/package/nuxt-ignis) that can be referenced as a single dependency with all the features wrapped up.
 
-[Node.js](https://nodejs.org/) version `v22.5.0` or higher is required. Latest LTS version is recommended.
+[Node.js](https://nodejs.org/) version `v22.12.0` or higher is required. Latest LTS version is recommended.
 
 ## Adding to your project
 
@@ -30,7 +30,7 @@ $ deno run --allow-run npm:npx nuxt-ignis setup
 ```
 :::
 
-Details about the CLI setup command can be found in the [CLI section](/3-12-features-cli.html#setup).
+Details about the CLI setup command can be found in the [CLI section](/3-12-features-cli.html#quick-start).
 
 ### Setup steps
 
@@ -127,11 +127,9 @@ Without `allowBuilds` entries set to `true`, `pnpm` will block any scripts that 
 5) Add following section into your `nuxt.config.ts` to extend the `nuxt-ignis` layer:
 
 ```ts [nuxt.config.ts]
-{
-  "extends": [
-    "nuxt-ignis"
-  ]
-}
+export default defineNuxtConfig({
+  extends: ['nuxt-ignis'],
+})
 ```
 
 <details>
@@ -159,7 +157,7 @@ _nuxt-config.json
 <details>
 <summary>Reason why</summary>
 
-Nuxt Ignis always creates `public/_ignis-config.json` and `public/_nuxt-config.json` files when done with resolving `nuxt.config.ts` to expose the actual configuration used for reference and potential debugging. As those files are re-generated automatically everytime the app starts, it is not recommended to add it to Git. They _could_ be stored for reference but this might tempt devs to edit it manually which would have no effect and should cause unnecessary confusion. Since the files are JSONs, comments can't be included to add auto-generation warning.
+Nuxt Ignis always creates `public/_ignis-config.json` and `public/_nuxt-config.json` files when done with resolving `nuxt.config.ts` to expose the actual configuration used for reference and potential debugging. As those files are re-generated automatically every time the app starts, it is not recommended to add it to Git. They _could_ be stored for reference but this might tempt devs to edit it manually which would have no effect and should cause unnecessary confusion. Since the files are JSONs, comments can't be included to add auto-generation warning.
 </details>
 
 7) Optionally replace default `app/app.vue` in fresh project (the file contains `<NuxtWelcome />` component) with the [Nuxt Ignis default](https://github.com/AloisSeckar/nuxt-ignis/blob/v0.6.1/core/app/app.vue).
@@ -169,7 +167,7 @@ Nuxt Ignis always creates `public/_ignis-config.json` and `public/_nuxt-config.j
 
 Projects scaffolded using `pnpm create nuxt@latest` include a default `/app/app.vue` that only displays the Nuxt welcome page and does **not** contain the `<NuxtPage />` component. This clashes with default `nuxt-ignis` behavior that starts with the assumption that pages are used (unless [explicitly turned off](/3-10-features-nuxt.html#pages)) and results into runtime warning. Plus the [built-in pages](/3-11-features-built-ins.html) won't be accessible without manual changes.
 
-Nuxt Ignis' [default `app.vue`](/3-11-features-built-ins.html#default-app-vue) integrates gracefully with other Nuxt Ignis config and allows to you start implementing your pages right away. 
+Nuxt Ignis' [default `app.vue`](/3-11-features-built-ins.html#default-app-vue) integrates gracefully with other Nuxt Ignis config and allows you to start implementing your pages right away. 
 </details>
 
 8) Optionally set things up for built-in testing provided by [`nuxt-spec`](/3-9-features-devex.html#testing) package. The dependencies are included in `nuxt-ignis` itself, so you just need to create `vitest.config.ts` with following content:
@@ -244,7 +242,7 @@ To tailor Nuxt Ignis to fit your project needs, pass optional `ignis` config obj
 
 ### Running the app
 
-**Congratulations!** You are now armed ready to build your next awesome project in Nuxt!
+**Congratulations!** You are now armed and ready to build your next awesome project in Nuxt!
 
 Start your dev server with `pnpm dev` (or `nuxt dev` if you don't have the script alias set up) and start benefiting from all the features provided by `nuxt-ignis`.
 

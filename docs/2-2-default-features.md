@@ -1,6 +1,6 @@
 # Default features
 
-So-called _"default features"_ are enabled by default in Nuxt Ignis. Once you include `nuxt-ignis` module in your project, all of them are available for you to use. However, to keep things as configurable as possible, you can disable most of them via environment variables.
+So-called _"default features"_ are enabled by default in Nuxt Ignis. Once you include `nuxt-ignis` layer in your project, all of them are available for you to use. However, to keep things as configurable as possible, you can disable most of them via environment variables.
 
 ## Integrated features
 
@@ -23,7 +23,7 @@ Pre-defined set of Nuxt modules is being automatically included by default. You 
 - use `NUXT_PUBLIC_IGNIS_DEFAULT_SECURITY=false` to disable [`nuxt-security`](/3-9-features-devex.html#nuxt-security)
 - use `NUXT_PUBLIC_IGNIS_DEFAULT_AUTH=false` to disable [`nuxt-auth-utils`](/3-7-features-utils.html#nuxt-auth-utils)
 - use `NUXT_PUBLIC_IGNIS_DEFAULT_VUEUSE=false` to disable [`@vueuse/nuxt`](/3-7-features-utils.html#vueuse)
-- use `NUXT_PUBLIC_IGNIS_DEFAULT_PINIA=false` to disable [`@pinia/nuxt`](/3-7-features-utils.html#pinia)
+- use `NUXT_PUBLIC_IGNIS_DEFAULT_PINIA=false` to disable [`@pinia/nuxt`](/3-8-features-performance.html#pinia)
 
 The above can also be expressed via the `ignis` key in `nuxt.config.ts` like this:
 
@@ -47,4 +47,4 @@ export default defineNuxtConfig({
 
 ## More info
 
-- See details about technologies available via Nuxt Ignis in [features section](/3-1-features).
+- See details about technologies available via Nuxt Ignis in [features section](/3-1-features.html).
