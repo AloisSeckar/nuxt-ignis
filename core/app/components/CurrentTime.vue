@@ -9,7 +9,7 @@
 <template>
   <div style="text-align: center; font-size: 0.8em;">
     Current datetime with
-    <NuxtLink to="https://nuxt.com/docs/api/components/nuxt-time" class="link">NuxtTime</NuxtLink>:
+    <NuxtLink :to="nuxtTimeLink" class="link">NuxtTime</NuxtLink>:
     <NuxtTime
       :datetime="currentDate"
       hour-cycle="h24"
@@ -29,6 +29,7 @@
 <script setup lang="ts">
 const vueuse = !!useRuntimeConfig().public.ignis.default?.vueuse
 const currentDate = vueuse ? useNow() : ignisDate()
+const nuxtTimeLink = 'https://nuxt.com/docs/api/components/nuxt-time'
 </script>
 
 <style scoped lang="css">

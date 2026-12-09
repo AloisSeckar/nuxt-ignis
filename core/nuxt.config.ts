@@ -28,7 +28,10 @@ export default defineNuxtConfig({
         }
 
         // otherwise proceed normally
-        warn(warning)
+        // (mimic Nitro behavior)
+        if (!['CIRCULAR_DEPENDENCY', 'EVAL'].includes(warning.code || '') && !warning.message.includes('Unsupported source map comment')) {
+          warn(warning)
+        }
       },
     },
   },
@@ -37,7 +40,6 @@ export default defineNuxtConfig({
   vite: {
     optimizeDeps: {
       include: [
-        '@vue/devtools-kit',
         'date-fns',
       ],
     },

@@ -5,9 +5,7 @@ import { compareScreenshot } from 'nuxt-spec/utils'
 
 export async function testDemo(demo: string) {
   describe(`demos/${demo}`, async () => {
-  // start the Nuxt application
-  // @ts-expect-error nitro is typed as `never` in @nuxt/schema, but it is required
-  // to correctly point the test to pre-built output folder
+    // start the Nuxt application
     await setup(getSetupConfig(demo))
 
     // check that demo started and index page is rendered as expected
@@ -31,10 +29,6 @@ function getSetupConfig(demo: string) {
         },
       },
     },
-    env: {
-      // required to avoid error from nuxt-auth-utils
-      NUXT_SESSION_PASSWORD: '0123456789abcdef0123456789abcdef',
-    },
   }
 }
 
@@ -46,6 +40,5 @@ async function testIndexPage(demo: string) {
   // can be adjusted on 0-1 scale by setting VITE_TEST_DIFF_RATIO in .env file
   const diffRatio = process.env.VITE_TEST_DIFF_RATIO ? parseFloat(process.env.VITE_TEST_DIFF_RATIO) : 0.02
 
-  // @ts-expect-error - the type of `page` is correct
   expect(await compareScreenshot(page, { fileName: `${demo}-index.jpg`, maxDiffPixelRatio: diffRatio })).toEqual(true)
 }
