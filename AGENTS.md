@@ -41,7 +41,7 @@
 ## Tooling
 
 - Package manager: **pnpm** (workspace, see [pnpm-workspace.yaml](pnpm-workspace.yaml)).
-- Node: `^20.19.0 || >=22.12.0`.
+- Node: `>=22.13.0`.
 - Lint: ESLint via `@nuxt/eslint` - `pnpm eslint`.
 - Tests: Vitest - `pnpm test`, `pnpm test-unit`, `pnpm test-e2e`.
 - Build: `pnpm build` (runs docs + core build with tests).

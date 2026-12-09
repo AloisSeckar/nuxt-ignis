@@ -2,7 +2,7 @@
 
 `nuxt-ignis` is available as an [NPM package](https://www.npmjs.com/package/nuxt-ignis) that can be referenced as a single dependency with all the features wrapped up.
 
-[Node.js](https://nodejs.org/) version `v22.12.0` or higher is required. Latest LTS version is recommended.
+[Node.js](https://nodejs.org/) version `v22.13.0` or higher is required. Latest LTS version is recommended.
 
 ## Adding to your project
 

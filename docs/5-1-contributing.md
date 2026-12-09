@@ -16,7 +16,7 @@ Thank you for your interest in contributing to our project! We welcome contribut
 
 <p style="color: gold">TODO instructions</p>
 
-Necessary prerequisite is to have Node.js installed on your machine. At least `v22.12.0` is required, but we recommend using the latest LTS version.
+Necessary prerequisite is to have Node.js installed on your machine. At least `v22.13.0` is required, but we recommend using the latest LTS version.
 
 Recommended IDE is [Visual Studio Code](https://code.visualstudio.com/).
 
