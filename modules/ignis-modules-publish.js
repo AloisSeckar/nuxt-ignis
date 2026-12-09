@@ -157,11 +157,11 @@ const MAX_RETRIES = 6;
 
   for (let retry = 0; !tryInstallCore(); retry++) {
     if (retry === MAX_RETRIES) {
-      console.error(`pnpm install failed after ${MAX_RETRIES} retries:\n NPM registry still missing new @nuxt-ignis modules`);
+      console.error(`\n\npnpm install failed after ${MAX_RETRIES} retries:\n NPM registry still missing new @nuxt-ignis modules`);
       process.exit(1);
     }
     const next = retry + 1;
-    console.log(`=== Retry ${next}/${MAX_RETRIES} in ${next * 10}s ===`);
+    console.log(` === Retry ${next}/${MAX_RETRIES} in ${next * 10}s ===`);
     await sleep(next * 10 * 1000);
   }
 
