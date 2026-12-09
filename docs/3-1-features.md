@@ -7,7 +7,7 @@ This section contains the full list of NPM packages included in Nuxt Ignis. More
 | Package | Version | Detail | Description |
 | --- | :---: | :---: | :-- |
 | `nuxt` | `4.7.1` | [👁️‍🗨️](/3-10-features-nuxt.html) | Underlying Nuxt application itself |
-| `vue` | `3.5.46` | [👁️‍🗨️](/3-10-features-nuxt.html)  | Explicit devDependency to align with Nuxt defaults and also due to [Netlify behavior](https://github.com/nuxt/nuxt/discussions/30187) |
+| `vue` | `3.5.47` | [👁️‍🗨️](/3-10-features-nuxt.html)  | Explicit devDependency to align with Nuxt defaults and also due to [Netlify behavior](https://github.com/nuxt/nuxt/discussions/30187) |
 | `vue-router` | `5.6.1` | [👁️‍🗨️](/3-10-features-nuxt.html)  | Explicit devDependency to align with Nuxt defaults and also due to [Netlify behavior](https://github.com/nuxt/nuxt/discussions/30187) |
 | `vue-tsc` | `3.3.14` | [👁️‍🗨️](/3-9-features-devex.html#vue-language-tools) | Vue-aware typechecking tool (zero runtime dependency) |
 | `vue-component-meta` | `3.3.14` | [👁️‍🗨️](/3-9-features-devex.html#vue-language-tools) | Helpers for extracting metadata from components (zero runtime dependency if not explicitly used) |
