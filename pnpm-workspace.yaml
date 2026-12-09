@@ -23,7 +23,7 @@ catalog:
   '@maas/vue-equipment': 1.0.0-beta.88
   '@nuxt-ignis/content': 0.2.1
   '@nuxt-ignis/db': 0.2.2
-  '@nuxt-ignis/default': 0.2.1
+  '@nuxt-ignis/default': 0.2.2
   '@nuxt-ignis/forms': 0.2.1
   '@nuxt-ignis/ui': 0.2.2
   '@nuxt-ignis/utils': 0.2.2

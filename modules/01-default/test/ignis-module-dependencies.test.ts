@@ -19,7 +19,11 @@ describe('@nuxt-ignis/default - resolving module dependencies', () => {
       '@nuxt/fonts': {},
       '@nuxt/image': {},
       '@nuxt/scripts': {},
-      'nuxt-security': {},
+      'nuxt-security': {
+        defaults: {
+          removeLoggers: false,
+        },
+      },
       'nuxt-auth-utils': {},
       '@vueuse/nuxt': {},
       '@pinia/nuxt': {},
@@ -57,7 +61,11 @@ describe('@nuxt-ignis/default - resolving module dependencies', () => {
       '@nuxt/fonts': {},
       '@nuxt/image': {},
       '@nuxt/scripts': {},
-      'nuxt-security': {},
+      'nuxt-security': {
+        defaults: {
+          removeLoggers: false,
+        },
+      },
       'nuxt-auth-utils': {},
       '@vueuse/nuxt': {},
       '@pinia/nuxt': {},

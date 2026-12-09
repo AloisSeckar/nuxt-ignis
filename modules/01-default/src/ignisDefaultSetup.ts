@@ -54,7 +54,14 @@ export function ignisModuleDependencies(nuxtOptions: NuxtIgnisDefaultOptions) {
 
   // https://nuxt.com/modules/security
   if (options?.security !== false) {
-    modules['nuxt-security'] = { }
+    // temp workaround for nuxt-security incompatibility with Vite v8
+    // https://github.com/AloisSeckar/nuxt-ignis/issues/212
+    // TODO remove once nuxt-security is updated
+    modules['nuxt-security'] = {
+      defaults: {
+        removeLoggers: false,
+      },
+    }
     console.debug('nuxt-security module installed')
   }
 
