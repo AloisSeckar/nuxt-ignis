@@ -87,16 +87,23 @@ else {
 
 console.log('')
 
+// WHAT: Uses the pnpm executable exposed by `pnpm` itself (npm_execpath) without a shell.
+// WHY:  Avoids `shell: true` with args (DEP0190). npm_execpath may be a JS entry (run via Node)
+//       or a native binary (spawned directly).
+const PNPM_EXEC = process.env.npm_execpath
+const isJsEntry = !!PNPM_EXEC && /\.[cm]?js$/.test(PNPM_EXEC)
+const pnpmCommand = isJsEntry ? process.execPath : (PNPM_EXEC || 'pnpm')
+const pnpmPrefix = isJsEntry ? [PNPM_EXEC] : []
+
 const startTime = performance.now()
 const results = []
 
 for (const { label, dir } of targets) {
   console.log(`[${label}] Checking types...`)
-  const result = spawnSync('pnpm', ['test:types'], {
+  const result = spawnSync(pnpmCommand, [...pnpmPrefix, 'test:types'], {
     cwd: dir,
     stdio: 'pipe',
     encoding: 'utf8',
-    shell: true,
   })
 
   if (result.status === 0) {
