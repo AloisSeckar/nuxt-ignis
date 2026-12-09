@@ -1,5 +1,5 @@
 import { defineNuxtModule, useLogger } from 'nuxt/kit'
-import type { NuxtOptions, PublicRuntimeConfig } from 'nuxt/schema'
+import type { NuxtOptions, PublicRuntimeConfig, ViteConfig } from 'nuxt/schema'
 
 // shared augmentable interface for all @nuxt-ignis/* submodules
 // submodules extending this via:
@@ -92,7 +92,7 @@ export default defineNuxtModule<IgnisConfigOptions>({
       nuxt.options.pages = false
     }
     if (options.nuxt?.css) {
-      nuxt.options.css = options.nuxt.css.split(',').map(path => path.trim())
+      nuxt.options.css = options.nuxt.css.split(',').map((path: string) => path.trim())
     }
 
     // apply basic HTML options
@@ -101,5 +101,23 @@ export default defineNuxtModule<IgnisConfigOptions>({
     nuxt.options.app.head.htmlAttrs = {
       ...(nuxt.options.app.head.htmlAttrs || {}), lang: runtimeConfig.ignis.config.html.lang,
     }
+
+    // temp workaround for Nuxt minor incompatibility with Vite v8
+    // https://github.com/AloisSeckar/nuxt-ignis/issues/213
+    // TODO remove once Nuxt is updated
+    nuxt.hook('vite:extendConfig', (config) => {
+      const viteConfig = config as ViteConfig
+      if (viteConfig.css?.devSourcemap !== undefined) {
+        const cssDevSourcemap = viteConfig.css.devSourcemap
+        delete viteConfig.css.devSourcemap
+        viteConfig.dev ??= {}
+        if (typeof viteConfig.dev.sourcemap !== 'boolean') {
+          viteConfig.dev.sourcemap = {
+            ...viteConfig.dev.sourcemap,
+            css: viteConfig.dev.sourcemap?.css ?? cssDevSourcemap,
+          }
+        }
+      }
+    })
   },
 })
