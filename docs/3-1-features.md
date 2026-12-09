@@ -53,7 +53,7 @@ This section contains the full list of NPM packages included in Nuxt Ignis. More
 | `@nuxtjs/seo` | `6.1.0` | [👁️‍🗨️](/3-7-features-utils.html#nuxt-seo) | Official module for easier SEO configuration |
 | `@stefanobartoletti/nuxt-social-share` | `3.3.2` | [👁️‍🗨️](/3-7-features-utils.html#nuxt-social-share) | Module for simple sharing to social networks |
 | `magic-regexp` | `0.11.3` | [👁️‍🗨️](/3-7-features-utils.html#magic-regexp) | Library for easier working with regular expressions |
-| `nuxt-charts` | `2.2.3` | [👁️‍🗨️](/3-2-features-ui.html#nuxt-charts) | Library for easier working with charts |
+| `nuxt-charts` | `3.4.0` | [👁️‍🗨️](/3-2-features-ui.html#nuxt-charts) | Library for easier working with charts |
 
 ## Packages of optional features
 
