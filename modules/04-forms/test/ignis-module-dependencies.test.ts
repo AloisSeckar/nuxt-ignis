@@ -54,7 +54,7 @@ describe('@nuxt-ignis/forms - resolving module dependencies', () => {
     )
     expect(debugSpy).toHaveBeenCalledWith('@nuxt-ignis/forms - module dependencies are being resolved')
     expect(debugSpy).toHaveBeenCalledWith('@vueform/nuxt module installed')
-    expect(debugSpy).toHaveBeenCalledTimes(3)
+    expect(debugSpy).toHaveBeenCalledTimes(4)
   })
 
   test('should add no modules if Vueform disabled', () => {
@@ -166,7 +166,7 @@ describe('@nuxt-ignis/forms - resolving module dependencies', () => {
     expect(debugSpy).toHaveBeenCalledWith('@nuxt-ignis/forms - module dependencies are being resolved')
     expect(debugSpy).toHaveBeenCalledWith('@vueform/nuxt module installed')
     expect(debugSpy).toHaveBeenCalledWith('@formkit/nuxt module installed')
-    expect(debugSpy).toHaveBeenCalledTimes(5)
+    expect(debugSpy).toHaveBeenCalledTimes(6)
   })
 
   test('should use user vueform.config.ts when it exists in project root', () => {
@@ -185,7 +185,8 @@ describe('@nuxt-ignis/forms - resolving module dependencies', () => {
     } as NuxtIgnisFormsOptions)).toEqual({
       '@vueform/nuxt': {},
     })
-    expect(writeFileSync).not.toHaveBeenCalled()
+    expect(writeFileSync).toHaveBeenCalledTimes(1)
+    expect(writeFileSync).toHaveBeenCalledWith(join(MOCK_ROOT_DIR, 'vueform.d.ts'), expect.any(String))
   })
 
   test('should use user formkit.config.ts when it exists in project root', () => {
