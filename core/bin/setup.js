@@ -8,7 +8,7 @@ import {
   updateConfigFile, updateJsonFile, updateTextFile,
 } from 'elrh-cosca'
 
-const TARGET_VERSION = '0.6.1'
+const TARGET_VERSION = '0.6.2'
 
 /**
  * CLI tool to setup Nuxt Ignis for a new project.

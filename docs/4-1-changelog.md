@@ -2,6 +2,21 @@
 
 Overview of the newest features in Nuxt Ignis.
 
+## 0.6.2
+
+`2026-12-10`
+
+- fix: re-enable vueform integration ([#142](https://github.com/AloisSeckar/nuxt-ignis/issues/142))
+- fix: temp workaround for nuxt-security 2.7 and Vite v8 incompatibility ([#212](https://github.com/AloisSeckar/nuxt-ignis/issues/212))
+- fix: temp workaround for nuxt 4.7.1 and Vite v8 incompatibility ([#213](https://github.com/AloisSeckar/nuxt-ignis/issues/213))
+- fix: remove outdated entries from `vite.optimizeDeps` config
+- fix: remove outdated entries from `allowedBuilds` pnpm config
+- docs: updated information + various corrections and adjustments
+- test: fixes in module tests and demo apps
+- build: start aligning Nuxt and Vue versions via `pnpm-workspace.yaml` overrides to avoid drifting across dependencies
+- build: couple of updates in maintenance, check and release scripts
+- build: bump `Nuxt` to `4.7.1` + updated other deps to latest versions (as of 2026-12-04)
+
 ## 0.6.1
 
 `2026-08-19`
