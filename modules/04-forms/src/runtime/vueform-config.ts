@@ -9,7 +9,6 @@ import { defineConfig } from '@vueform/vueform'
 
 // add default CSS styles
 // can be placed anywhere else in your project
-// @ts-expect-error no type declarations for CSS side-effect import
 import '@vueform/vueform/dist/vueform.css'
 
 import type { VueformConfig } from '@vueform/vueform'
