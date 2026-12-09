@@ -27,7 +27,7 @@ catalog:
   '@nuxt-ignis/forms': 0.2.1
   '@nuxt-ignis/ui': 0.2.2
   '@nuxt-ignis/utils': 0.2.2
-  '@nuxt-ignis/validation': 0.2.1
+  '@nuxt-ignis/validation': 0.2.2
   '@nuxt/content': 3.17.0
   '@nuxt/devtools': ^4.0.0-alpha.20
   '@nuxt/eslint': 1.17.0

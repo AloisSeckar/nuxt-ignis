@@ -1,6 +1,6 @@
 import { useRuntimeConfig } from '#imports'
 
-type ZodModule = typeof import('zod/v4')
+type ZodModule = typeof import('zod')
 type ZodZ = ZodModule['z']
 
 /**
@@ -13,7 +13,7 @@ type ZodZ = ZodModule['z']
  */
 export const useZod = async (): Promise<ZodZ | undefined> => {
   if (useRuntimeConfig().public.ignis.validation?.zod === true) {
-    const zod = await import('zod/v4')
+    const zod = await import('zod')
     return zod.z
   } else {
     console.warn('Zod is not enabled, validation is not available.')
