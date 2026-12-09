@@ -6,8 +6,8 @@ Overview of the newest features in Nuxt Ignis.
 
 `2026-08-19`
 
-- feat: added `Vue Language Tools` helpers (#124)
-- feat: added `@nuxt/hints` module integration (via `nuxt-spec`) (#137)
+- feat: added `Vue Language Tools` helpers ([#124](https://github.com/AloisSeckar/nuxt-ignis/issues/124))
+- feat: added `@nuxt/hints` module integration (via `nuxt-spec`) ([#137](https://github.com/AloisSeckar/nuxt-ignis/issues/137))
 - fix: ignore misleading Rollup warnings during startup
 - build: bump `Nuxt` to `4.5.2` + updated other deps to latest versions (as of 2026-08-12)
 
@@ -17,27 +17,27 @@ Overview of the newest features in Nuxt Ignis.
 
 - BREAKING: former monolithic project structure was split into several internal `@nuxt-ignis/*` module packages - instead of "manual" assembling of `nuxt.config.ts` inside custom `features.ts` file, those Nuxt modules are now orchestrated to turn various integrations and features on/off
 - BREAKING: many configuration variables were renamed for better consistency and clarity - please refer to the [configuration reference](https://nuxt-ignis.com/2-5-full-reference) for details
-- BREAKING: re-designed i18n integration - default config file dropped in favor of direct config in `nuxt.config.ts` or environment variables (as suggested in module docs) (#159)
+- BREAKING: re-designed i18n integration - default config file dropped in favor of direct config in `nuxt.config.ts` or environment variables (as suggested in module docs) ([#159](https://github.com/AloisSeckar/nuxt-ignis/issues/159))
 - feat: thanks to switching to Nuxt modules, it is now possible to use `ignis` config key in `nuxt.config.ts` along with the environment variables - it is also recommended because of the intellisense and type-safety (using environment variables is still possible and will override the config values if used together)
-- feat: incorrect environment variable values now get rejected upon startup (#171)
+- feat: incorrect environment variable values now get rejected upon startup ([#171](https://github.com/AloisSeckar/nuxt-ignis/issues/171))
 - feat: new internal option for Supabase integration to control usage of [types](https://supabase.nuxtjs.org/getting-started/introduction#types)
-- feat: use Node-native SQLite connector in Nuxt Content (#162)
+- feat: use Node-native SQLite connector in Nuxt Content ([#162](https://github.com/AloisSeckar/nuxt-ignis/issues/162))
 - feat: bumped Formkit to v2
-- feat: expose Valibot and Zod features server-side (#152)
-- feat: revised and updated default CSS file (#161)
-- feat: scaffold default .vscode/settings.json (#117)
-- feat: scaffold default netlify.toml (#130)
-- feat: gracefully handle latest changes into Nuxt SEO behavior (#169) (#170)
-- feat: setup for default `pnpm-workspace.yaml` reviewed and updated (#150) (#167)
-- feat: various updates and improvements in CLI setup script (#133) (#190) (#191)
-- fix: exclude Nuxt UI components from Vue resolution if integration is not active (#193)
+- feat: expose Valibot and Zod features server-side ([#152](https://github.com/AloisSeckar/nuxt-ignis/issues/152))
+- feat: revised and updated default CSS file ([#161](https://github.com/AloisSeckar/nuxt-ignis/issues/161))
+- feat: scaffold default .vscode/settings.json ([#117](https://github.com/AloisSeckar/nuxt-ignis/issues/117))
+- feat: scaffold default netlify.toml ([#130](https://github.com/AloisSeckar/nuxt-ignis/issues/130))
+- feat: gracefully handle latest changes into Nuxt SEO behavior ([#169](https://github.com/AloisSeckar/nuxt-ignis/issues/169)) ([#170](https://github.com/AloisSeckar/nuxt-ignis/issues/170))
+- feat: setup for default `pnpm-workspace.yaml` reviewed and updated ([#150](https://github.com/AloisSeckar/nuxt-ignis/issues/150)) ([#167](https://github.com/AloisSeckar/nuxt-ignis/issues/167))
+- feat: various updates and improvements in CLI setup script ([#133](https://github.com/AloisSeckar/nuxt-ignis/issues/133)) ([#190](https://github.com/AloisSeckar/nuxt-ignis/issues/190)) ([#191](https://github.com/AloisSeckar/nuxt-ignis/issues/191))
+- fix: exclude Nuxt UI components from Vue resolution if integration is not active ([#193](https://github.com/AloisSeckar/nuxt-ignis/issues/193))
 - refactor: re-implemented Vueform, Formkit and Nuxt Content config setup
 - refactor: new way of getting Nuxt Ignis startup config into `ignis-config.json` + storing full `_nuxt-config.json` for debug reference
 - refactor: reorganized demo apps in `/demo` folder to align better with the new modular structure
 - build: bump `Nuxt` to `4.4.7` + updated other deps to latest versions (as of 2026-06-03)
-- build: use `pnpm` catalog and establish monorepo setup with root `pnpm-workspace.yaml` (#160)
+- build: use `pnpm` catalog and establish monorepo setup with root `pnpm-workspace.yaml` ([#160](https://github.com/AloisSeckar/nuxt-ignis/issues/160))
 - build: new `pnpm` scripts to manage running tests and building modules more easily
-- build: bump TypeScript to v6 (#177)
+- build: bump TypeScript to v6 ([#177](https://github.com/AloisSeckar/nuxt-ignis/issues/177))
 - build: bump `Vite` to v8
 - test: added more Vitest unit tests to ensure core and module packages stability
 - test: added basic visual regression tests for demo apps in `/demo` folder
@@ -48,8 +48,8 @@ Overview of the newest features in Nuxt Ignis.
 
 `2026-06-03`
 
-- feat: ability to install node_modules automatically in CLI setup (#191)
-- fix: exclude nuxt-ui components from Vue resolution if integration is not active (#193)
+- feat: ability to install node_modules automatically in CLI setup ([#191](https://github.com/AloisSeckar/nuxt-ignis/issues/191))
+- fix: exclude nuxt-ui components from Vue resolution if integration is not active ([#193](https://github.com/AloisSeckar/nuxt-ignis/issues/193))
 - fix: adjust pnpm setup for smoother installation experience
 - fix: bump version in `.nuxtrc` to match latest `nuxt-spec`
 
@@ -57,8 +57,8 @@ Overview of the newest features in Nuxt Ignis.
 
 `2026-06-02`
 
-- feat: remove `compatibilityDate` from `nuxt.config.ts` during CLI setup (#190)
-- fix: add overrides to `pnpm-workspace.yaml` template (#188)
+- feat: remove `compatibilityDate` from `nuxt.config.ts` during CLI setup ([#190](https://github.com/AloisSeckar/nuxt-ignis/issues/190))
+- fix: add overrides to `pnpm-workspace.yaml` template ([#188](https://github.com/AloisSeckar/nuxt-ignis/issues/188))
 - fix: set correct path to `pnpm-workspace.yaml` template in CLI setup
 - fix: create `.nuxtrc` file in CLI setup to avoid `@nuxt/test-utils` auto-setup
 - build: bump `Nuxt` to `4.4.7` + other deps
@@ -67,15 +67,15 @@ Overview of the newest features in Nuxt Ignis.
 
 `2026-06-01`
 
-- fix: prevent @nuxt/test-utils from auto-running its setup (#187)
+- fix: prevent @nuxt/test-utils from auto-running its setup ([#187](https://github.com/AloisSeckar/nuxt-ignis/issues/187))
 - fix: use optional chaining when checking runtime config
 
 ## 0.6.0-rc.2
 
 `2026-05-27`
 
-- fix: review dependencies and devDependencies in sub-modules (#185)
-- fix: hide misleading warning (#179)
+- fix: review dependencies and devDependencies in sub-modules ([#185](https://github.com/AloisSeckar/nuxt-ignis/issues/185))
+- fix: hide misleading warning ([#179](https://github.com/AloisSeckar/nuxt-ignis/issues/179))
 - refactor: optimize `nuxt-ignis` package size by omitting local build files
 
 ## 0.6.0-rc.1
