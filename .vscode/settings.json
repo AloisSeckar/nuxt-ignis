@@ -1,4 +1,6 @@
 {
+    // enforce LF line endings
+    "files.eol": "\n",
     // enable auto-linting
     "editor.codeActionsOnSave": {
         "source.fixAll": "explicit",
