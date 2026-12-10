@@ -12,40 +12,40 @@ const ignisLink = `https://github.com/AloisSeckar/nuxt-ignis/blob/v${version}/`
 
 describe(`Nuxt Ignis links should lead to same version tag as in package.json (${version})`, () => {
   test('2-1-configuration.md', () => {
-    expect(hasText('2-1-configuration.md', ignisLink)).toBe(true)
+    expect(hasText({ targetPath: '2-1-configuration.md', pattern: ignisLink })).toBe(true)
   })
 
   test('3-2-features-ui.md', () => {
-    expect(hasText('3-2-features-ui.md', ignisLink)).toBe(true)
+    expect(hasText({ targetPath: '3-2-features-ui.md', pattern: ignisLink })).toBe(true)
   })
 
   test('3-4-features-forms.md', () => {
-    expect(hasText('3-4-features-forms.md', ignisLink)).toBe(true)
+    expect(hasText({ targetPath: '3-4-features-forms.md', pattern: ignisLink })).toBe(true)
   })
 
   // TODO: review the state
   /*
   test('3-6-features-content.md', () => {
-    expect(hasText('3-6-features-content.md', ignisLink)).toBe(true)
+    expect(hasText({ targetPath: '3-6-features-content.md', pattern: ignisLink })).toBe(true)
   })
   */
 
   test('3-9-features-devex.md', () => {
-    expect(hasText('3-9-features-devex.md', ignisLink)).toBe(true)
+    expect(hasText({ targetPath: '3-9-features-devex.md', pattern: ignisLink })).toBe(true)
   })
 
   test('3-11-features-built-ins.md', () => {
-    expect(hasText('3-11-features-built-ins.md', ignisLink)).toBe(true)
+    expect(hasText({ targetPath: '3-11-features-built-ins.md', pattern: ignisLink })).toBe(true)
   })
 
   test('3-12-features-cli.md', () => {
-    expect(hasText('3-12-features-cli.md', ignisLink)).toBe(true)
+    expect(hasText({ targetPath: '3-12-features-cli.md', pattern: ignisLink })).toBe(true)
   })
 })
 
 describe(`Nuxt Ignis version should be the same as in package.json (${version})`, () => {
   test('1-4-installation.md', () => {
-    expect(hasText('1-4-installation.md', `"nuxt-ignis": "${version}"`)).toBe(true)
+    expect(hasText({ targetPath: '1-4-installation.md', pattern: `"nuxt-ignis": "${version}"` })).toBe(true)
   })
 })
 
@@ -55,7 +55,7 @@ const pnpmVersion = packageManager?.split('@')[1] || 'unknown'
 
 describe(`pnpm version should be the same as in package.json (${pnpmVersion})`, () => {
   test('1-4-installation.md', () => {
-    expect(hasText('1-4-installation.md', `"packageManager": "pnpm@${pnpmVersion}"`)).toBe(true)
+    expect(hasText({ targetPath: '1-4-installation.md', pattern: `"packageManager": "pnpm@${pnpmVersion}"` })).toBe(true)
   })
 })
 
@@ -69,6 +69,6 @@ const specLink = `https://github.com/AloisSeckar/nuxt-spec/tree/v${specVersion}/
 
 describe(`Nuxt Spec links should lead to same version tag as in package.json (${specVersion})`, () => {
   test('1-4-installation.md', () => {
-    expect(hasText('1-4-installation.md', specLink)).toBe(true)
+    expect(hasText({ targetPath: '1-4-installation.md', pattern: specLink })).toBe(true)
   })
 })
