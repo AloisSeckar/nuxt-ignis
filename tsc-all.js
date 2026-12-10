@@ -64,6 +64,7 @@ const subDirs = (dir) =>
 
 const ALL_TARGETS = [
   { label: 'core', dir: join(ROOT_DIR, 'core') },
+  { label: 'docs', dir: join(ROOT_DIR, 'docs') },
   ...subDirs(DEMOS_DIR).map(entry => ({ label: `demos/${entry}`, dir: join(DEMOS_DIR, entry) })),
   ...subDirs(MODULES_DIR).map(entry => ({ label: `modules/${entry}`, dir: join(MODULES_DIR, entry) })),
 ]

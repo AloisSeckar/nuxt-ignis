@@ -6,7 +6,8 @@
     "dev": "vitepress dev",
     "build": "vitepress build",
     "preview": "vitepress preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:types": "vue-tsc --build --noEmit"
   },
   "dependencies": {
     "elrh-cosca": "catalog:",

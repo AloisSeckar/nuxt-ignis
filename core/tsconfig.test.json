@@ -1,0 +1,11 @@
+{
+  "extends": "./.nuxt/tsconfig.app.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./.nuxt/cache/typecheck/tsconfig.test.tsbuildinfo",
+    "types": ["node"]
+  },
+  "include": [
+    "./.nuxt/nuxt.d.ts",
+    "./test/**/*.ts"
+  ]
+}
