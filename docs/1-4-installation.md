@@ -216,7 +216,7 @@ You may want to add following test-related scripts to `package.json` for simpler
 This might be just a matter of personal preference, but someone might find the shorthands useful. Check more detailed explanation for each variant in [`nuxt-spec` docs](https://nuxt-spec.netlify.app/1-2-installation.html#running-tests).
 </details>
 
-The automatic CLI setup is also capable of creating sample test files based on experience from the `nuxt-spec` package. If you chose to skip this step, you can [check the project](https://github.com/AloisSeckar/nuxt-spec/tree/v0.3.2/test) to get the idea for manual creation.
+The automatic CLI setup is also capable of creating sample test files based on experience from the `nuxt-spec` package. If you chose to skip this step, you can [check the project](https://github.com/AloisSeckar/nuxt-spec/tree/v0.4.3/test) to get the idea for manual creation.
 
 9) Delete `node_modules` folder and your lock file (based on the package manager you're using).
 
