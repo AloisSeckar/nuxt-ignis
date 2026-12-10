@@ -16,6 +16,7 @@ import { isDefaultActive, isUiActive, isDbActive, isFormsActive, isValidationAct
 
 declare module 'nuxt/schema' {
   interface IgnisPublicRuntimeConfig {
+    preset?: IgnisPresetOptions
     default?: IgnisDefaultOptions
     ui?: IgnisUIOptions
     db?: IgnisDBOptions
