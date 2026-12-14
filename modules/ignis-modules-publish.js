@@ -6,6 +6,8 @@
 //   node modules/ignis-modules-publish.js                  # publish all modules
 //   node modules/ignis-modules-publish.js ui,db            # publish only matching modules
 //   node modules/ignis-modules-publish.js --version 2.0.0  # publish all modules with exact version
+//   node modules/ignis-modules-publish.js --dev            # publish current versions as "-dev.N" with "dev" tag
+//   node modules/ignis-modules-publish.js --dev --version 2.0.0  # exact version as "-dev.N" with "dev" tag
 
 import { execSync } from 'child_process';
 import { readFileSync, writeFileSync } from 'fs';
@@ -30,13 +32,19 @@ let exactVersion;
 const args = process.argv.slice(2);
 const versionArgIndex = args.findIndex(arg => arg === '--version');
 if (versionArgIndex !== -1) {
-  const versionArg = args[versionArgIndex];
   exactVersion = args[versionArgIndex + 1];
   if (!exactVersion) {
     console.error('Missing version. Expected a value, e.g. --version 2.0.0');
     process.exit(1);
   }
   args.splice(versionArgIndex, 2);
+}
+
+// --dev publishes "-dev.N" versions under the "dev" npm tag
+const devArgIndex = args.indexOf('--dev');
+const isDev = devArgIndex !== -1;
+if (isDev) {
+  args.splice(devArgIndex, 1);
 }
 
 // Filter modules by comma-separated partial names (e.g. "ui,db")
@@ -76,11 +84,31 @@ function bumpPatch(version) {
   return parts.join('.');
 }
 
-// Step 1: Set the requested version or bump patch, then publish each module
+const DEV_SUFFIX = /-dev\.(\d+)$/;
+
+function stripDevSuffix(version) {
+  return version.replace(DEV_SUFFIX, '');
+}
+
+// "2.0.0" -> "2.0.0-dev.1", "2.0.0-dev.3" -> "2.0.0-dev.4"
+function nextDevVersion(version) {
+  const match = version.match(DEV_SUFFIX);
+  if (match) {
+    return version.replace(DEV_SUFFIX, `-dev.${Number(match[1]) + 1}`);
+  }
+  return `${version}-dev.1`;
+}
+
+// Step 1: Set the requested version (or bump / add dev suffix), then publish each module
 for (const mod of modules) {
   const moduleDir = join(MODULES_DIR, mod);
   const pkg = readPkg(moduleDir);
-  const newVersion = exactVersion ?? bumpPatch(pkg.version);
+  // Release from a dev series keeps the base version (e.g. 2.0.0-dev.3 -> 2.0.0), no bump
+  const newVersion = isDev
+    ? nextDevVersion(exactVersion ?? pkg.version)
+    : exactVersion ?? (DEV_SUFFIX.test(pkg.version)
+      ? stripDevSuffix(pkg.version)
+      : bumpPatch(pkg.version));
 
   console.log(`[${mod}] ${pkg.name}: ${pkg.version} -> ${newVersion}`);
 
@@ -90,7 +118,8 @@ for (const mod of modules) {
     JSON.stringify(pkg, null, 2) + '\n'
   );
 
-  run('pnpm publish --access public --no-git-checks', moduleDir);
+  const tagArg = isDev ? ' --tag dev' : '';
+  run(`pnpm publish --access public --no-git-checks${tagArg}`, moduleDir);
 }
 
 console.log('');
