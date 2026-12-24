@@ -6,12 +6,19 @@ import app from '../../package.json' with { type: 'json' }
 
 const { version, packageManager, config } = app
 
+// skip checks for dev versions (tag may not exist)
+const skipCheck = version.includes('-dev.')
+if (skipCheck) {
+  console.warn(`Dev version ${version} - skipping version checks`)
+}
+
 // Nuxt Ignis version - should match package.json
 
 const ignisVersion = `TARGET_VERSION = '${version}'`
 
 describe(`Nuxt Ignis version should be the same in setup.js as in package.json (${version})`, () => {
   test('setup.js', () => {
+    if (skipCheck) return
     expect(hasText({ targetPath: 'bin/setup.js', pattern: ignisVersion })).toBe(true)
   })
 })
@@ -20,18 +27,22 @@ const ignisLink = `https://raw.githubusercontent.com/AloisSeckar/nuxt-ignis/refs
 
 describe(`Nuxt Ignis links should lead to same version tag as in package.json (${version})`, () => {
   test('set-app-vue.js', () => {
+    if (skipCheck) return
     expect(hasText({ targetPath: 'bin/set-app-vue.js', pattern: ignisLink })).toBe(true)
   })
 
   test('set-css.js', () => {
+    if (skipCheck) return
     expect(hasText({ targetPath: 'bin/set-css.js', pattern: ignisLink })).toBe(true)
   })
 
   test('set-eslint.js', () => {
+    if (skipCheck) return
     expect(hasText({ targetPath: 'bin/set-eslint.js', pattern: ignisLink })).toBe(true)
   })
 
   test('set-netlify.js', () => {
+    if (skipCheck) return
     expect(hasText({ targetPath: 'bin/set-netlify.js', pattern: ignisLink })).toBe(true)
   })
 })
@@ -42,6 +53,7 @@ const pnpmVersion = packageManager?.split('@')[1] || 'unknown'
 
 describe(`pnpm version should be the same as in package.json (${pnpmVersion})`, () => {
   test('setup.js', () => {
+    if (skipCheck) return
     expect(hasText({ targetPath: 'bin/setup.js', pattern: `'packageManager', 'pnpm@${pnpmVersion}'` })).toBe(true)
   })
 })
@@ -52,6 +64,7 @@ const date = config?.date || 'unknown'
 
 describe(`nuxt.config.ts compatibilityDate should be the same as in package.json (${date})`, () => {
   test('setup.js', () => {
+    if (skipCheck) return
     expect(hasText({ targetPath: 'nuxt.config.ts', pattern: `compatibilityDate: '${date}',` })).toBe(true)
   })
 })
@@ -65,6 +78,7 @@ const specLink = `https://raw.githubusercontent.com/AloisSeckar/nuxt-spec/refs/t
 
 describe(`Nuxt Spec links should lead to same version tag as in package.json (${specVersion})`, () => {
   test('setup.js', () => {
+    if (skipCheck) return
     expect(hasText({ targetPath: 'bin/setup.js', pattern: specLink })).toBe(true)
   })
 })
