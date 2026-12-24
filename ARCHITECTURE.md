@@ -77,6 +77,36 @@ The core feature orchestrator in `core/modules/02-features.ts` reads `nuxt.confi
 - Cross-project type-check runner: `tsc-all.js`
 - Documentation dev/build: `docs/package.json`
 
+## Ignis Configuration Surfaces
+
+An Ignis option must stay aligned across every configuration surface that participates in
+its public API or resolution. When adding or changing an option, update and verify this list:
+
+| Surface | Files and responsibilities |
+| --- | --- |
+| Public Nuxt config | `nuxt.config.ts` files and `ignis.*` values in demo applications; `NuxtConfig.ignis` accepts `Partial<IgnisOptions>` or `false` |
+| Environment variables | `NUXT_PUBLIC_IGNIS_*` variables from `.env` or hosting environment; `core/.env.example` has no package defaults by policy |
+| Option types | `core/modules/01-config.ts`, `core/modules/02-features.ts`, and `modules/*/src/module.ts`; add the option to `IgnisConfigOptions`, the relevant `Ignis*Options`, `IgnisOptions`, `IgnisPublicRuntimeConfig`, and `NuxtConfig.ignis` where applicable |
+| Environment bridge | `core/modules/utils/env-apply.ts` maps environment variables into `IgnisOptions` and gives environment variables precedence over `nuxt.config.ts` values |
+| Environment validation | `core/modules/utils/env-validate.ts` rejects object-node variables and validates boolean and enum values; keep forbidden-node lists and allowed-value lists synchronized |
+| Preset resolution | `core/modules/utils/presets.ts` translates preset values into module option objects; `core/modules/utils/activation.ts` decides whether a domain module is active |
+| Feature dispatch | `core/modules/02-features.ts` reads resolved options, activates submodules, applies duplicate warnings, and fills inactive runtime config sections |
+| Core config application | `core/modules/01-config.ts` applies HTML, Nuxt, logging, and warning defaults and modifies Nuxt options or public runtime config |
+| Module dependencies and setup | `modules/*/src/ignis*Setup.ts` owns defaults, dependency activation, Nuxt option changes, defu merges, and public runtime config injection; `modules/*/src/module.ts` exposes the matching types |
+| Resolved runtime config | `useRuntimeConfig().public.ignis.*` mirrors the resolved option hierarchy; Nuxt receives it from the feature orchestrator and submodule setup functions |
+| Diagnostics and output | `core/nuxt.config.ts` writes `public/_ignis-config.json` and `public/_nuxt-config.json` at the `ready` hook; `core/overview.ts` describes resolved modules and settings in console output |
+| Documentation and examples | `docs/2-5-full-reference.md` lists the public option and default; feature/configuration docs under `docs/` and relevant `.env.example`/`nuxt.config.ts` files show it to users |
+| Unit and integration coverage | `core/test/unit/env.test.ts`, `core/test/unit/presets.test.ts`, module setup/dependency tests under `modules/*/test/`, and demo e2e baselines verify resolution and behavior |
+
+Configuration resolution order is:
+
+1. Start with `ignis` values from `nuxt.config.ts`.
+2. Validate `NUXT_PUBLIC_IGNIS_*` variables in `envValidate()`.
+3. Apply environment variables over direct Nuxt config values in `envApply()`.
+4. Resolve presets and active modules.
+5. Inject resolved values into public runtime config and apply Nuxt-specific options.
+6. Read the final state from `nuxt.options.ignis` and `useRuntimeConfig().public.ignis`.
+
 ## Conventions
 
 - Environment settings use `NUXT_PUBLIC_IGNIS_<AREA>_<KEY>` names and override direct Nuxt configuration values.
