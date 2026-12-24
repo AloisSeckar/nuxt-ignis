@@ -117,9 +117,13 @@ const IGNIS_CONFIG_NODES: Record<string, string[]> = {
 }
 
 /**
- * Validates that no protected config variable is set directly via env.
- * I.e. having `NUXT_PUBLIC_IGNIS_CONFIG=true` would trigger the error.
- * This guard causes startup to fail fast when such issues are detected.
+ * Validates that:
+ * 1) No protected config variable is set directly via .env file
+ *    - For example having `NUXT_PUBLIC_IGNIS_CONFIG=true` would trigger an error.
+ *    - This guard causes startup to fail fast when such issues are detected.
+ * 2) Boolean and enum environment variables have valid values
+ *    - Forbids passing anything else than `true` or `false` for boolean variables.
+ *    - Restricts enum variables to their allowed set of string literals.
  */
 export function envValidate(): void {
   const violations: string[] = []
@@ -129,6 +133,69 @@ export function envValidate(): void {
       violations.push(
         `  • "${forbiddenKey}" is an object node and must not be set directly.\n`
         + `    Use one of: ${suggestions.join(', ')}`,
+      )
+    }
+  }
+
+  // #215 - reject malformed boolean and enum values instead of silently disabling features
+
+  const BOOLEAN_ENV_KEYS = [
+    'NUXT_PUBLIC_IGNIS_CONFIG_NUXT_SSR',
+    'NUXT_PUBLIC_IGNIS_CONFIG_NUXT_PAGES',
+    'NUXT_PUBLIC_IGNIS_CONFIG_NUXT_ERROR',
+    'NUXT_PUBLIC_IGNIS_CONFIG_WARN_DUPLICATES',
+    'NUXT_PUBLIC_IGNIS_DEFAULT_ESLINT',
+    'NUXT_PUBLIC_IGNIS_DEFAULT_FONTS',
+    'NUXT_PUBLIC_IGNIS_DEFAULT_IMAGE',
+    'NUXT_PUBLIC_IGNIS_DEFAULT_SCRIPTS',
+    'NUXT_PUBLIC_IGNIS_DEFAULT_SECURITY',
+    'NUXT_PUBLIC_IGNIS_DEFAULT_AUTH',
+    'NUXT_PUBLIC_IGNIS_DEFAULT_VUEUSE',
+    'NUXT_PUBLIC_IGNIS_DEFAULT_PINIA',
+    'NUXT_PUBLIC_IGNIS_DEFAULT_CSS',
+    'NUXT_PUBLIC_IGNIS_UI_TAILWIND',
+    'NUXT_PUBLIC_IGNIS_UI_OPENPROPS',
+    'NUXT_PUBLIC_IGNIS_UI_CHARTS',
+    'NUXT_PUBLIC_IGNIS_UI_UI',
+    'NUXT_PUBLIC_IGNIS_DB_NEON_ENABLED',
+    'NUXT_PUBLIC_IGNIS_DB_SUPABASE_ENABLED',
+    'NUXT_PUBLIC_IGNIS_FORMS_FORMKIT_ENABLED',
+    'NUXT_PUBLIC_IGNIS_FORMS_VUEFORM_ENABLED',
+    'NUXT_PUBLIC_IGNIS_VALIDATION_ZOD',
+    'NUXT_PUBLIC_IGNIS_VALIDATION_VALIBOT',
+    'NUXT_PUBLIC_IGNIS_CONTENT_CONTENT_ENABLED',
+    'NUXT_PUBLIC_IGNIS_CONTENT_I18N_ENABLED',
+    'NUXT_PUBLIC_IGNIS_CONTENT_SEO_ENABLED',
+    'NUXT_PUBLIC_IGNIS_CONTENT_SEO_STATICSITE',
+    'NUXT_PUBLIC_IGNIS_CONTENT_SOCIAL_ENABLED',
+    'NUXT_PUBLIC_IGNIS_CONTENT_PSLO_ENABLED',
+    'NUXT_PUBLIC_IGNIS_CONTENT_PSLO_CONTENT',
+    'NUXT_PUBLIC_IGNIS_UTILS_EQUIPMENT_ENABLED',
+    'NUXT_PUBLIC_IGNIS_UTILS_REGEXP_ENABLED',
+  ]
+
+  for (const key of BOOLEAN_ENV_KEYS) {
+    const value = process.env[key]
+    if (value !== undefined && value !== 'true' && value !== 'false') {
+      violations.push(
+        `  • "${key}" must be either "true" or "false". Received: "${value}".`,
+      )
+    }
+  }
+
+  const ENUM_ENV_VALUES: Record<string, string[]> = {
+    NUXT_PUBLIC_IGNIS_PRESET_UI: ['nuxt-ui', 'tailwind', 'off'],
+    NUXT_PUBLIC_IGNIS_PRESET_DB: ['neon', 'supabase', 'off'],
+    NUXT_PUBLIC_IGNIS_PRESET_FORMS: ['vueform', 'formkit', 'off'],
+    NUXT_PUBLIC_IGNIS_PRESET_VALIDATION: ['zod', 'valibot', 'off'],
+    NUXT_PUBLIC_IGNIS_CONFIG_LOG_LEVEL: ['info', 'warn', 'error', 'debug'],
+  }
+
+  for (const [key, allowedValues] of Object.entries(ENUM_ENV_VALUES)) {
+    const value = process.env[key]
+    if (value !== undefined && !allowedValues.includes(value)) {
+      violations.push(
+        `  • "${key}" must be one of: ${allowedValues.map(v => `"${v}"`).join(' | ')}. Received: "${value}".`,
       )
     }
   }

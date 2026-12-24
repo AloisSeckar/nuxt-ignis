@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, test } from 'vitest'
 import { envApply } from '../../modules/utils/env-apply'
+import { envValidate } from '../../modules/utils/env-validate'
 
 // `envApply` is the helper function that transforms given .env variables
 // into `ignis` config object prior to Nuxt Ignis module resolution
@@ -11,6 +12,54 @@ describe('unit tests for `envApply` function', () => {
   beforeEach(() => {
     // restore env before each test
     process.env = { ...OLD_ENV }
+  })
+
+  test('envValidate - accepts missing and valid boolean and enum values', () => {
+    process.env.NUXT_PUBLIC_IGNIS_CONFIG_NUXT_SSR = 'true'
+    process.env.NUXT_PUBLIC_IGNIS_CONFIG_WARN_DUPLICATES = 'false'
+    process.env.NUXT_PUBLIC_IGNIS_PRESET_UI = 'tailwind'
+    process.env.NUXT_PUBLIC_IGNIS_CONFIG_LOG_LEVEL = 'debug'
+
+    expect(() => envValidate()).not.toThrow()
+  })
+
+  test.each([
+    ['TRUE', 'boolean'],
+    ['tru', 'boolean'],
+    ['1', 'boolean'],
+  ])('envValidate - rejects malformed boolean value "%s"', (value) => {
+    process.env.NUXT_PUBLIC_IGNIS_CONFIG_NUXT_SSR = value
+
+    expect(() => envValidate()).toThrow(/NUXT_PUBLIC_IGNIS_CONFIG_NUXT_SSR/)
+  })
+
+  test.each([
+    ['NUXT_PUBLIC_IGNIS_PRESET_UI', 'invalid'],
+    ['NUXT_PUBLIC_IGNIS_PRESET_DB', 'TRUE'],
+    ['NUXT_PUBLIC_IGNIS_PRESET_FORMS', '1'],
+    ['NUXT_PUBLIC_IGNIS_PRESET_VALIDATION', 'zod '],
+    ['NUXT_PUBLIC_IGNIS_CONFIG_LOG_LEVEL', 'verbose'],
+  ])('envValidate - rejects invalid enum value in %s', (key, value) => {
+    process.env[key] = value
+
+    expect(() => envValidate()).toThrow(new RegExp(key))
+  })
+
+  test('envApply - false environment value overrides enabled config', () => {
+    const ignisConfig = {
+      ui: { ui: true },
+      db: { neon: { enabled: true } },
+      validation: { zod: true },
+    }
+    process.env.NUXT_PUBLIC_IGNIS_UI_UI = 'false'
+    process.env.NUXT_PUBLIC_IGNIS_DB_NEON_ENABLED = 'false'
+    process.env.NUXT_PUBLIC_IGNIS_VALIDATION_ZOD = 'false'
+
+    envApply(ignisConfig)
+
+    expect(ignisConfig.ui.ui).toBe(false)
+    expect(ignisConfig.db.neon.enabled).toBe(false)
+    expect(ignisConfig.validation.zod).toBe(false)
   })
 
   // output with no settings and no .env provided
