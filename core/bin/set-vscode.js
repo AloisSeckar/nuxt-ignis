@@ -14,7 +14,6 @@ export async function setVSCode() {
     await createFileFromWebTemplate('https://raw.githubusercontent.com/AloisSeckar/nuxt-ignis/refs/tags/v0.6.2/core/bin/templates/vscode-settings.json.template', '.vscode/settings.json')
   } catch (error) {
     console.error('Error creating VS Code settings file:\n', error.message)
+    throw error
   }
-  // make sure the process won't hang
-  process.exit(0)
 }

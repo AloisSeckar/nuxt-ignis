@@ -30,6 +30,13 @@ const TARGET_VERSION = '0.6.2'
  * 10) run install command
  */
 export async function nuxtIgnisSetup(autoRun = false) {
+  // #216 - track caught setup failures and do not always return success
+  let hasFailure = false
+  const reportError = (message, error) => {
+    console.error(`${message}:\n`, error.message)
+    hasFailure = true
+  }
+
   showMessage('NUXT IGNIS SETUP')
   showMessage('This CLI tool will help you include Nuxt Ignis in your project.')
   showMessage('Refer to the documentation for more information.', 2)
@@ -44,7 +51,7 @@ export async function nuxtIgnisSetup(autoRun = false) {
     await updateJsonFile('package.json', 'dependencies', { 'nuxt-ignis': TARGET_VERSION },
       isAutoRun, 'This will add \'nuxt-ignis\' dependency to your \'package.json\'. Proceed?')
   } catch (error) {
-    console.error('Error adding \'nuxt-ignis\' dependency:\n', error.message)
+    reportError('Error adding \'nuxt-ignis\' dependency', error)
   }
 
   // 2 - remove now obsolete nuxt, vue and vue-router from package.json
@@ -54,42 +61,42 @@ export async function nuxtIgnisSetup(autoRun = false) {
       try {
         await removeFromJsonFile('package.json', 'dependencies.nuxt', true)
       } catch (error) {
-        console.error('Error removing \'nuxt\' dependency:\n', error.message)
+        reportError('Error removing \'nuxt\' dependency', error)
       }
     }
     if (hasJsonKey('package.json', 'dependencies.vue')) {
       try {
         await removeFromJsonFile('package.json', 'dependencies.vue', true)
       } catch (error) {
-        console.error('Error removing \'vue\' dependency:\n', error.message)
+        reportError('Error removing \'vue\' dependency', error)
       }
     }
     if (hasJsonKey('package.json', 'dependencies.vue-router')) {
       try {
         await removeFromJsonFile('package.json', 'dependencies.vue-router', true)
       } catch (error) {
-        console.error('Error removing \'vue-router\' dependency:\n', error.message)
+        reportError('Error removing \'vue-router\' dependency', error)
       }
     }
     if (hasJsonKey('package.json', 'devDependencies.nuxt')) {
       try {
         await removeFromJsonFile('package.json', 'devDependencies.nuxt', true)
       } catch (error) {
-        console.error('Error removing \'nuxt\' devDependency:\n', error.message)
+        reportError('Error removing \'nuxt\' devDependency', error)
       }
     }
     if (hasJsonKey('package.json', 'devDependencies.vue')) {
       try {
         await removeFromJsonFile('package.json', 'devDependencies.vue', true)
       } catch (error) {
-        console.error('Error removing \'vue\' devDependency:\n', error.message)
+        reportError('Error removing \'vue\' devDependency', error)
       }
     }
     if (hasJsonKey('package.json', 'devDependencies.vue-router')) {
       try {
         await removeFromJsonFile('package.json', 'devDependencies.vue-router', true)
       } catch (error) {
-        console.error('Error removing \'vue-router\' devDependency:\n', error.message)
+        reportError('Error removing \'vue-router\' devDependency', error)
       }
     }
   }
@@ -102,7 +109,7 @@ export async function nuxtIgnisSetup(autoRun = false) {
       try {
         await updateJsonFile('package.json', 'packageManager', 'pnpm@12.26.0', true)
       } catch (error) {
-        console.error('Error setting packageManager:\n', error.message)
+        reportError('Error setting packageManager', error)
       }
     }
   }
@@ -118,7 +125,7 @@ export async function nuxtIgnisSetup(autoRun = false) {
           'pnpm-workspace.yaml', isAutoRun, 'This will add \'pnpm-workspace.yaml\' file for your project. Continue?')
       }
     } catch (error) {
-      console.error('Error setting \'pnpm-workspace.yaml\':\n', error.message)
+      reportError('Error setting \'pnpm-workspace.yaml\'', error)
     }
   }
 
@@ -134,7 +141,7 @@ export async function nuxtIgnisSetup(autoRun = false) {
     // remove compatibility date if present
     await removeFromTextFile('nuxt.config.ts', 'compatibilityDate', isAutoRun, 'This will remove existing compatibility date from your \'nuxt.config.ts\'. Continue?')
   } catch (error) {
-    console.error('Error adjusting \'nuxt.config.ts\':\n', error.message)
+    reportError('Error adjusting \'nuxt.config.ts\'', error)
   }
 
   // 6 - .gitignore file
@@ -147,7 +154,7 @@ export async function nuxtIgnisSetup(autoRun = false) {
       '_nuxt-config.json',
     ], isAutoRun, 'This will add Nuxt Ignis-related entries into your \'.gitignore\'. Continue?')
   } catch (error) {
-    console.error('Error updating .gitignore file:\n', error.message)
+    reportError('Error updating .gitignore file', error)
   }
 
   // 7 - replace default Nuxt app.vue with Nuxt Ignis default
@@ -156,8 +163,7 @@ export async function nuxtIgnisSetup(autoRun = false) {
     try {
       appVueContent = readFileSync('app/app.vue', 'utf-8')
     } catch (error) {
-      // ignore read errors
-      console.warn('Failed to read existing \'app/app.vue\':\n', error.message)
+      reportError('Failed to read existing \'app/app.vue\'', error)
     }
     if (appVueContent.includes('<NuxtWelcome />')) {
       const replaceAppVue = isAutoRun || await promptUser('Default Nuxt \'app/app.vue\' detected. This will replace it with Nuxt Ignis default. Continue?')
@@ -165,7 +171,7 @@ export async function nuxtIgnisSetup(autoRun = false) {
         try {
           await createFileFromWebTemplate(`https://raw.githubusercontent.com/AloisSeckar/nuxt-ignis/refs/tags/${TARGET_VERSION}/core/app/app.vue`, 'app/app.vue', true)
         } catch (error) {
-          console.error('Error replacing \'app/app.vue\':\n', error.message)
+          reportError('Error replacing \'app/app.vue\'', error)
         }
       }
     }
@@ -179,7 +185,7 @@ export async function nuxtIgnisSetup(autoRun = false) {
       await createFileFromWebTemplate('https://raw.githubusercontent.com/AloisSeckar/nuxt-spec/refs/tags/v0.4.3/config/templates/vitest.config.ts.template',
         'vitest.config.ts', true, 'This will create a new \'vitest.config.ts\' file for your project. Continue?')
     } catch (error) {
-      console.error('Error setting up \'vitest.config.ts\':\n', error.message)
+      reportError('Error setting up \'vitest.config.ts\'', error)
     }
 
     // create .nuxtrc to prevent @nuxt/test-utils setup from running automatically on first start
@@ -187,7 +193,7 @@ export async function nuxtIgnisSetup(autoRun = false) {
       try {
         await createFileFromWebTemplate(`https://raw.githubusercontent.com/AloisSeckar/nuxt-ignis/refs/tags/${TARGET_VERSION}/core/bin/templates/nuxtrc.template`, '.nuxtrc', isAutoRun, 'This will create a \'.nuxtrc\' file to prevent @nuxt/test-utils setup from running automatically when dev server starts. Continue?')
       } catch (error) {
-        console.error('Error creating \'.nuxtrc\':\n', error.message)
+        reportError('Error creating \'.nuxtrc\'', error)
       }
     }
 
@@ -199,7 +205,7 @@ export async function nuxtIgnisSetup(autoRun = false) {
         'test-i': 'vitest',
       }, true, 'This will adjust the test-related commands in your \'package.json\'. Continue?')
     } catch (error) {
-      console.error('Error adjusting scripts in \'package.json\':\n', error.message)
+      reportError('Error adjusting scripts in \'package.json\'', error)
     }
 
     // create sample test files
@@ -209,31 +215,31 @@ export async function nuxtIgnisSetup(autoRun = false) {
         await createFileFromWebTemplate('https://raw.githubusercontent.com/AloisSeckar/nuxt-spec/refs/tags/v0.4.3/test/browser/vitest-browser.test.ts',
           'test/browser/vitest-browser.test.ts', true)
       } catch (error) {
-        console.error('Error setting up \'vitest-browser.test.ts\':\n', error.message)
+        reportError('Error setting up \'vitest-browser.test.ts\'', error)
       }
       try {
         await createFileFromWebTemplate('https://raw.githubusercontent.com/AloisSeckar/nuxt-spec/refs/tags/v0.4.3/test/e2e/nuxt-e2e.test.ts',
           'test/e2e/nuxt-e2e.test.ts', true)
       } catch (error) {
-        console.error('Error setting up \'nuxt-e2e.test.ts\':\n', error.message)
+        reportError('Error setting up \'nuxt-e2e.test.ts\'', error)
       }
       try {
         await createFileFromWebTemplate('https://raw.githubusercontent.com/AloisSeckar/nuxt-spec/refs/tags/v0.4.3/test/e2e/nuxt-visual.test.ts',
           'test/e2e/nuxt-visual.test.ts', true)
       } catch (error) {
-        console.error('Error setting up \'nuxt-visual.test.ts\':\n', error.message)
+        reportError('Error setting up \'nuxt-visual.test.ts\'', error)
       }
       try {
         await createFileFromWebTemplate('https://raw.githubusercontent.com/AloisSeckar/nuxt-spec/refs/tags/v0.4.3/test/nuxt/nuxt-unit.test.ts',
           'test/nuxt/nuxt-unit.test.ts', true)
       } catch (error) {
-        console.error('Error setting up \'nuxt-unit.test.ts\':\n', error.message)
+        reportError('Error setting up \'nuxt-unit.test.ts\'', error)
       }
       try {
         await createFileFromWebTemplate('https://raw.githubusercontent.com/AloisSeckar/nuxt-spec/refs/tags/v0.4.3/test/unit/vitest-unit.test.ts',
           'test/unit/vitest-unit.test.ts', true)
       } catch (error) {
-        console.error('Error setting up \'vitest-unit.test.ts\':\n', error.message)
+        reportError('Error setting up \'vitest-unit.test.ts\'', error)
       }
     }
   }
@@ -245,42 +251,42 @@ export async function nuxtIgnisSetup(autoRun = false) {
       try {
         await deletePath('node_modules', true)
       } catch (error) {
-        console.error('Error deleting \'node_modules\':\n', error.message)
+        reportError('Error deleting \'node_modules\'', error)
       }
     }
     if (pathExists('package-lock.json')) {
       try {
         await deletePath('package-lock.json', true)
       } catch (error) {
-        console.error('Error deleting \'package-lock.json\':\n', error.message)
+        reportError('Error deleting \'package-lock.json\'', error)
       }
     }
     if (pathExists('pnpm-lock.yaml')) {
       try {
         await deletePath('pnpm-lock.yaml', true)
       } catch (error) {
-        console.error('Error deleting \'pnpm-lock.yaml\':\n', error.message)
+        reportError('Error deleting \'pnpm-lock.yaml\'', error)
       }
     }
     if (pathExists('yarn.lock')) {
       try {
         await deletePath('yarn.lock', true)
       } catch (error) {
-        console.error('Error deleting \'yarn.lock\':\n', error.message)
+        reportError('Error deleting \'yarn.lock\'', error)
       }
     }
     if (pathExists('bun.lockb')) {
       try {
         await deletePath('bun.lockb', true)
       } catch (error) {
-        console.error('Error deleting \'bun.lockb\':\n', error.message)
+        reportError('Error deleting \'bun.lockb\'', error)
       }
     }
     if (pathExists('deno.lock')) {
       try {
         await deletePath('deno.lock', true)
       } catch (error) {
-        console.error('Error deleting \'deno.lock\':\n', error.message)
+        reportError('Error deleting \'deno.lock\'', error)
       }
     }
   }
@@ -292,8 +298,12 @@ export async function nuxtIgnisSetup(autoRun = false) {
       showMessage(`Running \`${packageManager} install\`...`)
       execSync(`${packageManager} install`, { stdio: 'inherit' })
     } catch (error) {
-      console.error(`Error running \`${packageManager} install\`:\n`, error.message)
+      reportError(`Error running \`${packageManager} install\``, error)
     }
+  }
+
+  if (hasFailure) {
+    throw new Error('Nuxt Ignis setup completed with errors.')
   }
 
   // inform user
@@ -302,7 +312,4 @@ export async function nuxtIgnisSetup(autoRun = false) {
   if (!runInstall) {
     showMessage(`Proceed with \`${packageManager} install\` to get started.`)
   }
-
-  // make sure the process won't hang
-  process.exit(0)
 }

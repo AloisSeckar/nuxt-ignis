@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 
 import { getPackageManager } from 'elrh-cosca'
+import { resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 /**
  * CLI tool to scaffold necessary adjustments in project folder.
@@ -17,17 +19,14 @@ import { getPackageManager } from 'elrh-cosca'
  * (no prompts, force = true) or manual mode (with prompts, force = false).
  */
 
-// get parameters passed by user
-const args = process.argv.slice(2);
-
 // execute actions based on first param
 // additional params might be passed into the called functions
-(async () => {
+export async function runCLI(args = process.argv.slice(2)) {
   let status = 0
   try {
     switch (args[0]) {
       case 'setup':
-        await (await import('./setup.js')).nuxtIgnisSetup(args[1] || false)
+        await (await import('./setup.js')).nuxtIgnisSetup(parseAutoRunArg(args[1]))
         break
       case 'set-app-vue':
         await (await import('./set-app-vue.js')).setAppVue()
@@ -45,15 +44,22 @@ const args = process.argv.slice(2);
         await (await import('./set-vscode.js')).setVSCode()
         break
       default:
-        console.log(`Usage: \`${getCmd()} nuxt-ignis setup|set-css|set-eslint|set-app-vue|set-netlify|set-vscode [true|false]\``)
+        console.warn(`Usage: \`${getCmd()} nuxt-ignis setup|set-css|set-eslint|set-app-vue|set-netlify|set-vscode [true|false]\``)
         status = 1
     }
   } catch (error) {
     console.error('Unexpected Nuxt Ignis error:', error.message)
     status = 1
   }
-  process.exit(status)
-})()
+  return status
+}
+
+// #216 - ensure that true/false values are correctly processed for auto-run setting
+export function parseAutoRunArg(value) {
+  if (value === undefined || value === 'false') return false
+  if (value === 'true') return true
+  throw new Error('The setup mode must be "true" or "false".')
+}
 
 // try detecting what package manager was used
 // to give user apropriate usage hint
@@ -71,4 +77,9 @@ function getCmd() {
     default:
       return 'npx'
   }
+}
+
+// only run when CLI script is directly invoked
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  process.exit(await runCLI())
 }

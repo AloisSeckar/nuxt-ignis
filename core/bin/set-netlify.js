@@ -14,7 +14,6 @@ export async function setNetlify() {
     await createFileFromWebTemplate('https://raw.githubusercontent.com/AloisSeckar/nuxt-ignis/refs/tags/v0.6.2/core/bin/templates/netlify.toml.template', 'netlify.toml')
   } catch (error) {
     console.error('Error creating Netlify TOML file:\n', error.message)
+    throw error
   }
-  // make sure the process won't hang
-  process.exit(0)
 }
