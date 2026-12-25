@@ -7,7 +7,7 @@ import {
   pathExists, promptUser, removeFromJsonFile, removeFromTextFile, showMessage,
   updateConfigFile, updateJsonFile, updateTextFile,
 } from 'elrh-cosca'
-import { IGNIS_VERSION } from './utils.js'
+import { getErrorDetails, IGNIS_VERSION } from './utils.js'
 
 /**
  * CLI tool to setup Nuxt Ignis for a new project.
@@ -31,8 +31,16 @@ import { IGNIS_VERSION } from './utils.js'
 export async function nuxtIgnisSetup(autoRun = false) {
   // #216 - track caught setup failures and do not always return success
   let hasFailure = false
+
+  /**
+   * Error reporting helper making sure any error encountered during setup
+   * is displayed and flagged.
+   *
+   * @param {string} message Explanation to be displayed to user.
+   * @param {unknown} error The caught error object itself.
+   */
   const reportError = (message, error) => {
-    console.error(`${message}:\n`, error.message)
+    console.error(`${message}:\n`, getErrorDetails(error))
     hasFailure = true
   }
 

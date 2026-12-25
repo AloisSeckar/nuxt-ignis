@@ -81,6 +81,14 @@ describe('standalone CLI setup', () => {
     expect(errorSpy).toHaveBeenCalledWith(expect.stringContaining('Error running `pnpm install`'), 'install failed')
   })
 
+  test.each(['setup failed', null])('reports non-Error setup failures', async (error) => {
+    vi.mocked(updateJsonFile).mockRejectedValueOnce(error)
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
+
+    await expect(setup(true)).rejects.toThrow('Nuxt Ignis setup completed with errors.')
+    expect(errorSpy).toHaveBeenCalledWith('Error adding \'nuxt-ignis\' dependency:\n', error)
+  })
+
   test('rejects an unrecognized package manager before execution', async () => {
     vi.mocked(getPackageManager).mockReturnValueOnce('pnpm & echo' as ReturnType<typeof getPackageManager>)
     vi.spyOn(console, 'error').mockImplementation(() => {})

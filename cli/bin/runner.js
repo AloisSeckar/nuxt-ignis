@@ -1,4 +1,5 @@
 import { getPackageManager } from 'elrh-cosca'
+import { getErrorDetails } from './utils.js'
 
 /**
  * CLI tool to scaffold necessary adjustments in project folder.
@@ -47,8 +48,7 @@ export async function runCLI(args = process.argv.slice(2)) {
         status = 1
     }
   } catch (error) {
-    const msg = error instanceof Error ? error.message : error
-    console.error('Unexpected Nuxt Ignis error:', msg)
+    console.error('Unexpected Nuxt Ignis error:', getErrorDetails(error))
     status = 1
   }
   return status

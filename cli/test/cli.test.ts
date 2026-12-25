@@ -120,4 +120,13 @@ describe('standalone CLI', () => {
     expect(status).toBe(1)
     expect(errorSpy).toHaveBeenCalledWith(`${message}:\n`, 'template unavailable')
   })
+
+  test.each(['template unavailable', null])('reports non-Error template failures', async (error) => {
+    vi.mocked(createFileFromWebTemplate).mockRejectedValueOnce(error)
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
+
+    expect(await standaloneCLI.runCLI(['set-css'])).toBe(1)
+    expect(errorSpy).toHaveBeenCalledWith('Error creating Ignis CSS file:\n', error)
+    expect(errorSpy).toHaveBeenCalledWith('Unexpected Nuxt Ignis error:', error)
+  })
 })

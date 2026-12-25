@@ -4,6 +4,15 @@ import { createFileFromWebTemplate } from 'elrh-cosca'
 export const IGNIS_VERSION = '0.7.0-dev.1'
 
 /**
+ * Get the message from an Error or return the thrown value.
+ * @param {unknown} error - Thrown value.
+ * @returns {unknown} Error message or original value.
+ */
+export function getErrorDetails(error) {
+  return error instanceof Error ? error.message : error
+}
+
+/**
  * Download a Nuxt Ignis template and report any failure.
  * @param {string} sourcePath - Path in the Nuxt Ignis repository.
  * @param {string} targetPath - Path to create in the project.
@@ -17,7 +26,7 @@ export async function createIgnisFile(sourcePath, targetPath, errorMessage) {
       targetPath,
     })
   } catch (error) {
-    console.error(`${errorMessage}:\n`, error.message)
+    console.error(`${errorMessage}:\n`, getErrorDetails(error))
     throw error
   }
 }
