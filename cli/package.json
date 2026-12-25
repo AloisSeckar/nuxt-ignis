@@ -28,7 +28,9 @@
     "./cli": "./bin/runner.js"
   },
   "scripts": {
-    "test": "vitest run"
+    "eslint": "eslint .",
+    "test": "vitest run",
+    "test:types": "tsc --noEmit"
   },
   "dependencies": {
     "elrh-cosca": "catalog:"

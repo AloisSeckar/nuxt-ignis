@@ -1,5 +1,5 @@
 import { createRequire } from 'node:module'
-import { createFileFromWebTemplate } from 'elrh-cosca'
+import { createFileFromWebTemplate, getPackageManager } from 'elrh-cosca'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 import cliPackage from '../package.json' with { type: 'json' }
 import corePackage from '../../core/package.json' with { type: 'json' }
@@ -73,6 +73,20 @@ describe('standalone CLI', () => {
 
     expect(status).toBe(1)
     expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining('npx nuxt-ignix setup'))
+  })
+
+  test.each([
+    [new Error('unexpected failure'), 'unexpected failure'],
+    ['unexpected failure', 'unexpected failure'],
+    [null, null],
+  ])('reports unexpected thrown values and returns failure status', async (error, message) => {
+    vi.mocked(getPackageManager).mockImplementationOnce(() => {
+      throw error
+    })
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
+
+    expect(await standaloneCLI.runCLI(['invalid-command'])).toBe(1)
+    expect(errorSpy).toHaveBeenCalledWith('Unexpected Nuxt Ignis error:', message)
   })
 
   test.each([

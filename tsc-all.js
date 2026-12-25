@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Service script to type-check core, demos and modules one by one (cross-platform)
+// Service script to type-check CLI, core, docs, demos and modules one by one (cross-platform)
 //
 // Usage:
 //   node tsc-all.js              # type-check all sub-projects
@@ -64,6 +64,7 @@ const subDirs = (dir) =>
 
 const ALL_TARGETS = [
   { label: 'core', dir: join(ROOT_DIR, 'core') },
+  { label: 'cli', dir: join(ROOT_DIR, 'cli') },
   { label: 'docs', dir: join(ROOT_DIR, 'docs') },
   ...subDirs(DEMOS_DIR).map(entry => ({ label: `demos/${entry}`, dir: join(DEMOS_DIR, entry) })),
   ...subDirs(MODULES_DIR).map(entry => ({ label: `modules/${entry}`, dir: join(MODULES_DIR, entry) })),

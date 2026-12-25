@@ -47,7 +47,8 @@ export async function runCLI(args = process.argv.slice(2)) {
         status = 1
     }
   } catch (error) {
-    console.error('Unexpected Nuxt Ignis error:', error.message)
+    const msg = error instanceof Error ? error.message : error
+    console.error('Unexpected Nuxt Ignis error:', msg)
     status = 1
   }
   return status
@@ -81,4 +82,3 @@ function getCmd() {
       return 'npx'
   }
 }
-
