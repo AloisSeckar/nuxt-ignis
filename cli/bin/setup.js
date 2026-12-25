@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import {
   createFileFromWebTemplate, deletePath, getPackageManager, hasJsonKey,
-  pathExists, promptUser, removeFromJsonFile, removeFromTextFile, showMessage,
+  pathExists, promptUser, removeFromJsonFile, removeFromTextFile, showError, showMessage,
   updateConfigFile, updateJsonFile, updateTextFile,
 } from 'elrh-cosca'
 import { getErrorDetails, IGNIS_VERSION } from './utils.js'
@@ -40,7 +40,7 @@ export async function nuxtIgnisSetup(autoRun = false) {
    * @param {unknown} error The caught error object itself.
    */
   const reportError = (message, error) => {
-    console.error(`${message}:\n`, getErrorDetails(error))
+    showError(`${message}: ${String(getErrorDetails(error))}`)
     hasFailure = true
   }
 

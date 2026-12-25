@@ -3,10 +3,15 @@ import { resolve } from 'node:path'
 import { describe, expect, test } from 'vitest'
 import { hasText } from 'elrh-cosca'
 import app from '../../core/package.json' with { type: 'json' }
+import cliPackage from '../package.json' with { type: 'json' }
 import { IGNIS_VERSION } from '../bin/utils.js'
 
 const { version, packageManager } = app
 const skipCheck = version.includes('-dev.')
+
+test('uses the CLI package version as the target release', () => {
+  expect(IGNIS_VERSION).toBe(cliPackage.version)
+})
 
 describe(`Nuxt Ignis CLI target version should match package.json (${version})`, () => {
   test('CLI target version', () => {

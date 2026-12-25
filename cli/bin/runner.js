@@ -1,5 +1,5 @@
-import { getPackageManager } from 'elrh-cosca'
-import { getErrorDetails } from './utils.js'
+import { getPackageManager, showDebug, showError, showMessage, showWarning } from 'elrh-cosca'
+import { getErrorDetails, IGNIS_VERSION } from './utils.js'
 
 /**
  * CLI tool to scaffold necessary adjustments in project folder.
@@ -24,6 +24,9 @@ import { getErrorDetails } from './utils.js'
 export async function runCLI(args = process.argv.slice(2)) {
   let status = 0
   try {
+    showMessage({ message: '========================================', color: 'yellow' })
+    showMessage({ message: `NUXT IGNIS CLI v${IGNIS_VERSION}`, color: 'magenta', linesBefore: 0 })
+
     switch (args[0]) {
       case 'setup':
         await (await import('./setup.js')).nuxtIgnisSetup(parseAutoRunArg(args[1]))
@@ -44,12 +47,18 @@ export async function runCLI(args = process.argv.slice(2)) {
         await (await import('./set-vscode.js')).setVSCode()
         break
       default:
-        console.warn(`Usage: \`${getCmd()} nuxt-ignix setup|set-css|set-eslint|set-app-vue|set-netlify|set-vscode [true|false]\``)
+        showWarning(`[Nuxt Ignis] Usage: \`${getCmd()} nuxt-ignix setup|set-css|set-eslint|set-app-vue|set-netlify|set-vscode [true|false]\``)
         status = 1
     }
   } catch (error) {
-    console.error('Unexpected Nuxt Ignis error:', getErrorDetails(error))
+    showError(`[Nuxt Ignis] CLI failed: ${String(getErrorDetails(error))}`)
+    if (error instanceof Error && error.stack) {
+      showDebug({ message: error.stack, linesBefore: 0 })
+    }
     status = 1
+  } finally {
+    showMessage({ message: `NUXT IGNIS CLI v${IGNIS_VERSION} FINISHED`, color: 'magenta' })
+    showMessage({ message: '========================================', color: 'yellow', linesBefore: 0 })
   }
   return status
 }

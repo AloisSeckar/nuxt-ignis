@@ -4,6 +4,8 @@ The separate [`nuxt-ignix`](https://www.npmjs.com/package/nuxt-ignix) package pr
 
 The examples below run the package without installing it first. If it is installed in your project, use `pnpm nuxt-ignix <command>` instead.
 
+Each command displays a header and footer with the CLI version.
+
 ## Quick-start
 
 Nuxt Ignis provides a `one-command-to-set-them-all` way to set everything up in your project. It can be invoked as:

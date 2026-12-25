@@ -1,7 +1,8 @@
-import { createFileFromWebTemplate } from 'elrh-cosca'
+import { readFileSync } from 'node:fs'
+import { createFileFromWebTemplate, showError } from 'elrh-cosca'
 
-/** The Nuxt Ignis release used by setup and scaffold commands. */
-export const IGNIS_VERSION = '0.7.0-dev.1'
+/** Current `nuxt-ignis` version (derived from `package.json`). */
+export const IGNIS_VERSION = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version
 
 /**
  * Get the message from an Error or return the thrown value.
@@ -26,7 +27,7 @@ export async function createIgnisFile(sourcePath, targetPath, errorMessage) {
       targetPath,
     })
   } catch (error) {
-    console.error(`${errorMessage}:\n`, getErrorDetails(error))
+    showError(`${errorMessage}: ${String(getErrorDetails(error))}`)
     throw error
   }
 }

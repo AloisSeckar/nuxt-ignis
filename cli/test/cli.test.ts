@@ -1,12 +1,15 @@
 import { createRequire } from 'node:module'
-import { createFileFromWebTemplate, getPackageManager } from 'elrh-cosca'
+import { createFileFromWebTemplate, getPackageManager, showDebug, showError, showMessage, showWarning } from 'elrh-cosca'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 import cliPackage from '../package.json' with { type: 'json' }
-import corePackage from '../../core/package.json' with { type: 'json' }
 
 vi.mock('elrh-cosca', () => ({
   createFileFromWebTemplate: vi.fn(),
   getPackageManager: vi.fn(() => 'npm'),
+  showDebug: vi.fn(),
+  showError: vi.fn(),
+  showMessage: vi.fn(),
+  showWarning: vi.fn(),
 }))
 
 const standaloneCLI = await import('../bin/runner.js')
@@ -64,15 +67,28 @@ describe('standalone CLI', () => {
   })
 
   afterEach(() => {
+    vi.clearAllMocks()
     vi.restoreAllMocks()
   })
 
+  test.each([
+    [['set-css'], 0],
+    [['invalid-command'], 1],
+  ])('wraps %s output with the CLI package version', async (args, expectedStatus) => {
+    expect(await standaloneCLI.runCLI(args as string[])).toBe(expectedStatus)
+    expect(vi.mocked(showMessage).mock.calls).toEqual([
+      [{ message: '========================================', color: 'yellow' }],
+      [{ message: `NUXT IGNIS CLI v${cliPackage.version}`, color: 'magenta', linesBefore: 0 }],
+      [{ message: `NUXT IGNIS CLI v${cliPackage.version} FINISHED`, color: 'magenta' }],
+      [{ message: '========================================', color: 'yellow', linesBefore: 0 }],
+    ])
+  })
+
   test.each([undefined, ['invalid-command']])('writes usage warning for %s', async (args) => {
-    const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {})
     const status = await standaloneCLI.runCLI(args as string[] | undefined)
 
     expect(status).toBe(1)
-    expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining('npx nuxt-ignix setup'))
+    expect(showWarning).toHaveBeenCalledWith(expect.stringContaining('npx nuxt-ignix setup'))
   })
 
   test.each([
@@ -83,10 +99,15 @@ describe('standalone CLI', () => {
     vi.mocked(getPackageManager).mockImplementationOnce(() => {
       throw error
     })
-    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
-
     expect(await standaloneCLI.runCLI(['invalid-command'])).toBe(1)
-    expect(errorSpy).toHaveBeenCalledWith('Unexpected Nuxt Ignis error:', message)
+    expect(showError).toHaveBeenCalledWith(`[Nuxt Ignis] CLI failed: ${String(message)}`)
+    expect(showMessage).toHaveBeenCalledWith({ message: `NUXT IGNIS CLI v${cliPackage.version} FINISHED`, color: 'magenta' })
+    expect(showMessage).toHaveBeenLastCalledWith({ message: '========================================', color: 'yellow', linesBefore: 0 })
+    if (error instanceof Error) {
+      expect(showDebug).toHaveBeenCalledWith({ message: error.stack, linesBefore: 0 })
+    } else {
+      expect(showDebug).not.toHaveBeenCalled()
+    }
   })
 
   test.each([
@@ -100,7 +121,7 @@ describe('standalone CLI', () => {
 
     expect(status).toBe(0)
     expect(createFileFromWebTemplate).toHaveBeenCalledWith({
-      url: `https://raw.githubusercontent.com/AloisSeckar/nuxt-ignis/refs/tags/v${corePackage.version}/${sourcePath}`,
+      url: `https://raw.githubusercontent.com/AloisSeckar/nuxt-ignis/refs/tags/v${cliPackage.version}/${sourcePath}`,
       targetPath,
     })
   })
@@ -114,19 +135,16 @@ describe('standalone CLI', () => {
   ])('reports %s failures and returns failure status', async (action, message) => {
     vi.mocked(createFileFromWebTemplate).mockRejectedValueOnce(new Error('template unavailable'))
 
-    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
     const status = await standaloneCLI.runCLI([action])
 
     expect(status).toBe(1)
-    expect(errorSpy).toHaveBeenCalledWith(`${message}:\n`, 'template unavailable')
+    expect(showError).toHaveBeenCalledWith(`${message}: template unavailable`)
   })
 
   test.each(['template unavailable', null])('reports non-Error template failures', async (error) => {
     vi.mocked(createFileFromWebTemplate).mockRejectedValueOnce(error)
-    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
-
     expect(await standaloneCLI.runCLI(['set-css'])).toBe(1)
-    expect(errorSpy).toHaveBeenCalledWith('Error creating Ignis CSS file:\n', error)
-    expect(errorSpy).toHaveBeenCalledWith('Unexpected Nuxt Ignis error:', error)
+    expect(showError).toHaveBeenCalledWith(`Error creating Ignis CSS file: ${String(error)}`)
+    expect(showError).toHaveBeenCalledWith(`[Nuxt Ignis] CLI failed: ${String(error)}`)
   })
 })
