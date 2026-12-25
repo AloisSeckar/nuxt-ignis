@@ -7,8 +7,7 @@ import {
   pathExists, promptUser, removeFromJsonFile, removeFromTextFile, showMessage,
   updateConfigFile, updateJsonFile, updateTextFile,
 } from 'elrh-cosca'
-
-const TARGET_VERSION = '0.7.0-dev.1'
+import { IGNIS_VERSION } from './utils.js'
 
 /**
  * CLI tool to setup Nuxt Ignis for a new project.
@@ -51,7 +50,7 @@ export async function nuxtIgnisSetup(autoRun = false) {
     await updateJsonFile({
       targetPath: 'package.json',
       jsonKey: 'dependencies',
-      patch: { 'nuxt-ignis': TARGET_VERSION },
+      patch: { 'nuxt-ignis': IGNIS_VERSION },
       force: isAutoRun,
       prompt: 'This will add \'nuxt-ignis\' dependency to your \'package.json\'. Proceed?',
     })
@@ -101,7 +100,7 @@ export async function nuxtIgnisSetup(autoRun = false) {
         })
       } else {
         await createFileFromWebTemplate({
-          url: `https://raw.githubusercontent.com/AloisSeckar/nuxt-ignis/refs/tags/v${TARGET_VERSION}/cli/bin/templates/pnpm-workspace.yaml.template`,
+          url: `https://raw.githubusercontent.com/AloisSeckar/nuxt-ignis/refs/tags/v${IGNIS_VERSION}/cli/bin/templates/pnpm-workspace.yaml.template`,
           targetPath: 'pnpm-workspace.yaml',
           force: isAutoRun,
           prompt: 'This will add \'pnpm-workspace.yaml\' file for your project. Continue?',
@@ -165,7 +164,7 @@ export async function nuxtIgnisSetup(autoRun = false) {
       if (replaceAppVue) {
         try {
           await createFileFromWebTemplate({
-            url: `https://raw.githubusercontent.com/AloisSeckar/nuxt-ignis/refs/tags/v${TARGET_VERSION}/core/app/app.vue`,
+            url: `https://raw.githubusercontent.com/AloisSeckar/nuxt-ignis/refs/tags/v${IGNIS_VERSION}/core/app/app.vue`,
             targetPath: 'app/app.vue',
             force: true,
           })
@@ -195,7 +194,7 @@ export async function nuxtIgnisSetup(autoRun = false) {
     if (!pathExists({ targetPath: '.nuxtrc' })) {
       try {
         await createFileFromWebTemplate({
-          url: `https://raw.githubusercontent.com/AloisSeckar/nuxt-ignis/refs/tags/v${TARGET_VERSION}/cli/bin/templates/nuxtrc.template`,
+          url: `https://raw.githubusercontent.com/AloisSeckar/nuxt-ignis/refs/tags/v${IGNIS_VERSION}/cli/bin/templates/nuxtrc.template`,
           targetPath: '.nuxtrc',
           force: isAutoRun,
           prompt: 'This will create a \'.nuxtrc\' file to prevent @nuxt/test-utils setup from running automatically when dev server starts. Continue?',

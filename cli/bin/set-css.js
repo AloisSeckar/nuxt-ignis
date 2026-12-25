@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import { createFileFromWebTemplate } from 'elrh-cosca'
+import { createIgnisFile } from './utils.js'
 
 /**
  * CLI tool to create Nuxt default CSS file to allow adjusting it.
@@ -10,13 +10,5 @@ import { createFileFromWebTemplate } from 'elrh-cosca'
  * Usage: `npx nuxt-ignix set-css` in target folder.
  */
 export async function setCSS() {
-  try {
-    await createFileFromWebTemplate({
-      url: 'https://raw.githubusercontent.com/AloisSeckar/nuxt-ignis/refs/tags/v0.7.0-dev.1/modules/01-default/src/runtime/css/ignis.css',
-      targetPath: 'app/assets/css/ignis.css',
-    })
-  } catch (error) {
-    console.error('Error creating Ignis CSS file:\n', error.message)
-    throw error
-  }
+  await createIgnisFile('modules/01-default/src/runtime/css/ignis.css', 'app/assets/css/ignis.css', 'Error creating Ignis CSS file')
 }

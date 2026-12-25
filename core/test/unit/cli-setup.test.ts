@@ -4,6 +4,7 @@ import {
   removeFromJsonFile, updateConfigFile, updateJsonFile, updateTextFile,
 } from 'elrh-cosca'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
+import corePackage from '../../package.json' with { type: 'json' }
 
 vi.mock('node:child_process', () => ({
   execFileSync: vi.fn(),
@@ -42,7 +43,7 @@ describe('standalone CLI setup', () => {
     expect(updateJsonFile).toHaveBeenCalledWith(expect.objectContaining({
       targetPath: 'package.json',
       jsonKey: 'dependencies',
-      patch: { 'nuxt-ignis': '0.7.0-dev.1' },
+      patch: { 'nuxt-ignis': corePackage.version },
       force: true,
     }))
     expect(hasJsonKey).toHaveBeenCalledWith({ targetPath: 'package.json', jsonKey: 'dependencies.nuxt' })
@@ -54,11 +55,11 @@ describe('standalone CLI setup', () => {
     }))
     expect(updateTextFile).toHaveBeenCalledWith(expect.objectContaining({ targetPath: '.gitignore', createMissing: true }))
     expect(createFileFromWebTemplate).toHaveBeenCalledWith(expect.objectContaining({
-      url: 'https://raw.githubusercontent.com/AloisSeckar/nuxt-ignis/refs/tags/v0.7.0-dev.1/cli/bin/templates/pnpm-workspace.yaml.template',
+      url: `https://raw.githubusercontent.com/AloisSeckar/nuxt-ignis/refs/tags/v${corePackage.version}/cli/bin/templates/pnpm-workspace.yaml.template`,
       targetPath: 'pnpm-workspace.yaml',
     }))
     expect(createFileFromWebTemplate).toHaveBeenCalledWith(expect.objectContaining({
-      url: 'https://raw.githubusercontent.com/AloisSeckar/nuxt-ignis/refs/tags/v0.7.0-dev.1/cli/bin/templates/nuxtrc.template',
+      url: `https://raw.githubusercontent.com/AloisSeckar/nuxt-ignis/refs/tags/v${corePackage.version}/cli/bin/templates/nuxtrc.template`,
       targetPath: '.nuxtrc',
     }))
     expect(pathExists).toHaveBeenCalledWith({ targetPath: 'node_modules' })

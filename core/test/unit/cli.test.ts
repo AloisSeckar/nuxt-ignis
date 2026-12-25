@@ -1,6 +1,7 @@
 import { createFileFromWebTemplate } from 'elrh-cosca'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 import cliPackage from '../../../cli/package.json' with { type: 'json' }
+import corePackage from '../../package.json' with { type: 'json' }
 
 vi.mock('elrh-cosca', () => ({
   createFileFromWebTemplate: vi.fn(),
@@ -86,18 +87,24 @@ describe('standalone CLI', () => {
 
     expect(status).toBe(0)
     expect(createFileFromWebTemplate).toHaveBeenCalledWith({
-      url: `https://raw.githubusercontent.com/AloisSeckar/nuxt-ignis/refs/tags/v0.7.0-dev.1/${sourcePath}`,
+      url: `https://raw.githubusercontent.com/AloisSeckar/nuxt-ignis/refs/tags/v${corePackage.version}/${sourcePath}`,
       targetPath,
     })
   })
 
-  test('returns failure status when a scaffold fails', async () => {
+  test.each([
+    ['set-app-vue', 'Error creating Ignis `app.vue` file'],
+    ['set-css', 'Error creating Ignis CSS file'],
+    ['set-eslint', 'Error creating ESLint config file'],
+    ['set-netlify', 'Error creating Netlify TOML file'],
+    ['set-vscode', 'Error creating VS Code settings file'],
+  ])('reports %s failures and returns failure status', async (action, message) => {
     vi.mocked(createFileFromWebTemplate).mockRejectedValueOnce(new Error('template unavailable'))
 
     const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
-    const status = await standaloneCLI.runCLI(['set-css'])
+    const status = await standaloneCLI.runCLI([action])
 
     expect(status).toBe(1)
-    expect(errorSpy).toHaveBeenCalledWith(expect.stringContaining('Error creating Ignis CSS file'), 'template unavailable')
+    expect(errorSpy).toHaveBeenCalledWith(`${message}:\n`, 'template unavailable')
   })
 })

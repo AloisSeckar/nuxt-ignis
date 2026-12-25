@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import { createFileFromWebTemplate } from 'elrh-cosca'
+import { createIgnisFile } from './utils.js'
 
 /**
  * CLI tool to create Nuxt default app.vue file to allow adjusting it.
@@ -10,13 +10,5 @@ import { createFileFromWebTemplate } from 'elrh-cosca'
  * Usage: `npx nuxt-ignix set-app-vue` in target folder.
  */
 export async function setAppVue() {
-  try {
-    await createFileFromWebTemplate({
-      url: 'https://raw.githubusercontent.com/AloisSeckar/nuxt-ignis/refs/tags/v0.7.0-dev.1/core/app/app.vue',
-      targetPath: 'app/app.vue',
-    })
-  } catch (error) {
-    console.error('Error creating Ignis `app.vue` file:\n', error.message)
-    throw error
-  }
+  await createIgnisFile('core/app/app.vue', 'app/app.vue', 'Error creating Ignis `app.vue` file')
 }

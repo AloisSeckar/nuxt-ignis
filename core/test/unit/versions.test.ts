@@ -3,47 +3,21 @@ import { resolve } from 'node:path'
 import { describe, expect, test } from 'vitest'
 import { hasText } from 'elrh-cosca'
 import app from '../../package.json' with { type: 'json' }
+import { IGNIS_VERSION } from '../../../cli/bin/utils.js'
 
 const { version, packageManager, config } = app
 
-// skip checks for dev versions (tag may not exist)
+// skip existing release checks for dev versions
 const skipCheck = version.includes('-dev.')
 if (skipCheck) {
-  console.warn(`Dev version ${version} - skipping version checks`)
+  console.warn(`Dev version ${version} - skipping release checks`)
 }
 
 // Nuxt Ignis version - should match package.json
 
-const ignisVersion = `TARGET_VERSION = '${version}'`
-
-describe(`Nuxt Ignis version should be the same in setup.js as in package.json (${version})`, () => {
-  test('setup.js', () => {
-    if (skipCheck) return
-    expect(hasText({ targetPath: resolve(__dirname, '../../../cli/bin/setup.js'), pattern: ignisVersion })).toBe(true)
-  })
-})
-
-const ignisLink = `https://raw.githubusercontent.com/AloisSeckar/nuxt-ignis/refs/tags/v${version}/`
-
-describe(`Nuxt Ignis links should lead to same version tag as in package.json (${version})`, () => {
-  test('set-app-vue.js', () => {
-    if (skipCheck) return
-    expect(hasText({ targetPath: resolve(__dirname, '../../../cli/bin/set-app-vue.js'), pattern: ignisLink })).toBe(true)
-  })
-
-  test('set-css.js', () => {
-    if (skipCheck) return
-    expect(hasText({ targetPath: resolve(__dirname, '../../../cli/bin/set-css.js'), pattern: ignisLink })).toBe(true)
-  })
-
-  test('set-eslint.js', () => {
-    if (skipCheck) return
-    expect(hasText({ targetPath: resolve(__dirname, '../../../cli/bin/set-eslint.js'), pattern: ignisLink })).toBe(true)
-  })
-
-  test('set-netlify.js', () => {
-    if (skipCheck) return
-    expect(hasText({ targetPath: resolve(__dirname, '../../../cli/bin/set-netlify.js'), pattern: ignisLink })).toBe(true)
+describe(`Nuxt Ignis CLI target version should match package.json (${version})`, () => {
+  test('CLI target version', () => {
+    expect(IGNIS_VERSION).toBe(version)
   })
 })
 

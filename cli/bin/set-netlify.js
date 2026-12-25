@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import { createFileFromWebTemplate } from 'elrh-cosca'
+import { createIgnisFile } from './utils.js'
 
 /**
  * CLI tool to create default `netlify.toml` file.
@@ -10,13 +10,5 @@ import { createFileFromWebTemplate } from 'elrh-cosca'
  * Usage: `npx nuxt-ignix set-netlify` in target folder.
  */
 export async function setNetlify() {
-  try {
-    await createFileFromWebTemplate({
-      url: 'https://raw.githubusercontent.com/AloisSeckar/nuxt-ignis/refs/tags/v0.7.0-dev.1/cli/bin/templates/netlify.toml.template',
-      targetPath: 'netlify.toml',
-    })
-  } catch (error) {
-    console.error('Error creating Netlify TOML file:\n', error.message)
-    throw error
-  }
+  await createIgnisFile('cli/bin/templates/netlify.toml.template', 'netlify.toml', 'Error creating Netlify TOML file')
 }
