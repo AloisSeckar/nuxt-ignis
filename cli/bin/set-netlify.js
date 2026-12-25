@@ -7,11 +7,14 @@ import { createFileFromWebTemplate } from 'elrh-cosca'
  * The file will be created in the root folder.
  * In the final build, it will override the baked-in default.
  *
- * Usage: `npx nuxt-ignis set-netlify` in target folder.
+ * Usage: `npx nuxt-ignix set-netlify` in target folder.
  */
 export async function setNetlify() {
   try {
-    await createFileFromWebTemplate('https://raw.githubusercontent.com/AloisSeckar/nuxt-ignis/refs/tags/v0.6.2/core/bin/templates/netlify.toml.template', 'netlify.toml')
+    await createFileFromWebTemplate({
+      url: 'https://raw.githubusercontent.com/AloisSeckar/nuxt-ignis/refs/tags/v0.7.0-dev.1/cli/bin/templates/netlify.toml.template',
+      targetPath: 'netlify.toml',
+    })
   } catch (error) {
     console.error('Error creating Netlify TOML file:\n', error.message)
     throw error

@@ -1,43 +1,101 @@
 import { createFileFromWebTemplate } from 'elrh-cosca'
 import { afterEach, describe, expect, test, vi } from 'vitest'
+import cliPackage from '../../../cli/package.json' with { type: 'json' }
 
 vi.mock('elrh-cosca', () => ({
   createFileFromWebTemplate: vi.fn(),
   getPackageManager: vi.fn(() => 'npm'),
 }))
 
-const { parseAutoRunArg, runCLI } = await import('../../bin/cli.js')
+vi.mock('nuxt-ignix/cli', () => ({
+  runCLI: vi.fn(),
+}))
 
-describe('CLI setup mode', () => {
+const standaloneCLI = await import('../../../cli/bin/runner.js')
+const { runCLI: forwardRunCLI } = await import('nuxt-ignix/cli')
+
+test('exposes only the nuxt-ignix executable', () => {
+  expect(Object.keys(cliPackage.bin)).toEqual(['nuxt-ignix'])
+})
+
+test('forwards legacy arguments and exit status to the standalone CLI', async () => {
+  const argv = process.argv
+  const exitCode = process.exitCode
+  process.argv = ['node', 'cli.js', 'setup', 'true']
+  vi.mocked(forwardRunCLI).mockResolvedValueOnce(1)
+
+  try {
+    await import('../../bin/cli.js')
+    expect(forwardRunCLI).toHaveBeenCalledWith(['setup', 'true'])
+    expect(process.exitCode).toBe(1)
+  } finally {
+    process.argv = argv
+    process.exitCode = exitCode
+  }
+})
+
+test('runs the standalone executable regardless of its invocation path', async () => {
+  const argv = process.argv
+  const exitCode = process.exitCode
+  const runCLI = vi.fn().mockResolvedValue(1)
+  process.argv = ['node', 'linked-cli', 'set-css']
+  vi.doMock('../../../cli/bin/runner.js', () => ({ runCLI }))
+
+  try {
+    await import('../../../cli/bin/cli.js')
+    expect(runCLI).toHaveBeenCalledWith(['set-css'])
+    expect(process.exitCode).toBe(1)
+  } finally {
+    vi.doUnmock('../../../cli/bin/runner.js')
+    process.argv = argv
+    process.exitCode = exitCode
+  }
+})
+
+describe('standalone CLI', () => {
   test('parses true and false as booleans', () => {
-    expect(parseAutoRunArg('true')).toBe(true)
-    expect(parseAutoRunArg('false')).toBe(false)
-    expect(parseAutoRunArg(undefined)).toBe(false)
+    expect(standaloneCLI.parseAutoRunArg('true')).toBe(true)
+    expect(standaloneCLI.parseAutoRunArg('false')).toBe(false)
+    expect(standaloneCLI.parseAutoRunArg(undefined)).toBe(false)
   })
 
   test('rejects an invalid setup mode', () => {
-    expect(() => parseAutoRunArg('yes')).toThrow('must be "true" or "false"')
+    expect(() => standaloneCLI.parseAutoRunArg('yes')).toThrow('must be "true" or "false"')
   })
-})
 
-describe('CLI exit status', () => {
   afterEach(() => {
     vi.restoreAllMocks()
   })
 
   test.each([undefined, ['invalid-command']])('writes usage warning for %s', async (args) => {
     const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {})
-    const status = await runCLI(args as string[] | undefined)
+    const status = await standaloneCLI.runCLI(args as string[] | undefined)
 
     expect(status).toBe(1)
-    expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining('Usage:'))
+    expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining('npx nuxt-ignix setup'))
+  })
+
+  test.each([
+    ['set-app-vue', 'app/app.vue', 'core/app/app.vue'],
+    ['set-css', 'app/assets/css/ignis.css', 'modules/01-default/src/runtime/css/ignis.css'],
+    ['set-eslint', 'eslint.config.mjs', 'cli/bin/templates/eslint.config.mjs.template'],
+    ['set-netlify', 'netlify.toml', 'cli/bin/templates/netlify.toml.template'],
+    ['set-vscode', '.vscode/settings.json', 'cli/bin/templates/vscode-settings.json.template'],
+  ])('passes %s template options to the scaffolding helper', async (action, targetPath, sourcePath) => {
+    const status = await standaloneCLI.runCLI([action])
+
+    expect(status).toBe(0)
+    expect(createFileFromWebTemplate).toHaveBeenCalledWith({
+      url: `https://raw.githubusercontent.com/AloisSeckar/nuxt-ignis/refs/tags/v0.7.0-dev.1/${sourcePath}`,
+      targetPath,
+    })
   })
 
   test('returns failure status when a scaffold fails', async () => {
     vi.mocked(createFileFromWebTemplate).mockRejectedValueOnce(new Error('template unavailable'))
 
     const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
-    const status = await runCLI(['set-css'])
+    const status = await standaloneCLI.runCLI(['set-css'])
 
     expect(status).toBe(1)
     expect(errorSpy).toHaveBeenCalledWith(expect.stringContaining('Error creating Ignis CSS file'), 'template unavailable')

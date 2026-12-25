@@ -7,11 +7,14 @@ import { createFileFromWebTemplate } from 'elrh-cosca'
  * The file will be created as `app/assets/css/ignis.css` folder.
  * In the final build, it will override the baked-in default.
  *
- * Usage: `npx nuxt-ignis set-css` in target folder.
+ * Usage: `npx nuxt-ignix set-css` in target folder.
  */
 export async function setCSS() {
   try {
-    await createFileFromWebTemplate('https://raw.githubusercontent.com/AloisSeckar/nuxt-ignis/refs/tags/v0.6.2/modules/01-default/src/runtime/css/ignis.css', 'app/assets/css/ignis.css')
+    await createFileFromWebTemplate({
+      url: 'https://raw.githubusercontent.com/AloisSeckar/nuxt-ignis/refs/tags/v0.7.0-dev.1/modules/01-default/src/runtime/css/ignis.css',
+      targetPath: 'app/assets/css/ignis.css',
+    })
   } catch (error) {
     console.error('Error creating Ignis CSS file:\n', error.message)
     throw error

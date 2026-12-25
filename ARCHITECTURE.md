@@ -10,7 +10,7 @@ This file describes the project tech stack, structure and the coding conventions
 
 ## Overview
 
-Nuxt Ignis is a pnpm workspace monorepo that distributes a configurable Nuxt layer and a CLI under the `nuxt-ignis` package. It also publishes domain-specific `@nuxt-ignis/*` Nuxt modules and provides demo applications and VitePress documentation.
+Nuxt Ignis is a pnpm workspace monorepo that distributes a configurable Nuxt layer under the `nuxt-ignis` package and a standalone `nuxt-ignix` CLI. It also publishes domain-specific `@nuxt-ignis/*` Nuxt modules and provides demo applications and VitePress documentation.
 
 ## Tech Stack
 
@@ -27,11 +27,11 @@ Nuxt Ignis is a pnpm workspace monorepo that distributes a configurable Nuxt lay
 
 ## Architecture
 
-The workspace has four main package areas:
+The workspace has these main package areas:
 
 ```text
 core/
-  published Nuxt layer and CLI
+  published Nuxt layer
   feature orchestrator and environment/config bridge
         |
         +--> modules/01-default
@@ -42,6 +42,7 @@ core/
         +--> modules/06-content
         +--> modules/07-utils
 
+cli/     --> standalone nuxt-ignix CLI package
 demos/*  --> integration applications for the core and modules
 docs/    --> VitePress documentation site
 test/    --> workspace-level helper tests
@@ -49,9 +50,12 @@ test/    --> workspace-level helper tests
 
 The core feature orchestrator in `core/modules/02-features.ts` reads `nuxt.config.ts` and `NUXT_PUBLIC_IGNIS_*` environment variables, resolves presets and active modules, and registers enabled `@nuxt-ignis/*` submodules. `core/modules/01-config.ts` applies HTML, Nuxt, logging, and warning defaults to runtime config.
 
+The standalone CLI lives in `cli/` and is published as `nuxt-ignix`. Its executable calls an importable runner. The `nuxt-ignis` package depends on it and forwards its executable to the same CLI making invocation of `pnpx nuxt-ignis <command>` (or the equivalent for another package manager) possible, but it downloads the full layer package. CLI setup and template URLs target a specific Nuxt Ignis release. Publish the matching layer and Git tag before using the CLI, then update the core dependency after publishing the CLI. CLI templates are stored under `cli/bin/templates/`.
+
 ## Key Directories
 
-- `core/` - published Nuxt layer, CLI, shared app shell, modules, and core tests.
+- `cli/` - standalone CLI package and its [package readme](./cli/README.md).
+- `core/` - published Nuxt layer, legacy CLI, shared app shell, modules, and core tests.
 - `core/app/` - default Nuxt app shell, components, composables, pages, plugins, and utilities.
 - `core/modules/` - core config and feature orchestration modules plus activation, environment, preset, duplicate, and version helpers.
 - `core/test/unit/` - unit tests for core feature resolution and configuration behavior.
@@ -66,8 +70,10 @@ The core feature orchestrator in `core/modules/02-features.ts` reads `nuxt.confi
 - Package entry: `core/nuxt.config.ts`
 - Feature orchestrator: `core/modules/02-features.ts`
 - Core configuration: `core/modules/01-config.ts`
-- CLI: `core/bin/cli.js`
-- CLI setup command: `core/bin/setup.js`
+- Standalone CLI: `cli/bin/cli.js`
+- Standalone CLI runner: `cli/bin/runner.js`
+- Standalone CLI setup command: `cli/bin/setup.js`
+- Legacy CLI: `core/bin/cli.js`
 - Default application shell: `core/app/app.vue`
 - Core unit tests: `core/test/unit/`
 - Core e2e tests: `core/test/e2e/`

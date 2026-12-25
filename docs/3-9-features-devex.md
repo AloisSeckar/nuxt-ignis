@@ -88,7 +88,7 @@ const formattedDate = format(new Date(), formatString)
 
 ## Error handling
 
-By default, Nuxt Ignis registers global Vue [error](https://vuejs.org/api/application.html#app-config-errorhandler) and [warn](https://vuejs.org/api/application.html#app-config-warnhandler) handler to process errors and warnings in your app. The error/warn object is sent to `consola` error/warn function. Additional info provided by Vue is also captured in debug mode. Check the [implementation](https://github.com/AloisSeckar/nuxt-ignis/blob/v0.6.2/core/app/plugins/errorHandler.ts).
+By default, Nuxt Ignis registers global Vue [error](https://vuejs.org/api/application.html#app-config-errorhandler) and [warn](https://vuejs.org/api/application.html#app-config-warnhandler) handler to process errors and warnings in your app. The error/warn object is sent to `consola` error/warn function. Additional info provided by Vue is also captured in debug mode. Check the [implementation](https://github.com/AloisSeckar/nuxt-ignis/blob/v0.7.0-dev.1/core/app/plugins/errorHandler.ts).
 
 If you don't want to rely on the default behavior, you can disable those handlers by setting `NUXT_PUBLIC_IGNIS_CONFIG_NUXT_ERROR` to `false` (or `ignis.config.nuxt.error: false` in `nuxt.config.ts`).
 
@@ -177,17 +177,17 @@ As of now, this cannot be configured. But unless some of the functions from `vue
 
 ## CLI tools
 
-<PackagesReference :packages="[{ name: 'elrh-cosca', version: '0.6.0' }]" />
+<PackagesReference :packages="[{ name: 'nuxt-ignix', version: '0.0.2' }]" />
 
-Using experimental [elrh-cosca](https://github.com/AloisSeckar/elrh-cosca) library, Nuxt Ignis provides a couple of CLI tools to help you set up your project:
+The separate `nuxt-ignix` package provides CLI tools to help you set up your project:
 
-- `npx nuxt-ignis set-app-vue`: Copies Nuxt Ignis default `app.vue` file into target project to allow modifications.
-- `npx nuxt-ignis set-css`: Copies Nuxt Ignis default CSS file into target project to allow modifications.
-- `npx nuxt-ignis set-eslint`: Creates a new ESLint configuration file with Nuxt Ignis defaults.
-- `npx nuxt-ignis set-netlify`: Creates a new `netlify.toml` configuration file for seamless deployment to Netlify.
-- `npx nuxt-ignis set-vscode`: Creates a default `.vscode/settings.json` file with recommended VS Code settings.
+- `npx nuxt-ignix set-app-vue`: Copies Nuxt Ignis default `app.vue` file into target project to allow modifications.
+- `npx nuxt-ignix set-css`: Copies Nuxt Ignis default CSS file into target project to allow modifications.
+- `npx nuxt-ignix set-eslint`: Creates a new ESLint configuration file with Nuxt Ignis defaults.
+- `npx nuxt-ignix set-netlify`: Creates a new `netlify.toml` configuration file for seamless deployment to Netlify.
+- `npx nuxt-ignix set-vscode`: Creates a default `.vscode/settings.json` file with recommended VS Code settings.
 
-The library is also used internally in CLI setup script and for some tests.
+The CLI uses the experimental [elrh-cosca](https://github.com/AloisSeckar/elrh-cosca) scaffolding library.
 
 ## cross-env
 

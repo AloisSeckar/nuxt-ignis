@@ -17,7 +17,7 @@ This section contains the full list of NPM packages included in Nuxt Ignis. More
 | `date-fns` | `4.4.0` | [👁️‍🗨️](/3-9-features-devex.html#logging) | Used to get timestamps in readable format |
 | `consola` | `3.4.2` | [👁️‍🗨️](/3-9-features-devex.html#logging) | Improved centralized logging solution |
 | `nuxt-spec` | `0.4.3` | [👁️‍🗨️](/5-1-contributing.html#testing) | Experimental aggregated testing solution (`vitest` && `playwright` && Nuxt/Vue test utils) |
-| `elrh-cosca` | `0.6.0` | [👁️‍🗨️](/3-9-features-devex.html#cli-tools) | Experimental library for code-scaffolding Node scripts |
+| `nuxt-ignix` | `0.0.2` | [👁️‍🗨️](/3-9-features-devex.html#cli-tools) | CLI for project setup and code scaffolding |
 | `cross-env` | `10.1.0` | [👁️‍🗨️](/3-9-features-devex.html#cross-env) | Used in development to set .env variables in Node scripts |
 
 ## Packages of default features

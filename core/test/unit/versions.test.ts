@@ -19,7 +19,7 @@ const ignisVersion = `TARGET_VERSION = '${version}'`
 describe(`Nuxt Ignis version should be the same in setup.js as in package.json (${version})`, () => {
   test('setup.js', () => {
     if (skipCheck) return
-    expect(hasText({ targetPath: 'bin/setup.js', pattern: ignisVersion })).toBe(true)
+    expect(hasText({ targetPath: resolve(__dirname, '../../../cli/bin/setup.js'), pattern: ignisVersion })).toBe(true)
   })
 })
 
@@ -28,22 +28,22 @@ const ignisLink = `https://raw.githubusercontent.com/AloisSeckar/nuxt-ignis/refs
 describe(`Nuxt Ignis links should lead to same version tag as in package.json (${version})`, () => {
   test('set-app-vue.js', () => {
     if (skipCheck) return
-    expect(hasText({ targetPath: 'bin/set-app-vue.js', pattern: ignisLink })).toBe(true)
+    expect(hasText({ targetPath: resolve(__dirname, '../../../cli/bin/set-app-vue.js'), pattern: ignisLink })).toBe(true)
   })
 
   test('set-css.js', () => {
     if (skipCheck) return
-    expect(hasText({ targetPath: 'bin/set-css.js', pattern: ignisLink })).toBe(true)
+    expect(hasText({ targetPath: resolve(__dirname, '../../../cli/bin/set-css.js'), pattern: ignisLink })).toBe(true)
   })
 
   test('set-eslint.js', () => {
     if (skipCheck) return
-    expect(hasText({ targetPath: 'bin/set-eslint.js', pattern: ignisLink })).toBe(true)
+    expect(hasText({ targetPath: resolve(__dirname, '../../../cli/bin/set-eslint.js'), pattern: ignisLink })).toBe(true)
   })
 
   test('set-netlify.js', () => {
     if (skipCheck) return
-    expect(hasText({ targetPath: 'bin/set-netlify.js', pattern: ignisLink })).toBe(true)
+    expect(hasText({ targetPath: resolve(__dirname, '../../../cli/bin/set-netlify.js'), pattern: ignisLink })).toBe(true)
   })
 })
 
@@ -54,7 +54,7 @@ const pnpmVersion = packageManager?.split('@')[1] || 'unknown'
 describe(`pnpm version should be the same as in package.json (${pnpmVersion})`, () => {
   test('setup.js', () => {
     if (skipCheck) return
-    expect(hasText({ targetPath: 'bin/setup.js', pattern: `'packageManager', 'pnpm@${pnpmVersion}'` })).toBe(true)
+    expect(hasText({ targetPath: resolve(__dirname, '../../../cli/bin/setup.js'), pattern: `jsonKey: 'packageManager', patch: 'pnpm@${pnpmVersion}'` })).toBe(true)
   })
 })
 
@@ -79,6 +79,6 @@ const specLink = `https://raw.githubusercontent.com/AloisSeckar/nuxt-spec/refs/t
 describe(`Nuxt Spec links should lead to same version tag as in package.json (${specVersion})`, () => {
   test('setup.js', () => {
     if (skipCheck) return
-    expect(hasText({ targetPath: 'bin/setup.js', pattern: specLink })).toBe(true)
+    expect(hasText({ targetPath: resolve(__dirname, '../../../cli/bin/setup.js'), pattern: specLink })).toBe(true)
   })
 })

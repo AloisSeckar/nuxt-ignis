@@ -146,8 +146,8 @@ Overview of the newest features in Nuxt Ignis.
 - feat: `NuxtRouteAnnouncer` included into default `app.vue` to improve a11y ([#108](https://github.com/AloisSeckar/nuxt-ignis/issues/108))
 - feat: quick validator utils were added for `zod` and `valibot` ([#109](https://github.com/AloisSeckar/nuxt-ignis/issues/109))
 - feat: date-formatting helper based on `date-fns` added ([#111](https://github.com/AloisSeckar/nuxt-ignis/issues/111))
-- feat: CLI tool (`npx nuxt-ignis setup`) for quick project setup
-- feat: CLI tool (`npx nuxt-ignis set-css`) for scaffolding default CSS file to allow easy adjustments ([#100](https://github.com/AloisSeckar/nuxt-ignis/issues/100))
+- feat: CLI setup command for quick project setup
+- feat: CLI command for scaffolding default CSS file to allow easy adjustments ([#100](https://github.com/AloisSeckar/nuxt-ignis/issues/100))
 - fix: dropped custom settings for `nuxt-security` ([#46](https://github.com/AloisSeckar/nuxt-ignis/issues/46))
 - fix: more consistent CSS for built-in pages ([#116](https://github.com/AloisSeckar/nuxt-ignis/issues/116))
 - fix: display config overview in console only once using Nuxt hook

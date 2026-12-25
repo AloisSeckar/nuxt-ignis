@@ -17,7 +17,7 @@ See [CHANGELOG](https://nuxt-ignis.com/4-1-changelog.html) for the latest change
 1) Run CLI tool to set it up in root of your project:
 
 ```bash
-npx nuxt-ignis setup
+npx nuxt-ignix setup
 ```
 
 2) Setup your `.env` to fit your project needs. 

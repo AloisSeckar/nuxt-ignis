@@ -7,11 +7,14 @@ import { createFileFromWebTemplate } from 'elrh-cosca'
  * The file will be created in the `.vscode` folder.
  * In the final build, it will override the baked-in default.
  *
- * Usage: `npx nuxt-ignis set-vscode` in target folder.
+ * Usage: `npx nuxt-ignix set-vscode` in target folder.
  */
 export async function setVSCode() {
   try {
-    await createFileFromWebTemplate('https://raw.githubusercontent.com/AloisSeckar/nuxt-ignis/refs/tags/v0.6.2/core/bin/templates/vscode-settings.json.template', '.vscode/settings.json')
+    await createFileFromWebTemplate({
+      url: 'https://raw.githubusercontent.com/AloisSeckar/nuxt-ignis/refs/tags/v0.7.0-dev.1/cli/bin/templates/vscode-settings.json.template',
+      targetPath: '.vscode/settings.json',
+    })
   } catch (error) {
     console.error('Error creating VS Code settings file:\n', error.message)
     throw error

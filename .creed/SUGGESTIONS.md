@@ -9,3 +9,5 @@ Each item is tagged `[local]` (the user can fix it in their own instructions) or
 This file holds pending suggestions only, as a numbered list. Resolved items are deleted, never marked as done. When resolved items are deleted, the remaining items are renumbered.
 
 <!-- ↑↑↑ agentcreed ↑↑↑ -->
+
+1. [local] The CLI tools description in `AGENTS.md` points to the legacy command and `core/bin/` for the implementation. Update it to describe `nuxt-ignix` and `cli/bin/` after the CLI migration.

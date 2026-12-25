@@ -19,7 +19,8 @@ minimumReleaseAge: 4320
 minimumReleaseAgeExclude:
   # nuxt-ignis and its submodules must be excluded to allow 
   # installing latest version without 3 days cooldown
-  - nuxt-ignis 
+  - nuxt-ignis
+  - nuxt-ignix
   - '@nuxt-ignis/content'
   - '@nuxt-ignis/default'
   - '@nuxt-ignis/db'

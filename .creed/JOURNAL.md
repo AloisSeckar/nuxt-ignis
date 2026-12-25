@@ -8,6 +8,16 @@ Group entries under `## YYYY-MM-DD` headings with the newest day at the top (imm
 
 <!-- ↑↑↑ agentcreed ↑↑↑ -->
 
+## 2026-12-25
+
+- Prepare `ignix` independently before publication; connect the existing `nuxt-ignis` CLI and update public recommendations after the package exists in the registry.
+- For this CLI migration, the maintainer approved the Nuxt Spec Windows approach: invoke fixed, validated package-manager commands through `cmd.exe`, while using shell-free execution elsewhere.
+- Rename the standalone package to `nuxt-ignix` after npm rejects `ignix` as too similar to an existing package; keep `ignix` as the installed executable.
+- Use `nuxt-ignix` as the installed executable too; the separate `ignix` shorthand adds confusion.
+- Release the standalone CLI and update the core dependency alongside each Nuxt Ignis release because setup and template URLs target a specific layer version.
+- Separate the executable from the importable CLI runner so package-manager symlinks cannot prevent direct execution; prepare 0.0.2 before updating the core dependency.
+- Target the matching `nuxt-ignis` prerelease in CLI setup when preparing the `nuxt-ignix` dev release.
+
 ## 2026-12-24
 
 - Environment booleans must be presence-aware: exact `true`/`false` values should override config, while missing values preserve existing or default values.

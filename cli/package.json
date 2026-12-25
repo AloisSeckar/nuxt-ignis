@@ -1,0 +1,33 @@
+{
+  "name": "nuxt-ignix",
+  "version": "0.7.0-dev.1",
+  "description": "CLI tool for Nuxt Ignis",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://nuxt-ignis.com/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AloisSeckar/nuxt-ignis.git",
+    "directory": "cli"
+  },
+  "bugs": {
+    "url": "https://github.com/AloisSeckar/nuxt-ignis/issues"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "files": [
+    "bin",
+    "README.md",
+    "LICENSE"
+  ],
+  "bin": {
+    "nuxt-ignix": "./bin/cli.js"
+  },
+  "exports": {
+    "./cli": "./bin/runner.js"
+  },
+  "dependencies": {
+    "elrh-cosca": "catalog:"
+  }
+}

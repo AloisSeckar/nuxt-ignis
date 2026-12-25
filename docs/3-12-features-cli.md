@@ -1,6 +1,8 @@
 # CLI
 
-Nuxt Ignis comes with a couple of CLI commands to help you move faster.
+The separate [`nuxt-ignix`](https://www.npmjs.com/package/nuxt-ignix) package provides CLI commands for Nuxt Ignis without downloading the full layer to run the CLI.
+
+The examples below run the package without installing it first. If it is installed in your project, use `pnpm nuxt-ignix <command>` instead.
 
 ## Quick-start
 
@@ -8,23 +10,23 @@ Nuxt Ignis provides a `one-command-to-set-them-all` way to set everything up in 
 
 ::: code-group
 ```sh [pnpm]
-pnpx nuxt-ignis setup
+pnpx nuxt-ignix setup
 ```
 
 ```sh [npm]
-npx nuxt-ignis setup
+npx nuxt-ignix setup
 ```
 
 ```sh [yarn]
-yarn dlx nuxt-ignis setup
+yarn dlx nuxt-ignix setup
 ```
 
 ```sh [bun]
-$ bunx nuxt-ignis setup
+$ bunx nuxt-ignix setup
 ```
 
 ```sh [deno]
-$ deno run --allow-run npm:npx nuxt-ignis setup
+$ deno run --allow-run npm:npx nuxt-ignix setup
 ```
 :::
 
@@ -49,27 +51,27 @@ For adjusting the application main entrypoint and its behavior, you can scaffold
 
 ::: code-group
 ```sh [pnpm]
-pnpx nuxt-ignis set-app-vue
+pnpx nuxt-ignix set-app-vue
 ```
 
 ```sh [npm]
-npx nuxt-ignis set-app-vue
+npx nuxt-ignix set-app-vue
 ```
 
 ```sh [yarn]
-yarn dlx nuxt-ignis set-app-vue
+yarn dlx nuxt-ignix set-app-vue
 ```
 
 ```sh [bun]
-$ bunx nuxt-ignis set-app-vue
+$ bunx nuxt-ignix set-app-vue
 ```
 
 ```sh [deno]
-$ deno run --allow-run npm:npx nuxt-ignis set-app-vue
+$ deno run --allow-run npm:npx nuxt-ignix set-app-vue
 ```
 :::
 
-The file will be created as `app/app.vue` and will be equal to the [Nuxt Ignis default](https://github.com/AloisSeckar/nuxt-ignis/blob/v0.6.2/core/app/app.vue).
+The file will be created as `app/app.vue` and will be equal to the [Nuxt Ignis default](https://github.com/AloisSeckar/nuxt-ignis/blob/v0.7.0-dev.1/core/app/app.vue).
 
 ### set-css
 
@@ -77,27 +79,27 @@ For adjusting the default CSS styling, you can scaffold the default `app/assets/
 
 ::: code-group
 ```sh [pnpm]
-pnpx nuxt-ignis set-css
+pnpx nuxt-ignix set-css
 ```
 
 ```sh [npm]
-npx nuxt-ignis set-css
+npx nuxt-ignix set-css
 ```
 
 ```sh [yarn]
-yarn dlx nuxt-ignis set-css
+yarn dlx nuxt-ignix set-css
 ```
 
 ```sh [bun]
-$ bunx nuxt-ignis set-css
+$ bunx nuxt-ignix set-css
 ```
 
 ```sh [deno]
-$ deno run --allow-run npm:npx nuxt-ignis set-css
+$ deno run --allow-run npm:npx nuxt-ignix set-css
 ```
 :::
 
-The file will be created as `app/assets/css/ignis.css` and will be equal to the [Nuxt Ignis default](https://github.com/AloisSeckar/nuxt-ignis/blob/v0.6.2/modules/01-default/src/runtime/css/ignis.css).
+The file will be created as `app/assets/css/ignis.css` and will be equal to the [Nuxt Ignis default](https://github.com/AloisSeckar/nuxt-ignis/blob/v0.7.0-dev.1/modules/01-default/src/runtime/css/ignis.css).
 
 **NOTE:** If `NUXT_PUBLIC_IGNIS_DEFAULT_CSS` is set to `false` (or `ignis.default.css: false` in `nuxt.config.ts`), this file is **NOT** included in the project automatially. You either need to re-enable it or [set it manually](https://nuxt.com/docs/4.x/api/nuxt-config#css).
 
@@ -107,27 +109,27 @@ For adjusting the ESLint configuration, you can scaffold the default `eslint.con
 
 ::: code-group
 ```sh [pnpm]
-pnpx nuxt-ignis set-eslint
+pnpx nuxt-ignix set-eslint
 ```
 
 ```sh [npm]
-npx nuxt-ignis set-eslint
+npx nuxt-ignix set-eslint
 ```
 
 ```sh [yarn]
-yarn dlx nuxt-ignis set-eslint
+yarn dlx nuxt-ignix set-eslint
 ```
 
 ```sh [bun]
-$ bunx nuxt-ignis set-eslint
+$ bunx nuxt-ignix set-eslint
 ```
 
 ```sh [deno]
-$ deno run --allow-run npm:npx nuxt-ignis set-eslint
+$ deno run --allow-run npm:npx nuxt-ignix set-eslint
 ```
 :::
 
-The file will be created as `eslint.config.mjs` and will be equal to the [Nuxt Ignis default](https://github.com/AloisSeckar/nuxt-ignis/blob/v0.6.2/core/eslint.config.mjs).
+The file will be created as `eslint.config.mjs` with [default contents](https://github.com/AloisSeckar/nuxt-ignis/blob/v0.7.0-dev.1/cli/bin/templates/eslint.config.mjs.template).
 
 ### set-netlify
 
@@ -135,27 +137,27 @@ For easy deployment to [Netlify](https://www.netlify.com/), you can scaffold the
 
 ::: code-group
 ```sh [pnpm]
-pnpx nuxt-ignis set-netlify
+pnpx nuxt-ignix set-netlify
 ```
 
 ```sh [npm]
-npx nuxt-ignis set-netlify
+npx nuxt-ignix set-netlify
 ```
 
 ```sh [yarn]
-yarn dlx nuxt-ignis set-netlify
+yarn dlx nuxt-ignix set-netlify
 ```
 
 ```sh [bun]
-$ bunx nuxt-ignis set-netlify
+$ bunx nuxt-ignix set-netlify
 ```
 
 ```sh [deno]
-$ deno run --allow-run npm:npx nuxt-ignis set-netlify
+$ deno run --allow-run npm:npx nuxt-ignix set-netlify
 ```
 :::
 
-The file will be created as `netlify.toml` in project root with [default contents](https://github.com/AloisSeckar/nuxt-ignis/blob/v0.6.2/core/bin/templates/netlify.toml.template).
+The file will be created as `netlify.toml` in project root with [default contents](https://github.com/AloisSeckar/nuxt-ignis/blob/v0.7.0-dev.1/cli/bin/templates/netlify.toml.template).
 
 ### set-vscode
 
@@ -163,24 +165,24 @@ To scaffold the recommended VS Code workspace settings for a Nuxt Ignis project,
 
 ::: code-group
 ```sh [pnpm]
-pnpx nuxt-ignis set-vscode
+pnpx nuxt-ignix set-vscode
 ```
 
 ```sh [npm]
-npx nuxt-ignis set-vscode
+npx nuxt-ignix set-vscode
 ```
 
 ```sh [yarn]
-yarn dlx nuxt-ignis set-vscode
+yarn dlx nuxt-ignix set-vscode
 ```
 
 ```sh [bun]
-$ bunx nuxt-ignis set-vscode
+$ bunx nuxt-ignix set-vscode
 ```
 
 ```sh [deno]
-$ deno run --allow-run npm:npx nuxt-ignis set-vscode
+$ deno run --allow-run npm:npx nuxt-ignix set-vscode
 ```
 :::
 
-The file will be created as `.vscode/settings.json` with [default contents](https://github.com/AloisSeckar/nuxt-ignis/blob/v0.6.2/core/bin/templates/vscode-settings.json.template).
+The file will be created as `.vscode/settings.json` with [default contents](https://github.com/AloisSeckar/nuxt-ignis/blob/v0.7.0-dev.1/cli/bin/templates/vscode-settings.json.template).

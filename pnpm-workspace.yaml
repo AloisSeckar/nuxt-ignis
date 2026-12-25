@@ -1,4 +1,5 @@
 packages:
+  - cli
   - core
   - demos/*
   - docs
@@ -19,8 +20,8 @@ peerDependencyRules:
     focus-trap: '8'
 
 catalog:
-  '@formkit/nuxt': 2.10.0
-  '@maas/vue-equipment': 1.0.0-beta.88
+  # internal
+  'nuxt-ignix': 0.7.0-dev.1
   '@nuxt-ignis/content': 0.7.0-dev.1
   '@nuxt-ignis/db': 0.7.0-dev.1
   '@nuxt-ignis/default': 0.7.0-dev.1
@@ -28,6 +29,9 @@ catalog:
   '@nuxt-ignis/ui': 0.7.0-dev.1
   '@nuxt-ignis/utils': 0.7.0-dev.1
   '@nuxt-ignis/validation': 0.7.0-dev.1
+  # 3rd party
+  '@formkit/nuxt': 2.10.0
+  '@maas/vue-equipment': 1.0.0-beta.88
   '@nuxt/content': 3.17.0
   '@nuxt/devtools': ^4.0.0-alpha.20
   '@nuxt/eslint': 1.17.0
@@ -90,7 +94,8 @@ trustPolicy: no-downgrade
 minimumReleaseAge: 4320
 
 minimumReleaseAgeExclude:
-  # exclusions for internal modules
+  # exclusions for CLI and internal modules
+  - 'nuxt-ignix'
   - '@nuxt-ignis/content'
   - '@nuxt-ignis/default'
   - '@nuxt-ignis/db'

@@ -315,6 +315,9 @@ catalogs:
     nuxt-charts:
       specifier: 3.4.0
       version: 3.4.0
+    nuxt-ignix:
+      specifier: 0.7.0-dev.1
+      version: 0.7.0-dev.1
     nuxt-neon:
       specifier: 0.9.2
       version: 0.9.2
@@ -391,6 +394,12 @@ importers:
         specifier: ^7.7.0
         version: 7.8.6
 
+  cli:
+    dependencies:
+      elrh-cosca:
+        specifier: 'catalog:'
+        version: 0.6.0
+
   core:
     dependencies:
       '@nuxt-ignis/content':
@@ -435,6 +444,9 @@ importers:
       nuxt:
         specifier: 4.7.1
         version: 4.7.1(@babel/plugin-syntax-jsx@7.29.17(@babel/core@7.29.19(supports-color@10.2.2)))(@babel/plugin-syntax-typescript@7.29.17(@babel/core@7.29.19(supports-color@10.2.2)))(@nuxt/devtools@4.3.0(20a12d6c9a274abea31b084a461a0b30))(@oxc-project/types@0.162.0)(@parcel/watcher@2.6.0)(@types/node@26.6.12)(@vitejs/devtools@0.8.3)(@vue/compiler-sfc@3.5.47)(acorn@8.19.2)(bare-buffer@3.7.4)(confbox@0.3.2)(crossws@0.4.17(srvx@1.0.10))(db0@0.4.2)(dotenv@17.4.2)(esbuild@0.28.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(giget@3.3.2)(jiti@2.7.0)(lightningcss@1.33.0)(mlly@1.8.2)(optionator@0.9.4)(oxc-parser@0.159.0)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))(rolldown@1.5.0)(rollup-plugin-visualizer@7.3.0(rolldown@1.5.0)(rollup@4.70.2))(rollup@4.70.2)(sass@1.109.0)(srvx@1.0.10)(supports-color@10.2.2)(terser@5.51.4)(typescript@6.0.3)(vite@8.4.2)(vue-tsc@3.3.14(typescript@6.0.3))(yaml@2.9.1)
+      nuxt-ignix:
+        specifier: 'catalog:'
+        version: 0.7.0-dev.1
       nuxt-spec:
         specifier: 'catalog:'
         version: 0.4.3(022157f6db0eb5b6e282a7e58f743282)
@@ -8552,6 +8564,11 @@ packages:
     resolution: {integrity: sha512-Hrp3igc3WIxTdTYhnPhXaDsbQlrhSmbsiCqpl/NQmyuq8QPi2WyDlWn8T3UXfZmS8897Qt2vVN5FnKkF5XE3Pw==}
     peerDependencies:
       '@nuxt/kit': ^3.14.0 || ^4.0.0 || ^5.0.0-0
+
+  nuxt-ignix@0.7.0-dev.1:
+    resolution: {integrity: sha512-odtXEbscsveaT/x4D5v2Dp9VtC7ZqwuUQ0c5Rhjc3MqX6NPMQfAKDsgTphHO5HBxxtYPa7COGkMK2IsA0yLLQQ==}
+    engines: {node: '>=22.13.0'}
+    hasBin: true
 
   nuxt-link-checker@6.1.0:
     resolution: {integrity: sha512-UOsi7DAQEXNQ4Hom4enpIKZHil3XYlEOarQqLZtEW8EXRj/TWKp39n3CUT6f8SdaNuwLF7w6ZSLzocjpN/P2gA==}
@@ -24919,6 +24936,10 @@ snapshots:
   nuxt-define@1.0.1(@nuxt/kit@4.7.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.159.0)(rolldown@1.5.0)(unplugin@3.7.0(@vitejs/devtools@0.8.3)(crossws@0.4.17(srvx@1.0.10))(esbuild@0.28.2)(jiti@2.7.0)(rolldown@1.5.0)(rollup@4.70.2)(srvx@1.0.10)(vite@8.4.2))):
     dependencies:
       '@nuxt/kit': 4.7.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.159.0)(rolldown@1.5.0)(unplugin@3.7.0(@vitejs/devtools@0.8.3)(crossws@0.4.17(srvx@1.0.10))(esbuild@0.28.2)(jiti@2.7.0)(rolldown@1.5.0)(rollup@4.70.2)(srvx@1.0.10)(vite@8.4.2))
+
+  nuxt-ignix@0.7.0-dev.1:
+    dependencies:
+      elrh-cosca: 0.6.0
 
   nuxt-link-checker@6.1.0(61d8eb55aa55d08128de8a59ea33992b):
     dependencies:
