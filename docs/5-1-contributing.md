@@ -32,6 +32,7 @@ Following settings are applied:
 # https://pnpm.io/settings#packages
 # subfolders where those monorepo settings apply
 packages:
+  - cli
   - core
   - demos/*
   - docs
