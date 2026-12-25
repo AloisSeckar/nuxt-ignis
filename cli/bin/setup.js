@@ -27,6 +27,8 @@ import { getErrorDetails, IGNIS_VERSION } from './utils.js'
  *  8) create default `vitest.config.ts` and `.nuxtrc` file, add test-related scripts into `package.json` and create sample test files
  *  9) clear node_modules and lock file(s)
  * 10) run install command
+ * 11) generate Nuxt types and auto-imports
+ * 12) install Playwright browsers and generate sample reference screenshots
  */
 export async function nuxtIgnisSetup(autoRun = false) {
   // #216 - track caught setup failures and do not always return success
@@ -52,6 +54,7 @@ export async function nuxtIgnisSetup(autoRun = false) {
   showMessage('')
 
   const packageManager = getPackageManager()
+  let browserTestCreated = false
 
   // 1 - add nuxt-ignis dependency to package.json
   try {
@@ -102,7 +105,7 @@ export async function nuxtIgnisSetup(autoRun = false) {
       if (pathExists({ targetPath: 'pnpm-workspace.yaml' })) {
         await updateTextFile({
           targetPath: 'pnpm-workspace.yaml',
-          rowsToAdd: ['shamefully-hoist: true'],
+          rowsToAdd: ['shamefullyHoist: true'],
           force: isAutoRun,
           prompt: 'This will adjust \'pnpm-workspace.yaml\' file in your project. Continue?',
         })
@@ -150,8 +153,19 @@ export async function nuxtIgnisSetup(autoRun = false) {
         '# configuration overview created upon Nuxt Ignis start',
         '_ignis-config.json',
         '_nuxt-config.json',
+        '',
+        '# Nuxt Spec files',
+        '# vitest output folder',
+        '.vitest',
+        '# vitest coverage output folder',
+        'coverage',
+        '# nuxt-spec screenshots folder',
+        '__current__',
+        '# nuxt-spec HTML test reports folder',
+        '__reports__',
       ],
       createMissing: true,
+      allowDuplicates: true,
       force: isAutoRun,
       prompt: 'This will add Nuxt Ignis-related entries into your \'.gitignore\'. Continue?',
     })
@@ -186,6 +200,7 @@ export async function nuxtIgnisSetup(autoRun = false) {
   // 8 - nuxt-spec related setup
   const setupNuxtSpec = isAutoRun || await promptUser('Nuxt Ignis comes with support for testing. Do you want to set up the default test settings now?')
   if (setupNuxtSpec) {
+    // The test setup prompt approves these configuration changes.
     // create vitest.config.ts
     try {
       await createFileFromWebTemplate({
@@ -204,7 +219,7 @@ export async function nuxtIgnisSetup(autoRun = false) {
         await createFileFromWebTemplate({
           url: `https://raw.githubusercontent.com/AloisSeckar/nuxt-ignis/refs/tags/v${IGNIS_VERSION}/cli/bin/templates/nuxtrc.template`,
           targetPath: '.nuxtrc',
-          force: isAutoRun,
+          force: true, // user gives bulk agreement on line 187
           prompt: 'This will create a \'.nuxtrc\' file to prevent @nuxt/test-utils setup from running automatically when dev server starts. Continue?',
         })
       } catch (error) {
@@ -217,8 +232,8 @@ export async function nuxtIgnisSetup(autoRun = false) {
       await updateJsonFile({
         targetPath: 'package.json',
         jsonKey: 'scripts',
-        patch: { 'test': 'vitest run', 'test-u': 'vitest run -u', 'test-i': 'vitest' },
-        force: true,
+        patch: { 'test': 'vitest run', 'test-u': 'vitest run -u', 'test-c': 'vitest run --coverage', 'test-i': 'vitest' },
+        force: true, // user gives bulk agreement on line 187
         prompt: 'This will adjust the test-related commands in your \'package.json\'. Continue?',
       })
     } catch (error) {
@@ -228,13 +243,16 @@ export async function nuxtIgnisSetup(autoRun = false) {
     // create sample test files
     const createSampleTests = isAutoRun || await promptUser('Do you want to create sample tests in \'/test\' folder?')
     if (createSampleTests) {
-      for (const path of ['browser/vitest-browser.test.ts', 'e2e/nuxt-e2e.test.ts', 'e2e/nuxt-visual.test.ts', 'nuxt/nuxt-unit.test.ts', 'unit/vitest-unit.test.ts']) {
+      for (const path of ['browser/vitest-browser.test.ts', 'e2e/nuxt-e2e.test.ts', 'e2e/nuxt-visual.test.ts', 'e2e/__baseline__/wrong.png', 'nuxt/nuxt-unit.test.ts', 'unit/vitest-unit.test.ts']) {
         try {
           await createFileFromWebTemplate({
             url: `https://raw.githubusercontent.com/AloisSeckar/nuxt-spec/refs/tags/v0.4.3/test/${path}`,
             targetPath: `test/${path}`,
             force: true,
           })
+          if (path === 'browser/vitest-browser.test.ts') {
+            browserTestCreated = true
+          }
         } catch (error) {
           reportError(`Error setting up '${path.split('/').pop()}'`, error)
         }
@@ -258,19 +276,47 @@ export async function nuxtIgnisSetup(autoRun = false) {
 
   // 10 - run install command
   const runInstall = isAutoRun || await promptUser(`Fresh \`${packageManager} install\` is required. Do you want to run it now?`)
+  let installSucceeded = false
   if (runInstall) {
     try {
       showMessage(`Running \`${packageManager} install\`...`)
-      if (!['npm', 'pnpm', 'yarn', 'bun', 'deno'].includes(packageManager)) {
-        throw new Error(`Unsupported package manager: ${packageManager}`)
-      }
-      if (process.platform === 'win32') {
-        execFileSync(process.env.ComSpec || 'cmd.exe', ['/d', '/s', '/c', packageManager, 'install'], { stdio: 'inherit' })
-      } else {
-        execFileSync(packageManager, ['install'], { stdio: 'inherit' })
-      }
+      runCommand(packageManager, ['install'])
+      installSucceeded = true
     } catch (error) {
       reportError(`Error running \`${packageManager} install\``, error)
+    }
+  }
+
+  // 11 - generate Nuxt types and auto-imports
+  const runPrepare = isAutoRun || await promptUser('Nuxt will need to generate types and auto-imports. Do you want to run `nuxt prepare` command now?')
+  if (runPrepare) {
+    try {
+      showMessage('Running `nuxt prepare`...')
+      runTool(packageManager, 'nuxt', ['prepare'])
+    } catch (error) {
+      reportError('Error running Nuxt prepare', error)
+    }
+  }
+
+  // 12 - install Playwright browsers and generate sample reference screenshots
+  const runPlaywrightInstall = isAutoRun || await promptUser('E2E tests with Nuxt Spec will require Playwright browsers. Do you want to install Playwright browsers and prepare sample test baselines?')
+  let playwrightInstalled = false
+  if (runPlaywrightInstall) {
+    try {
+      showMessage('Installing Playwright browsers...')
+      runTool(packageManager, 'playwright', ['install'])
+      playwrightInstalled = true
+    } catch (error) {
+      reportError('Error installing Playwright browsers', error)
+    }
+  }
+
+  if (!hasFailure && browserTestCreated && installSucceeded && playwrightInstalled) {
+    try {
+      showMessage('Generating sample test baselines...')
+      runTool(packageManager, 'vitest', ['run', 'test/browser/vitest-browser.test.ts', '--update'])
+    } catch (error) {
+      reportError('Error generating the sample browser screenshot', error)
     }
   }
 
@@ -283,5 +329,50 @@ export async function nuxtIgnisSetup(autoRun = false) {
   showMessage({ message: 'NUXT IGNIS SETUP COMPLETE', linesBefore: 2 })
   if (!runInstall) {
     showMessage(`Proceed with \`${packageManager} install\` to get started.`)
+  }
+  if (!runPrepare) {
+    showMessage('Run Nuxt prepare to generate types and auto-imports.')
+  }
+  if (!runPlaywrightInstall) {
+    showMessage('Install Playwright browsers before running browser or end-to-end tests.')
+  }
+}
+
+/**
+ * @param {string} packageManager
+ * @param {string} tool
+ * @param {string[]} args
+ */
+function runTool(packageManager, tool, args) {
+  switch (packageManager) {
+    case 'npm':
+      return runCommand(packageManager, ['exec', '--no', '--', tool, ...args])
+    case 'pnpm':
+    case 'yarn':
+      return runCommand(packageManager, ['exec', tool, ...args])
+    case 'bun':
+      return runCommand(packageManager, ['run', tool, ...args])
+    case 'deno':
+      return runCommand(packageManager, ['run', '--cached-only', '-A', `npm:${tool}`, ...args])
+    default:
+      throw new Error(`Unsupported package manager: ${packageManager}`)
+  }
+}
+
+/**
+ * @param {string} packageManager
+ * @param {string[]} args
+ */
+function runCommand(packageManager, args) {
+  if (!['npm', 'pnpm', 'yarn', 'bun', 'deno'].includes(packageManager)) {
+    throw new Error(`Unsupported package manager: ${packageManager}`)
+  }
+  if (process.platform === 'win32') {
+    if (![packageManager, ...args].every(token => /^[\w@.\-:/=]+$/.test(token))) {
+      throw new Error('Refusing to run a command with unsafe arguments.')
+    }
+    execFileSync(process.env.ComSpec || 'cmd.exe', ['/d', '/s', '/c', packageManager, ...args], { stdio: 'inherit' })
+  } else {
+    execFileSync(packageManager, args, { stdio: 'inherit' })
   }
 }

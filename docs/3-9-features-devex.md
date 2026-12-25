@@ -118,6 +118,7 @@ If you follow the [default installation](/1-4-installation.html#setup-steps), yo
 - shorthand commands for running tests in `package.json` scripts:
   - `test` to run the test suite once
   - `test-u` to run the test once and update snapshot files if they changed
+  - `test-c` to run the test suite with coverage
   - `test-i` to run the test suite in interactive mode
 
 Scaffolded `vitest.config.ts` is utilizing Nuxt Spec's way of merging your custom configuration with the defaults via `loadVitestConfig` helper function:

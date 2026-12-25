@@ -73,8 +73,8 @@ The `packageManager` tries to ensure same `pnpm` version is used as during the d
 4) If you use `pnpm`, create or adjust `pnpm-workspace.yaml` file to contain following lines:
 
 ```yaml [pnpm-workspace.yaml]
-shamefully-hoist: true
-
+shamefullyHoist: true
+  
 trustPolicy: no-downgrade
 
 minimumReleaseAge: 4320
@@ -119,9 +119,9 @@ permissions:
 
 Having `pnpm-workspace.yaml` in your project root is the recommended way of keeping the configuration for `pnpm`. Technically, you can also use `pnpm` key inside `package.json`, but it is not an official config key and the support might be eventually dropped.
 
-Setting `shamefully-hoist` is **required** to ensure `pnpm` will hoist all dependencies from `nuxt-ignis` without you having to specify them in your own `package.json`. It is also recommended practice for Nuxt apps managed by `pnpm` in general. Check more in the [pnpm docs](https://pnpm.io/npmrc#shamefully-hoist).
+Setting `shamefullyHoist: true` is **required** to ensure `pnpm` will hoist all dependencies from `nuxt-ignis` without you having to specify them in your own `package.json`. It is also recommended practice for Nuxt apps managed by `pnpm` in general. Check more in the [pnpm docs](https://pnpm.io/settings/node-modules#shamefullyhoist).
 
-Without `allowBuilds` entries set to `true`, `pnpm` will block any scripts that are being executed during the installation of these packages. This may lead to errors and inconsistencies. You will be still prompted to allow them manually using `pnpm approve-builds`. This is the way to ease things up. Check more in the [pnpm docs](https://pnpm.io/cli/approve-builds).
+Without `allowBuilds` entries set to `true`, `pnpm` will block any scripts that are being executed during the installation of these packages. This may lead to errors and inconsistencies. You will be still prompted to allow them manually using `pnpm approve-builds`. This is the way to ease things up. Check more in the [pnpm docs](https://pnpm.io/settings/build#allowbuilds).
 </details>
 
 5) Add following section into your `nuxt.config.ts` to extend the `nuxt-ignis` layer:
@@ -189,7 +189,7 @@ Technically, this step is not required. Your tests will run even with absolutely
 It is also advised to create a `.nuxtrc` file in your project root (if not present yet) with the following content:
 
 ```[.nuxtrc]
-setups.@nuxt/test-utils="4.1.0"
+setups.@nuxt/test-utils="4.4.0"
 ```
 
 <details>
@@ -205,6 +205,7 @@ You may want to add following test-related scripts to `package.json` for simpler
   "scripts": {
     "test": "vitest run",
     "test-u": "vitest run -u",
+    "test-c": "vitest run --coverage",
     "test-i": "vitest"
   }
 }
@@ -235,6 +236,12 @@ In rare cases, when you need to keep your dependencies intact due to specific ov
 
 After clearing `node_modules` and the lock file, a fresh `install` is obviously required to resolve and download all dependencies correctly.
 </details>
+
+11) Optionally run Nuxt prepare to generate types and auto-imports.
+
+12) Optionally install Playwright browsers for browser and end-to-end tests. Playwright uses its shared browser cache by default.
+
+The first test run should be run with `--update` flag to generate reference screenshots. By default they are generated upon the first run, but the test initially fails (see [Vitest docs](https://vitest.dev/guide/browser/visual-regression-testing#creating-references) for more details).
 
 ### Customization
 
