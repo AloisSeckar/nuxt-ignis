@@ -45,7 +45,6 @@ core/
 cli/     --> standalone nuxt-ignix CLI package
 demos/*  --> integration applications for the core and modules
 docs/    --> VitePress documentation site
-test/    --> workspace-level helper tests
 ```
 
 The core feature orchestrator in `core/modules/02-features.ts` reads `nuxt.config.ts` and `NUXT_PUBLIC_IGNIS_*` environment variables, resolves presets and active modules, and registers enabled `@nuxt-ignis/*` submodules. `core/modules/01-config.ts` applies HTML, Nuxt, logging, and warning defaults to runtime config.
@@ -56,7 +55,7 @@ The standalone CLI lives in `cli/` and is published as `nuxt-ignix`. Its executa
 
 - `cli/` - standalone CLI package and its [package readme](./cli/README.md).
 - `cli/test/` - standalone CLI package tests.
-- `core/` - published Nuxt layer, legacy CLI, shared app shell, modules, and core tests.
+- `core/` - published Nuxt layer, shared app shell, modules, and core tests.
 - `core/app/` - default Nuxt app shell, components, composables, pages, plugins, and utilities.
 - `core/modules/` - core config and feature orchestration modules plus activation, environment, preset, duplicate, and version helpers.
 - `core/test/unit/` - unit tests for core feature resolution and configuration behavior.
@@ -64,7 +63,6 @@ The standalone CLI lives in `cli/` and is published as `nuxt-ignix`. Its executa
 - `modules/` - seven published optional feature modules, each with source, tests, and a playground.
 - `demos/` - focused Nuxt applications showing default, UI, database, forms, validation, content, and utility configurations.
 - `docs/` - VitePress documentation source and documentation tests.
-- `test/` - workspace-level test utilities and fixtures.
 
 ## Entry Points
 
@@ -75,7 +73,7 @@ The standalone CLI lives in `cli/` and is published as `nuxt-ignix`. Its executa
 - Standalone CLI runner: `cli/bin/runner.js`
 - Standalone CLI setup command: `cli/bin/setup.js`
 - CLI test runner: `cli/ignis-cli-test.js`
-- Legacy CLI: `core/bin/cli.js`
+- CLI entrypoint from core layer: `core/bin/cli.js`
 - Default application shell: `core/app/app.vue`
 - Core unit tests: `core/test/unit/`
 - Core e2e tests: `core/test/e2e/`

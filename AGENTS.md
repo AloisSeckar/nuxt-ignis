@@ -98,7 +98,7 @@ Rules for `JOURNAL.md`:
   - `@nuxt-ignis/content` - Nuxt Content, I18N
   - `@nuxt-ignis/utils` - utility helpers (e.g. equipment, regexp)
 - **Presets** - shorthand selectors (e.g. `forms: 'vueform' | 'formkit' | 'off'`) that translate into module configs via `resolveXxxPreset()` helpers.
-- **CLI tools** - `npx nuxt-ignis setup` and related commands (see [core/bin/](core/bin/)) for project bootstrap, ESLint/CSS/Netlify/app.vue setup.
+- **CLI tools** - `npx nuxt-ignix setup` and related commands (see [cli/](cli/)) for project bootstrap, ESLint/CSS/Netlify/app.vue setup.
 
 ## Repository layout
 

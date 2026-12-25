@@ -15,7 +15,7 @@ test('exposes only the nuxt-ignix executable', () => {
   expect(Object.keys(cliPackage.bin)).toEqual(['nuxt-ignix'])
 })
 
-test('forwards legacy arguments and exit status to the standalone CLI', async () => {
+test('forwards direct CLI invocation arguments and exit status to the standalone CLI package', async () => {
   const argv = process.argv
   const exitCode = process.exitCode
   const forwardRunCLI = vi.fn().mockResolvedValue(1)
