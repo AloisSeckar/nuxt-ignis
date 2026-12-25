@@ -55,6 +55,7 @@ The standalone CLI lives in `cli/` and is published as `nuxt-ignix`. Its executa
 ## Key Directories
 
 - `cli/` - standalone CLI package and its [package readme](./cli/README.md).
+- `cli/test/` - standalone CLI package tests.
 - `core/` - published Nuxt layer, legacy CLI, shared app shell, modules, and core tests.
 - `core/app/` - default Nuxt app shell, components, composables, pages, plugins, and utilities.
 - `core/modules/` - core config and feature orchestration modules plus activation, environment, preset, duplicate, and version helpers.
@@ -73,6 +74,7 @@ The standalone CLI lives in `cli/` and is published as `nuxt-ignix`. Its executa
 - Standalone CLI: `cli/bin/cli.js`
 - Standalone CLI runner: `cli/bin/runner.js`
 - Standalone CLI setup command: `cli/bin/setup.js`
+- CLI test runner: `cli/ignis-cli-test.js`
 - Legacy CLI: `core/bin/cli.js`
 - Default application shell: `core/app/app.vue`
 - Core unit tests: `core/test/unit/`
@@ -122,7 +124,7 @@ Configuration resolution order is:
 - Presets translate shorthand values such as `nuxt-ui`, `neon`, `vueform`, and `zod` into module options.
 - Source comments use WHAT/WHY phrasing where explaining framework or compatibility behavior.
 - TypeScript module declarations augment `nuxt/schema` with `IgnisOptions` and public runtime config types.
-- Vitest unit and e2e suites use workspace package scripts and the shared core test configuration.
+- Vitest unit and e2e suites use workspace package scripts. Core suites use the shared core test configuration; CLI tests use their own configuration.
 - Demo directories use a numbered feature layout, and demo tests use matching numbered e2e files.
 - ESLint is configured through Nuxt ESLint; custom rules allow a four-line maximum for Vue attributes and the `} else {` brace style.
 - pnpm workspace dependencies use the root catalog and enforce lockfile/dependency trust rules.
@@ -137,6 +139,7 @@ Configuration resolution order is:
 | Core tests | `pnpm --dir core test` |
 | Core unit tests | `pnpm --dir core test-unit` |
 | Core e2e tests | `pnpm --dir core test-e2e` |
+| CLI tests | `pnpm cli-test` |
 | Core build | `pnpm --dir core build` |
 | Documentation build | `pnpm --dir docs build` |
 | Lint workspace packages | `pnpm eslint-all` |

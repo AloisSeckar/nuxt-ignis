@@ -4,7 +4,7 @@ import {
   removeFromJsonFile, updateConfigFile, updateJsonFile, updateTextFile,
 } from 'elrh-cosca'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
-import corePackage from '../../package.json' with { type: 'json' }
+import corePackage from '../../core/package.json' with { type: 'json' }
 
 vi.mock('node:child_process', () => ({
   execFileSync: vi.fn(),
@@ -25,7 +25,7 @@ vi.mock('elrh-cosca', () => ({
   updateTextFile: vi.fn(),
 }))
 
-const standaloneSetup = await import('../../../cli/bin/setup.js')
+const standaloneSetup = await import('../bin/setup.js')
 
 describe('standalone CLI setup', () => {
   const setup = standaloneSetup.nuxtIgnisSetup

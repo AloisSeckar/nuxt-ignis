@@ -1,19 +1,15 @@
+import { createRequire } from 'node:module'
 import { createFileFromWebTemplate } from 'elrh-cosca'
 import { afterEach, describe, expect, test, vi } from 'vitest'
-import cliPackage from '../../../cli/package.json' with { type: 'json' }
-import corePackage from '../../package.json' with { type: 'json' }
+import cliPackage from '../package.json' with { type: 'json' }
+import corePackage from '../../core/package.json' with { type: 'json' }
 
 vi.mock('elrh-cosca', () => ({
   createFileFromWebTemplate: vi.fn(),
   getPackageManager: vi.fn(() => 'npm'),
 }))
 
-vi.mock('nuxt-ignix/cli', () => ({
-  runCLI: vi.fn(),
-}))
-
-const standaloneCLI = await import('../../../cli/bin/runner.js')
-const { runCLI: forwardRunCLI } = await import('nuxt-ignix/cli')
+const standaloneCLI = await import('../bin/runner.js')
 
 test('exposes only the nuxt-ignix executable', () => {
   expect(Object.keys(cliPackage.bin)).toEqual(['nuxt-ignix'])
@@ -22,14 +18,17 @@ test('exposes only the nuxt-ignix executable', () => {
 test('forwards legacy arguments and exit status to the standalone CLI', async () => {
   const argv = process.argv
   const exitCode = process.exitCode
+  const forwardRunCLI = vi.fn().mockResolvedValue(1)
+  const cliModule = createRequire(new URL('../../core/bin/cli.js', import.meta.url)).resolve('nuxt-ignix/cli')
+  vi.doMock(cliModule, () => ({ runCLI: forwardRunCLI }))
   process.argv = ['node', 'cli.js', 'setup', 'true']
-  vi.mocked(forwardRunCLI).mockResolvedValueOnce(1)
 
   try {
-    await import('../../bin/cli.js')
+    await import('../../core/bin/cli.js')
     expect(forwardRunCLI).toHaveBeenCalledWith(['setup', 'true'])
     expect(process.exitCode).toBe(1)
   } finally {
+    vi.doUnmock(cliModule)
     process.argv = argv
     process.exitCode = exitCode
   }
@@ -40,14 +39,14 @@ test('runs the standalone executable regardless of its invocation path', async (
   const exitCode = process.exitCode
   const runCLI = vi.fn().mockResolvedValue(1)
   process.argv = ['node', 'linked-cli', 'set-css']
-  vi.doMock('../../../cli/bin/runner.js', () => ({ runCLI }))
+  vi.doMock('../bin/runner.js', () => ({ runCLI }))
 
   try {
-    await import('../../../cli/bin/cli.js')
+    await import('../bin/cli.js')
     expect(runCLI).toHaveBeenCalledWith(['set-css'])
     expect(process.exitCode).toBe(1)
   } finally {
-    vi.doUnmock('../../../cli/bin/runner.js')
+    vi.doUnmock('../bin/runner.js')
     process.argv = argv
     process.exitCode = exitCode
   }

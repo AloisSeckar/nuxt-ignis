@@ -27,7 +27,13 @@
   "exports": {
     "./cli": "./bin/runner.js"
   },
+  "scripts": {
+    "test": "vitest run"
+  },
   "dependencies": {
     "elrh-cosca": "catalog:"
+  },
+  "devDependencies": {
+    "vitest": "catalog:"
   }
 }

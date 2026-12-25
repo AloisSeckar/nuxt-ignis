@@ -120,24 +120,30 @@ Nuxt Ignis ships with proprietary [Nuxt Spec](https://github.com/AloisSeckar/nux
 
 ### Test suite
 
-To run the test suite, use the following command:
+To run the core test suite, use the following command from the repository root:
 
 ```[pnpm]
-pnpm test
+pnpm --dir core test
 ```
 
-This runs `vitest run` under the hood, which executes all tests in the project. We prefer to have test files located in the `/core/test` directory and follow the naming convention `*.test.ts`.
+This runs the tests in `/core/test` using `vitest run`. CLI tests live separately in `/cli/test` and can be run with:
+
+```[pnpm]
+pnpm cli-test
+```
+
+The CLI tests are not part of the core build. Test files follow the `*.test.ts` naming convention.
 
 Vitest snapshot files should be stored in the `/core/test/[test_file_name]` directory. If you need to create/update snapshot files, you can run:
 
 ```[pnpm]
-pnpm test -u
+pnpm --dir core test-u
 ```
 
 Default behavior of the test suite is to run once and end. If you prefer, Vitest interactive mode is also available via:
 
 ```[pnpm]
-pnpm test -i
+pnpm --dir core test-i
 ```
 
 ### Demo applications
