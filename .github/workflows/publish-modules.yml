@@ -72,5 +72,6 @@ jobs:
           esac
 
           for module in "${modules[@]}"; do
+            pnpm --dir "modules/$module" run dev:prepare
             pnpm --dir "modules/$module" publish --access public --tag "$TAG" --publish-wait-timeout 600000
           done
