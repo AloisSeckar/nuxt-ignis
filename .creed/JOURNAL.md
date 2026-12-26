@@ -8,6 +8,11 @@ Group entries under `## YYYY-MM-DD` headings with the newest day at the top (imm
 
 <!-- ↑↑↑ agentcreed ↑↑↑ -->
 
+## 2026-12-26
+
+- Inline publishing setup in the three workflows to avoid a separate local action; the maintainer approved the duplication for this task.
+- Publish committed package versions with separate manual GitHub workflows; update the catalog and lockfile and create matching Git tags manually.
+
 ## 2026-12-25
 
 - For this CLI setup task, the maintainer approved Playwright's shared browser cache and updating the sample screenshot with Vitest `--update`.

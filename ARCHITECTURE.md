@@ -51,6 +51,14 @@ The core feature orchestrator in `core/modules/02-features.ts` reads `nuxt.confi
 
 The standalone CLI lives in `cli/` and is published as `nuxt-ignix`. Its executable calls an importable runner. The `nuxt-ignis` package depends on it and forwards its executable to the same CLI making invocation of `pnpx nuxt-ignis <command>` (or the equivalent for another package manager) possible, but it downloads the full layer package. CLI setup and template URLs target the Nuxt Ignis release specified by `IGNIS_VERSION` in `cli/bin/utils.js`, which is derived from the CLI package version; scaffold commands share the download and error-reporting helper in the same file. Publish the matching layer and Git tag before using the CLI, then update the core dependency after publishing the CLI. CLI templates are stored under `cli/bin/templates/`.
 
+### Publishing
+
+GitHub Actions has manual workflows for the modules, CLI, and core. They publish committed package versions with npm trusted publishing. Before dispatching them, commit a workspace lockfile that matches the manifests and catalog. Configure each npm package to trust its corresponding workflow and allow direct publishing.
+
+Publish a single module or all modules with `publish-modules.yml`. Publish the CLI separately with `publish-cli.yml`. Select the `dev` or `latest` npm dist-tag for each run. After publishing the dependencies, update the catalog, run `pnpm install`, and commit the catalog and lockfile. Then run `publish-core.yml`; it checks that the catalog's CLI version matches the core version and that the core's internal dependencies exist on npm.
+
+Create the matching `v<version>` Git tag manually. The CLI's template commands cannot use a new version until that tag exists. Workflows do not update versions, create tags, or commit changes. If publishing several modules fails partway through, check npm for published versions before retrying the remaining modules individually.
+
 ## Key Directories
 
 - `cli/` - standalone CLI package and its [package readme](./cli/README.md).

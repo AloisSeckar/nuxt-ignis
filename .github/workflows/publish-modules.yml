@@ -1,0 +1,75 @@
+name: Publish modules
+
+on:
+  workflow_dispatch:
+    inputs:
+      module:
+        description: Module to publish
+        type: choice
+        required: true
+        options:
+          - all
+          - default
+          - ui
+          - db
+          - forms
+          - validation
+          - content
+          - utils
+      tag:
+        description: npm dist-tag
+        type: choice
+        required: true
+        default: dev
+        options:
+          - dev
+          - latest
+
+permissions:
+  contents: read
+
+concurrency:
+  group: npm-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: pnpm/setup@fa36a5ef7dcdefc3a7cb25655c122e00cf6e636e # v3.1.2
+        with:
+          runtime: node@24
+          install: false
+      - run: pnpm install --frozen-lockfile
+      - name: Publish selected modules
+        env:
+          MODULE: ${{ inputs.module }}
+          TAG: ${{ inputs.tag }}
+        shell: bash
+        run: |
+          case "$TAG" in
+            dev|latest) ;;
+            *) echo "Invalid npm dist-tag: $TAG" >&2; exit 1 ;;
+          esac
+
+          case "$MODULE" in
+            all) modules=(01-default 02-ui 03-db 04-forms 05-validation 06-content 07-utils) ;;
+            default) modules=(01-default) ;;
+            ui) modules=(02-ui) ;;
+            db) modules=(03-db) ;;
+            forms) modules=(04-forms) ;;
+            validation) modules=(05-validation) ;;
+            content) modules=(06-content) ;;
+            utils) modules=(07-utils) ;;
+            *) echo "Invalid module: $MODULE" >&2; exit 1 ;;
+          esac
+
+          for module in "${modules[@]}"; do
+            pnpm --dir "modules/$module" publish --access public --tag "$TAG" --publish-wait-timeout 600000
+          done
