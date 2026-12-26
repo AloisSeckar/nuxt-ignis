@@ -1,4 +1,4 @@
-name: Publish core
+name: Stage core
 
 on:
   workflow_dispatch:
@@ -67,7 +67,7 @@ jobs:
             })
           }
           NODE
-      - name: Publish core
+      - name: Stage core
         env:
           TAG: ${{ inputs.tag }}
         shell: bash
@@ -76,4 +76,4 @@ jobs:
             dev|latest) ;;
             *) echo "Invalid npm dist-tag: $TAG" >&2; exit 1 ;;
           esac
-          pnpm --dir core publish --access public --tag "$TAG" --publish-wait-timeout 600000
+          pnpm --dir core stage publish --access public --tag "$TAG"

@@ -1,4 +1,4 @@
-name: Publish CLI
+name: Stage CLI
 
 on:
   workflow_dispatch:
@@ -35,7 +35,7 @@ jobs:
           runtime: node@24
           install: false
       - run: pnpm install --frozen-lockfile
-      - name: Publish CLI
+      - name: Stage CLI
         env:
           TAG: ${{ inputs.tag }}
         shell: bash
@@ -44,4 +44,4 @@ jobs:
             dev|latest) ;;
             *) echo "Invalid npm dist-tag: $TAG" >&2; exit 1 ;;
           esac
-          pnpm --dir cli publish --access public --tag "$TAG" --publish-wait-timeout 600000
+          pnpm --dir cli stage publish --access public --tag "$TAG"

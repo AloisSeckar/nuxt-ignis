@@ -1,4 +1,4 @@
-name: Publish modules
+name: Stage modules
 
 on:
   workflow_dispatch:
@@ -48,7 +48,7 @@ jobs:
           runtime: node@24
           install: false
       - run: pnpm install --frozen-lockfile
-      - name: Publish selected modules
+      - name: Stage selected modules
         env:
           MODULE: ${{ inputs.module }}
           TAG: ${{ inputs.tag }}
@@ -73,5 +73,5 @@ jobs:
 
           for module in "${modules[@]}"; do
             pnpm --dir "modules/$module" run dev:prepare
-            pnpm --dir "modules/$module" publish --access public --tag "$TAG" --publish-wait-timeout 600000
+            pnpm --dir "modules/$module" stage publish --access public --tag "$TAG"
           done
