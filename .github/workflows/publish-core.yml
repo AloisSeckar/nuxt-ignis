@@ -67,6 +67,8 @@ jobs:
             })
           }
           NODE
+      - name: Prepare core
+        run: pnpm --dir core exec nuxt prepare
       - name: Stage core
         env:
           TAG: ${{ inputs.tag }}
