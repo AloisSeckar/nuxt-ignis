@@ -73,7 +73,7 @@ $ deno run --allow-run npm:npx nuxt-ignix set-app-vue
 ```
 :::
 
-The file will be created as `app/app.vue` and will be equal to the [Nuxt Ignis default](https://github.com/AloisSeckar/nuxt-ignis/blob/v0.7.0-dev.1/core/app/app.vue).
+The file will be created as `app/app.vue` and will be equal to the [Nuxt Ignis default](https://github.com/AloisSeckar/nuxt-ignis/blob/v0.7.0-dev.2/core/app/app.vue).
 
 ### set-css
 
@@ -101,7 +101,7 @@ $ deno run --allow-run npm:npx nuxt-ignix set-css
 ```
 :::
 
-The file will be created as `app/assets/css/ignis.css` and will be equal to the [Nuxt Ignis default](https://github.com/AloisSeckar/nuxt-ignis/blob/v0.7.0-dev.1/modules/01-default/src/runtime/css/ignis.css).
+The file will be created as `app/assets/css/ignis.css` and will be equal to the [Nuxt Ignis default](https://github.com/AloisSeckar/nuxt-ignis/blob/v0.7.0-dev.2/modules/01-default/src/runtime/css/ignis.css).
 
 **NOTE:** If `NUXT_PUBLIC_IGNIS_DEFAULT_CSS` is set to `false` (or `ignis.default.css: false` in `nuxt.config.ts`), this file is **NOT** included in the project automatially. You either need to re-enable it or [set it manually](https://nuxt.com/docs/4.x/api/nuxt-config#css).
 
@@ -131,7 +131,7 @@ $ deno run --allow-run npm:npx nuxt-ignix set-eslint
 ```
 :::
 
-The file will be created as `eslint.config.mjs` with [default contents](https://github.com/AloisSeckar/nuxt-ignis/blob/v0.7.0-dev.1/cli/bin/templates/eslint.config.mjs.template).
+The file will be created as `eslint.config.mjs` with [default contents](https://github.com/AloisSeckar/nuxt-ignis/blob/v0.7.0-dev.2/cli/bin/templates/eslint.config.mjs.template).
 
 ### set-netlify
 
@@ -159,7 +159,7 @@ $ deno run --allow-run npm:npx nuxt-ignix set-netlify
 ```
 :::
 
-The file will be created as `netlify.toml` in project root with [default contents](https://github.com/AloisSeckar/nuxt-ignis/blob/v0.7.0-dev.1/cli/bin/templates/netlify.toml.template).
+The file will be created as `netlify.toml` in project root with [default contents](https://github.com/AloisSeckar/nuxt-ignis/blob/v0.7.0-dev.2/cli/bin/templates/netlify.toml.template).
 
 ### set-vscode
 
@@ -187,4 +187,4 @@ $ deno run --allow-run npm:npx nuxt-ignix set-vscode
 ```
 :::
 
-The file will be created as `.vscode/settings.json` with [default contents](https://github.com/AloisSeckar/nuxt-ignis/blob/v0.7.0-dev.1/cli/bin/templates/vscode-settings.json.template).
+The file will be created as `.vscode/settings.json` with [default contents](https://github.com/AloisSeckar/nuxt-ignis/blob/v0.7.0-dev.2/cli/bin/templates/vscode-settings.json.template).
