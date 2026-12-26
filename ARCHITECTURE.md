@@ -53,7 +53,7 @@ The standalone CLI lives in `cli/` and is published as `nuxt-ignix`. Its executa
 
 ### Publishing
 
-GitHub Actions has manual workflows for the modules, CLI, and core. They publish committed package versions with npm trusted publishing. Before dispatching them, commit a workspace lockfile that matches the manifests and catalog. Configure each npm package to trust its corresponding workflow and allow direct publishing.
+GitHub Actions has manual workflows for the modules, CLI, and core. They publish committed package versions with npm trusted publishing through the `npm-publish` environment. Before dispatching them, commit a workspace lockfile that matches the manifests and catalog. Configure each npm package to trust its corresponding workflow and the `npm-publish` environment, and allow direct publishing.
 
 Publish a single module or all modules with `publish-modules.yml`. Publish the CLI separately with `publish-cli.yml`. Select the `dev` or `latest` npm dist-tag for each run. After publishing the dependencies, update the catalog, run `pnpm install`, and commit the catalog and lockfile. Then run `publish-core.yml`; it checks that the catalog's CLI version matches the core version and that the core's internal dependencies exist on npm.
 
