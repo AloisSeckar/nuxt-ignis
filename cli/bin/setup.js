@@ -92,7 +92,7 @@ export async function nuxtIgnisSetup(autoRun = false) {
     if (pnpmSettings) {
       // set pnpm as package manager
       try {
-        await updateJsonFile({ targetPath: 'package.json', jsonKey: 'packageManager', patch: 'pnpm@12.26.0', force: true })
+        await updateJsonFile({ targetPath: 'package.json', jsonKey: 'packageManager', patch: 'pnpm@12.31.0', force: true })
       } catch (error) {
         reportError('Error setting packageManager', error)
       }
