@@ -20,7 +20,7 @@ Necessary prerequisite is to have Node.js installed on your machine. At least `v
 
 Recommended IDE is [Visual Studio Code](https://code.visualstudio.com/).
 
-Recommended package manager is [pnpm](https://pnpm.io/) (version `12.26.0` is used across the project).
+Recommended package manager is [pnpm](https://pnpm.io/) (version `12.31.0` is used across the project).
 
 ## Package Management
 
@@ -44,12 +44,6 @@ packages:
 # but because of the monorepo design and some linking issues with pnpm symlinks,
 # the project itself must physically hoist all dependencies into root /node_modules
 nodeLinker: hoisted
-
-# https://pnpm.io/settings/peer-dependencies#peerdependencyrules
-# pnpm notoriously warns about some dependency issues that are actually not a problem
-# in current Nuxt Ignis setup - thus we are ignoring them to avoid noise 
-peerDependencyRules:
-  # see https://github.com/AloisSeckar/nuxt-ignis/blob/v0.7.0-dev.2/pnpm-workspace.yaml for current values
 
 # https://pnpm.io/catalogs#defining-catalogs
 # global version definition for all the dependencies
@@ -93,7 +87,7 @@ allowBuilds:
   vue-demi: false
 
 # https://pnpm.io/settings/dependency-resolution#overrides
-# specific package versions (mostly temporary because known vulnerabilities)
+# package versions and targeted peer ranges (mostly temporary compatibility fixes)
 overrides:
   # - package-name
   # see https://github.com/AloisSeckar/nuxt-ignis/blob/v0.7.0-dev.2/pnpm-workspace.yaml for current values

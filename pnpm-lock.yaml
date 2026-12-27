@@ -379,10 +379,11 @@ overrides:
   chokidar: ^5.0.0
   semver: ^7.7.0
   undici-types: ^8.0.0
+  mkdist@2.4.1>vue-sfc-transformer:peer: ^0.1.1 || ^0.3.1
+  tailwind-config-viewer@2.0.4>@koa/router: 16.0.0
   css-what@>=2.0.0 <8.1.0: ^8.1.0
   glob@<=14.0.5: ^14.0.6
-  minimatch@>=7.0.0 <11.0.1: ^11.0.1
-  minimatch@>=7.4.0 <=11.0.7: ^11.0.8
+  minimatch@>=7.0.0 <=11.0.7: ^11.0.8
   tar@<8.0.2: ^8.0.2
   zod@<4.6.6: ^4.6.6
   domutils@>=1.0.0 <=4.0.2: ^4.1.0
@@ -2356,10 +2357,11 @@ packages:
   '@keyv/serialize@1.1.1':
     resolution: {integrity: sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA==}
 
-  '@koa/router@12.0.2':
-    resolution: {integrity: sha512-sYcHglGKTxGF+hQ6x67xDfkE9o+NhVlRHBqq6gLywaMc6CojK/5vFZByphdonKinYlMLkEkacm+HEse9HzwgTA==}
-    engines: {node: '>= 12'}
-    deprecated: Please upgrade to v15 or higher. All reported bugs in this version are fixed in newer releases, dependencies have been updated, and security has been improved.
+  '@koa/router@16.0.0':
+    resolution: {integrity: sha512-IGdtvtgC7+uug+74o2DrPXLd25IQxAB0qeQCTox3RFYMlEAmcADLQNmZIusCMfvFLdoGxtcEHUwFF+jHCvZ9tg==}
+    engines: {node: '>= 22'}
+    peerDependencies:
+      koa: ^3.3.1
 
   '@maas/vue-equipment@1.0.0-beta.88':
     resolution: {integrity: sha512-fwNcGq2SW+cO6y1zY7D5DNgqLbXxMP+KtJy3Xvg9ItRRjFxAG7uR/Lr4occwKrVuMD0802MKTxJ8mFcMzvAzjg==}
@@ -8174,10 +8176,6 @@ packages:
     resolution: {integrity: sha512-8q7VEgMJW4J8tcfVPy8g09NcQwZdbwFEqhe/WZkoIzjn/3TGDwtOCYtXGxA3O8tPzpczCCDgv+P2P5y00ZJOOg==}
     engines: {node: '>= 8'}
 
-  methods@1.1.2:
-    resolution: {integrity: sha512-iclAHeNqNm68zFtnZ0e+1L2yUIdvzNoauKU4WBA3VvH/vPFieF7qfRlwUZU+DA9P9bPXIS90ulxoUoCH23sV2w==}
-    engines: {node: '>= 0.6'}
-
   microdiff@1.6.0:
     resolution: {integrity: sha512-w7JWt8Bno6I8h0rEqlxr4lNG4UbT1FVtWo42wWosIiaJ+rP3pXh7shCYDnyqBrYx36LJ1CZ64p8A62aVp0sJpQ==}
 
@@ -8335,7 +8333,7 @@ packages:
       sass: ^1.92.1
       typescript: ^6.0.0
       vue: 3.5.47
-      vue-sfc-transformer: ^0.1.1
+      vue-sfc-transformer: ^0.1.1 || ^0.3.1
       vue-tsc: ^1.8.27 || ^2.0.21 || ^3.0.0
     peerDependenciesMeta:
       sass:
@@ -8945,8 +8943,8 @@ packages:
     resolution: {integrity: sha512-Ie3c3F+7WJOUCr0r8V8uEunY5Sj4PGFDoBZvFw7JmHJs/+H5GZK+GsIM8tHMcZy7c27Zj+U1NOcVzqlC7tBJpg==}
     engines: {node: 18 || 20 || >=22}
 
-  path-to-regexp@6.3.0:
-    resolution: {integrity: sha512-Yhpw4T9C6hPpgPeA28us07OJeqZ5EzQTkbfwuhsUg0c237RomFoETJgmp2sa3F/41gfLE6G5cqcYwznmeEeOlQ==}
+  path-to-regexp@8.4.2:
+    resolution: {integrity: sha512-qRcuIdP69NPm4qbACK+aDogI5CBDMi1jKe0ry5rSQJz8JVLsC7jV8XpiJjGRLLol3N+R5ihGYcrPLTno6pAdBA==}
 
   pathe@1.1.2:
     resolution: {integrity: sha512-whLdWMYL2TwI08hn8/ZqAbrVemu0LNaNNJZX73O6qaIdCTfXutsLhMkjdENX0qhsQ9uIimo4/aQOmXkoon2nDQ==}
@@ -9889,8 +9887,8 @@ packages:
   tar-stream@3.3.0:
     resolution: {integrity: sha512-rQZZfW2Q4YDCFJyP8KFDG+gfMzcOHaMYq0gb9jzH2gsK0P5qXVpu+UoKE1qaZcs3/R6QVkJr2228nlZoM1V5PA==}
 
-  tar@8.1.7:
-    resolution: {integrity: sha512-3UV/00hTZUoslA2syKZQlFlQwxNwy40Qcy3YCKBV3dOCkhbseSsF3GtTRXoFAoJXFtfm7QrBM0nkfj0CQED+AQ==}
+  tar@8.2.0:
+    resolution: {integrity: sha512-vxGfN5kBxjZVoLlDE+kbbPdhK1rwJNuY4mnltxJwXEaaxm4lxL6NfAmPdZtfPfSFnzfx61PRypIhthZrjI+U8g==}
     engines: {node: '>=22'}
 
   teex@1.0.1:
@@ -12204,13 +12202,13 @@ snapshots:
 
   '@keyv/serialize@1.1.1': {}
 
-  '@koa/router@12.0.2(supports-color@10.2.2)':
+  '@koa/router@16.0.0(koa@3.3.1)(supports-color@10.2.2)':
     dependencies:
       debug: 4.4.3(supports-color@10.2.2)
       http-errors: 2.0.1
+      koa: 3.3.1
       koa-compose: 4.1.0
-      methods: 1.1.2
-      path-to-regexp: 6.3.0
+      path-to-regexp: 8.4.2
     transitivePeerDependencies:
       - supports-color
 
@@ -12254,7 +12252,7 @@ snapshots:
       node-fetch: 2.7.0
       nopt: 8.1.0
       semver: 7.8.6
-      tar: 8.1.7
+      tar: 8.2.0
     transitivePeerDependencies:
       - encoding
       - supports-color
@@ -23348,8 +23346,6 @@ snapshots:
 
   merge2@1.4.1: {}
 
-  methods@1.1.2: {}
-
   microdiff@1.6.0: {}
 
   micromark-core-commonmark@2.0.4:
@@ -26795,7 +26791,7 @@ snapshots:
       lru-cache: 11.6.0
       minipass: 7.1.3
 
-  path-to-regexp@6.3.0: {}
+  path-to-regexp@8.4.2: {}
 
   pathe@1.1.2: {}
 
@@ -27861,7 +27857,7 @@ snapshots:
 
   tailwind-config-viewer@2.0.4(supports-color@10.2.2)(tailwindcss@3.4.19(yaml@2.9.1)):
     dependencies:
-      '@koa/router': 12.0.2(supports-color@10.2.2)
+      '@koa/router': 16.0.0(koa@3.3.1)(supports-color@10.2.2)
       commander: 6.2.1
       fs-extra: 9.1.0
       koa: 3.3.1
@@ -27924,7 +27920,7 @@ snapshots:
       - bare-buffer
       - react-native-b4a
 
-  tar@8.1.7: {}
+  tar@8.2.0: {}
 
   teex@1.0.1:
     dependencies:

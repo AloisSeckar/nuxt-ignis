@@ -7,18 +7,6 @@ packages:
 
 nodeLinker: hoisted
 
-peerDependencyRules:
-  ignoreMissing:
-    - tailwindcss
-    - embla-carousel
-    - '@tiptap/y-tiptap'
-    - '@tiptap/extensions'
-    - yjs
-    - unstorage
-    - '@unhead/bundler'
-  allowedVersions:
-    focus-trap: '8'
-
 catalog:
   # internal
   'nuxt-ignix': 0.7.0-dev.2
@@ -142,11 +130,14 @@ overrides:
   semver: ^7.7.0
   # suspicious v6 comming from nuxt-neon@0.9.0 (via @neondatabase/serverless@1.0.2)
   undici-types: ^8.0.0
+  # fix peer dependency conflict
+  'mkdist@2.4.1>vue-sfc-transformer:peer': '^0.1.1 || ^0.3.1'
+  # bump deprecated @koa/router 
+  'tailwind-config-viewer@2.0.4>@koa/router': '16.0.0'
   # security bump (2026-12-14)
   css-what@>=2.0.0 <8.1.0: ^8.1.0
   glob@<=14.0.5: ^14.0.6
-  minimatch@>=7.0.0 <11.0.1: ^11.0.1
-  minimatch@>=7.4.0 <=11.0.7: ^11.0.8
+  minimatch@>=7.0.0 <=11.0.7: ^11.0.8
   tar@<8.0.2: ^8.0.2
   zod@<4.6.6: ^4.6.6
   # security bump (2026-12-26)
