@@ -63,6 +63,7 @@ const subDirs = (dir) =>
     .sort()
 
 const ALL_TARGETS = [
+  { label: 'bin', dir: join(ROOT_DIR, 'bin') },
   { label: 'core', dir: join(ROOT_DIR, 'core') },
   { label: 'cli', dir: join(ROOT_DIR, 'cli') },
   { label: 'docs', dir: join(ROOT_DIR, 'docs') },

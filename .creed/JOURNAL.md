@@ -8,6 +8,10 @@ Group entries under `## YYYY-MM-DD` headings with the newest day at the top (imm
 
 <!-- ↑↑↑ agentcreed ↑↑↑ -->
 
+## 2026-12-27
+
+- Keep the former module publisher's dev-version transitions in the new version-setting scripts, and update the installation example along with release links.
+
 ## 2026-12-26
 
 - Run `nuxt prepare` in core before staging on a fresh runner; its prepublish tests need the generated TypeScript configuration before `nuxt build` runs.
