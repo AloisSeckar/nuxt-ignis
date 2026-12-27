@@ -3,10 +3,10 @@ import { ignisModuleDependencies, ignisModuleSetup } from './ignisDBSetup'
 import type { NuxtOptions } from 'nuxt/schema'
 
 export interface IgnisDBOptions {
-  neon?: {
+  neon?: boolean | {
     enabled?: boolean
   }
-  supabase?: {
+  supabase?: boolean | {
     enabled?: boolean
     types?: string | false
   }

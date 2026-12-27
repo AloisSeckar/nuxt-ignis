@@ -7,6 +7,11 @@ import { ignisTailwindSource } from './runtime/tailwind-source'
 import type { IgnisUIOptions, NuxtIgnisUIOptions } from './module'
 import type { Nuxt, PublicRuntimeConfig, RuntimeConfig } from 'nuxt/schema'
 
+function isEnabled(value: boolean | { enabled: boolean } | undefined, fallback = false): boolean {
+  if (typeof value === 'boolean') return value
+  return value?.enabled ?? fallback
+}
+
 export function ignisModuleDependencies(nuxtOptions: NuxtIgnisUIOptions) {
   console.debug('@nuxt-ignis/ui - module dependencies are being resolved')
 
@@ -16,7 +21,7 @@ export function ignisModuleDependencies(nuxtOptions: NuxtIgnisUIOptions) {
   const options = nuxtOptions.ignis?.ui
 
   // https://nuxt.com/modules/ui
-  if (options?.ui === true) {
+  if (isEnabled(options?.ui)) {
     modules['@nuxt/ui'] = { }
     console.debug('@nuxt/ui module installed')
   }
@@ -27,7 +32,7 @@ export function ignisModuleDependencies(nuxtOptions: NuxtIgnisUIOptions) {
   // Open Props - is integrated using PostCSS plugin (in setup)
 
   // Nuxt Charts
-  if (options?.charts === true) {
+  if (isEnabled(options?.charts)) {
     modules['nuxt-charts'] = { }
     console.debug('nuxt-charts module installed')
   }
@@ -60,13 +65,13 @@ export function ignisModuleSetup(nuxtOptions: NuxtIgnisUIOptions, nuxt: Nuxt) {
 
   let tailwindIncluded = false
 
-  if (effectiveOptions.ui === true) {
+  if (isEnabled(effectiveOptions.ui)) {
     tailwindIncluded = true
     // import tailwind css file
     nuxtOptions.css ||= []
     nuxtOptions.css.push(resolver.resolve('./runtime/css/ignis-nuxt-ui.css'))
     console.debug('Nuxt UI CSS file included')
-  } else if (effectiveOptions.tailwind === true) {
+  } else if (isEnabled(effectiveOptions.tailwind)) {
     tailwindIncluded = true
     // import tailwind css file
     nuxtOptions.css ||= []
@@ -96,7 +101,7 @@ export function ignisModuleSetup(nuxtOptions: NuxtIgnisUIOptions, nuxt: Nuxt) {
   // Fix for Nuxt Charts module
   // https://github.com/AloisSeckar/nuxt-ignis/issues/175
   // TODO occasionally check for upstream fix
-  if (effectiveOptions.charts === true) {
+  if (isEnabled(effectiveOptions.charts)) {
     nuxt.hook('modules:done', () => {
       nuxt.options.build.transpile = nuxt.options.build.transpile.filter(
         t => t !== 'vue-chrts',
@@ -106,7 +111,7 @@ export function ignisModuleSetup(nuxtOptions: NuxtIgnisUIOptions, nuxt: Nuxt) {
   }
 
   // Open Props CSS
-  if (options?.openprops === true) {
+  if (isEnabled(options?.openprops)) {
     // import Open Props CSS file
     nuxtOptions.css ||= []
     nuxtOptions.css.push(resolver.resolve('./runtime/css/ignis-open-props.css'))

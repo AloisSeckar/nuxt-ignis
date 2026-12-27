@@ -2,6 +2,11 @@ import { createResolver, addImports, addServerImports } from '@nuxt/kit'
 import type { IgnisValidationOptions, NuxtIgnisValidationOptions } from './module'
 import type { PublicRuntimeConfig, RuntimeConfig } from 'nuxt/schema'
 
+function isEnabled(value: boolean | { enabled: boolean } | undefined): boolean {
+  if (typeof value === 'boolean') return value
+  return value?.enabled ?? false
+}
+
 export function ignisModuleDependencies(nuxtOptions: NuxtIgnisValidationOptions) {
   console.debug('@nuxt-ignis/validation - module dependencies are being resolved')
 
@@ -37,7 +42,7 @@ export function ignisModuleSetup(nuxtOptions: NuxtIgnisValidationOptions) {
   // additional processing
   const effectiveOptions = runtimeConfig.ignis.validation
 
-  if (effectiveOptions.zod === true) {
+  if (isEnabled(effectiveOptions.zod)) {
     addImports([
       { name: 'useZod', from: resolver.resolve('runtime/app/composables/useZod') },
       { name: 'isValidByZod', from: resolver.resolve('runtime/app/utils/validationZod') },
@@ -49,7 +54,7 @@ export function ignisModuleSetup(nuxtOptions: NuxtIgnisValidationOptions) {
     console.debug('zod validation enabled')
   }
 
-  if (effectiveOptions.valibot === true) {
+  if (isEnabled(effectiveOptions.valibot)) {
     addImports([
       { name: 'useValibot', from: resolver.resolve('runtime/app/composables/useValibot') },
       { name: 'isValidByValibot', from: resolver.resolve('runtime/app/utils/validationValibot') },

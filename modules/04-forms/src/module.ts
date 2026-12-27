@@ -3,12 +3,12 @@ import { ignisModuleDependencies, ignisModuleSetup } from './ignisFormsSetup'
 import type { NuxtOptions } from 'nuxt/schema'
 
 export interface IgnisFormsOptions {
-  formkit?: {
+  formkit?: boolean | {
     enabled?: boolean
     default?: string
     config?: string
   }
-  vueform?: {
+  vueform?: boolean | {
     enabled?: boolean
   }
 }

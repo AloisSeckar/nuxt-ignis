@@ -12,7 +12,8 @@ type ZodZ = ZodModule['z']
  * @returns Zod `z` object for schema validation
  */
 export const useZod = async (): Promise<ZodZ | undefined> => {
-  if (useRuntimeConfig().public.ignis.validation?.zod === true) {
+  const zod = useRuntimeConfig().public.ignis.validation?.zod
+  if (zod === true || (typeof zod === 'object' && zod.enabled === true)) {
     const zod = await import('zod')
     return zod.z
   } else {

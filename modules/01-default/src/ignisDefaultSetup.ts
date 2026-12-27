@@ -2,6 +2,11 @@ import { createResolver } from '@nuxt/kit'
 import type { IgnisDefaultOptions, NuxtIgnisDefaultOptions } from './module'
 import type { PublicRuntimeConfig, RuntimeConfig } from 'nuxt/schema'
 
+function isEnabled(value: boolean | { enabled: boolean } | undefined, fallback: boolean): boolean {
+  if (typeof value === 'boolean') return value
+  return value?.enabled ?? fallback
+}
+
 export const ignisDefaultOptions: IgnisDefaultOptions = {
   eslint: true,
   fonts: true,
@@ -28,32 +33,32 @@ export function ignisModuleDependencies(nuxtOptions: NuxtIgnisDefaultOptions) {
     options = { ...ignisDefaultOptions }
   }
 
-  if (options?.eslint !== false) {
+  if (isEnabled(options?.eslint, true)) {
     // https://nuxt.com/modules/eslint
     modules['@nuxt/eslint'] = { }
     console.debug('@nuxt/eslint module installed')
   }
 
   // https://nuxt.com/modules/fonts
-  if (options?.fonts !== false) {
+  if (isEnabled(options?.fonts, true)) {
     modules['@nuxt/fonts'] = { }
     console.debug('@nuxt/fonts module installed')
   }
 
   // https://image.nuxt.com/
-  if (options?.image !== false) {
+  if (isEnabled(options?.image, true)) {
     modules['@nuxt/image'] = { }
     console.debug('@nuxt/image module installed')
   }
 
   // https://scripts.nuxt.com/
-  if (options?.scripts !== false) {
+  if (isEnabled(options?.scripts, true)) {
     modules['@nuxt/scripts'] = { }
     console.debug('@nuxt/scripts module installed')
   }
 
   // https://nuxt.com/modules/security
-  if (options?.security !== false) {
+  if (isEnabled(options?.security, true)) {
     // temp workaround for nuxt-security incompatibility with Vite v8
     // https://github.com/AloisSeckar/nuxt-ignis/issues/212
     // TODO remove once nuxt-security is updated
@@ -66,19 +71,19 @@ export function ignisModuleDependencies(nuxtOptions: NuxtIgnisDefaultOptions) {
   }
 
   // https://github.com/atinux/nuxt-auth-utils
-  if (options?.auth === true) {
+  if (isEnabled(options?.auth, true)) {
     modules['nuxt-auth-utils'] = { }
     console.debug('nuxt-auth-utils module installed')
   }
 
   // https://nuxt.com/modules/vueuse
-  if (options?.vueuse !== false) {
+  if (isEnabled(options?.vueuse, true)) {
     modules['@vueuse/nuxt'] = { }
     console.debug('@vueuse/nuxt module installed')
   }
 
   // https://pinia.vuejs.org/ssr/nuxt.html
-  if (options?.pinia !== false) {
+  if (isEnabled(options?.pinia, true)) {
     modules['@pinia/nuxt'] = { }
     console.debug('@pinia/nuxt module installed')
   }
@@ -113,7 +118,7 @@ export function ignisModuleSetup(nuxtOptions: NuxtIgnisDefaultOptions) {
   const effectiveOptions = runtimeConfig.ignis.default
 
   // include default css file if enabled
-  if (effectiveOptions.css) {
+  if (isEnabled(effectiveOptions.css, true)) {
     nuxtOptions.css ||= []
     const resolver = createResolver(import.meta.url)
     nuxtOptions.css.push(resolver.resolve('./runtime/css/ignis.css'))

@@ -62,6 +62,35 @@ describe('unit tests for `envApply` function', () => {
     expect(ignisConfig.validation.zod).toBe(false)
   })
 
+  test('envApply - integration booleans accept object configuration', () => {
+    const ignisConfig = {
+      default: { eslint: { enabled: false } },
+      ui: { ui: { enabled: true } },
+      validation: { zod: { enabled: true } },
+      db: { neon: true },
+      forms: { vueform: true },
+      content: { content: true },
+      utils: { regexp: true },
+    }
+
+    envApply(ignisConfig as unknown as Parameters<typeof envApply>[0])
+
+    expect(ignisConfig.default.eslint).toEqual({ enabled: false })
+    expect(ignisConfig.ui.ui).toEqual({ enabled: true })
+    expect(ignisConfig.validation.zod).toEqual({ enabled: true })
+    expect(ignisConfig.db.neon).toBe(true)
+    expect(ignisConfig.forms.vueform).toBe(true)
+    expect(ignisConfig.content.content).toBe(true)
+    expect(ignisConfig.utils.regexp).toBe(true)
+  })
+
+  test('envValidate - accepts JSON object integration values', () => {
+    process.env.NUXT_PUBLIC_IGNIS_UI_UI = '{"enabled":true}'
+    process.env.NUXT_PUBLIC_IGNIS_DB_NEON_ENABLED = '{"enabled":false}'
+
+    expect(() => envValidate()).not.toThrow()
+  })
+
   // output with no settings and no .env provided
 
   test('envApply - empty .env + no settings', async () => {

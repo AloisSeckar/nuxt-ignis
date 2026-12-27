@@ -3,16 +3,16 @@ import { ignisDefaultOptions, ignisModuleDependencies, ignisModuleSetup } from '
 import type { NuxtOptions } from 'nuxt/schema'
 
 export interface IgnisDefaultOptions {
-  eslint?: boolean
-  fonts?: boolean
-  image?: boolean
-  scripts?: boolean
-  security?: boolean
-  vueuse?: boolean
-  pinia?: boolean
-  auth?: boolean
+  eslint?: boolean | { enabled: boolean }
+  fonts?: boolean | { enabled: boolean }
+  image?: boolean | { enabled: boolean }
+  scripts?: boolean | { enabled: boolean }
+  security?: boolean | { enabled: boolean }
+  vueuse?: boolean | { enabled: boolean }
+  pinia?: boolean | { enabled: boolean }
+  auth?: boolean | { enabled: boolean }
   // include default css file
-  css?: boolean
+  css?: boolean | { enabled: boolean }
 }
 
 export type NuxtIgnisDefaultOptions = Partial<NuxtOptions> & {

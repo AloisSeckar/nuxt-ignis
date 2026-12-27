@@ -3,8 +3,8 @@ import { ignisModuleDependencies, ignisModuleSetup } from './ignisValidationSetu
 import type { NuxtOptions } from 'nuxt/schema'
 
 export interface IgnisValidationOptions {
-  zod?: boolean
-  valibot?: boolean
+  zod?: boolean | { enabled: boolean }
+  valibot?: boolean | { enabled: boolean }
 }
 
 export type NuxtIgnisValidationOptions = NuxtOptions & {

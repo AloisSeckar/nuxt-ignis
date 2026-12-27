@@ -191,9 +191,27 @@ export function envValidate(): void {
 
   for (const key of BOOLEAN_ENV_KEYS) {
     const value = process.env[key]
-    if (value !== undefined && value !== 'true' && value !== 'false') {
+    let valid = value === undefined || value === 'true' || value === 'false'
+    const allowsObject = value !== undefined
+      && key !== 'NUXT_PUBLIC_IGNIS_CONFIG_NUXT_SSR'
+      && key !== 'NUXT_PUBLIC_IGNIS_CONFIG_NUXT_PAGES'
+      && key !== 'NUXT_PUBLIC_IGNIS_CONFIG_NUXT_ERROR'
+      && key !== 'NUXT_PUBLIC_IGNIS_CONFIG_WARN_DUPLICATES'
+      && key !== 'NUXT_PUBLIC_IGNIS_CONTENT_SEO_STATICSITE'
+      && key !== 'NUXT_PUBLIC_IGNIS_CONTENT_PSLO_CONTENT'
+    if (allowsObject && !valid) {
+      try {
+        const parsed = JSON.parse(value) as unknown
+        valid = typeof parsed === 'object'
+          && parsed !== null
+          && typeof (parsed as { enabled?: unknown }).enabled === 'boolean'
+      } catch {
+        valid = false
+      }
+    }
+    if (!valid) {
       violations.push(
-        `  • "${key}" must be either "true" or "false". Received: "${value}".`,
+        `  • "${key}" must be "true", "false", or a JSON object with a boolean "enabled" property. Received: "${value}".`,
       )
     }
   }

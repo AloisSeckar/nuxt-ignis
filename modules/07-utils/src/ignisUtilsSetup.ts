@@ -1,6 +1,11 @@
 import type { PublicRuntimeConfig, RuntimeConfig } from 'nuxt/schema'
 import type { IgnisUtilsOptions, NuxtIgnisUtilsOptions } from './module'
 
+function isEnabled(value: boolean | { enabled?: boolean } | undefined): boolean {
+  if (typeof value === 'boolean') return value
+  return value?.enabled ?? false
+}
+
 export function ignisModuleDependencies(nuxtOptions: NuxtIgnisUtilsOptions) {
   console.debug('@nuxt-ignis/utils - module dependencies are being resolved')
 
@@ -10,14 +15,15 @@ export function ignisModuleDependencies(nuxtOptions: NuxtIgnisUtilsOptions) {
   const options = nuxtOptions.ignis?.utils
 
   // https://www.vue.equipment/
-  if (options?.equipment?.enabled === true) {
+  if (isEnabled(options?.equipment)) {
     const equipmentConfig: Record<string, unknown> = {}
+    const equipment = typeof options?.equipment === 'object' ? options.equipment : {}
 
-    if (options.equipment.composables && options.equipment.composables.length > 0) {
-      equipmentConfig.composables = options.equipment.composables.split(',').map(s => s.trim())
+    if (equipment.composables && equipment.composables.length > 0) {
+      equipmentConfig.composables = equipment.composables.split(',').map(s => s.trim())
     }
-    if (options.equipment.plugins && options.equipment.plugins.length > 0) {
-      equipmentConfig.plugins = options.equipment.plugins.split(',').map(s => s.trim())
+    if (equipment.plugins && equipment.plugins.length > 0) {
+      equipmentConfig.plugins = equipment.plugins.split(',').map(s => s.trim())
     }
 
     modules['@maas/vue-equipment/nuxt'] = {
@@ -27,7 +33,7 @@ export function ignisModuleDependencies(nuxtOptions: NuxtIgnisUtilsOptions) {
   }
 
   // https://regexp.dev/
-  if (options?.regexp?.enabled === true) {
+  if (isEnabled(options?.regexp)) {
     modules['magic-regexp/nuxt'] = {}
     console.debug('magic-regexp/nuxt module installed')
   }
@@ -48,10 +54,10 @@ export function ignisModuleSetup(nuxtOptions: NuxtIgnisUtilsOptions) {
   const runtimeConfig = nuxtOptions.runtimeConfig.public as { ignis?: { utils?: IgnisUtilsOptions } }
   runtimeConfig.ignis ??= {}
   runtimeConfig.ignis.utils ??= {}
-  runtimeConfig.ignis.utils.equipment ??= {}
-  runtimeConfig.ignis.utils.equipment.enabled ??= options?.equipment?.enabled ?? false
-  runtimeConfig.ignis.utils.equipment.composables ??= options?.equipment?.composables ?? ''
-  runtimeConfig.ignis.utils.equipment.plugins ??= options?.equipment?.plugins ?? ''
-  runtimeConfig.ignis.utils.regexp ??= {}
-  runtimeConfig.ignis.utils.regexp.enabled ??= options?.regexp?.enabled ?? false
+  runtimeConfig.ignis.utils.equipment = typeof options?.equipment === 'boolean'
+    ? { enabled: options.equipment, composables: '', plugins: '' }
+    : options?.equipment ?? { enabled: false, composables: '', plugins: '' }
+  runtimeConfig.ignis.utils.regexp = typeof options?.regexp === 'boolean'
+    ? { enabled: options.regexp }
+    : options?.regexp ?? { enabled: false }
 }

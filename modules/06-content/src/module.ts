@@ -3,22 +3,22 @@ import { ignisModuleDependencies, ignisModuleSetup } from './ignisContentSetup'
 import type { NuxtOptions } from 'nuxt/schema'
 
 export interface IgnisContentOptions {
-  content?: {
+  content?: boolean | {
     enabled?: boolean
   }
-  i18n?: {
+  i18n?: boolean | {
     enabled?: boolean
     default?: string
   }
-  seo?: {
+  seo?: boolean | {
     enabled?: boolean
     staticsite?: boolean
   }
-  social?: {
+  social?: boolean | {
     enabled?: boolean
     url?: string
   }
-  pslo?: {
+  pslo?: boolean | {
     enabled?: boolean
     content?: boolean
   }

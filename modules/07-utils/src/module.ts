@@ -3,12 +3,12 @@ import { ignisModuleDependencies, ignisModuleSetup } from './ignisUtilsSetup'
 import type { NuxtOptions } from 'nuxt/schema'
 
 export interface IgnisUtilsOptions {
-  equipment?: {
+  equipment?: boolean | {
     enabled?: boolean
     composables?: string
     plugins?: string
   }
-  regexp?: {
+  regexp?: boolean | {
     enabled?: boolean
   }
 }

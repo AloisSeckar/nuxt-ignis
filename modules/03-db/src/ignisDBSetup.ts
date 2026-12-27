@@ -1,6 +1,11 @@
 import type { Nuxt, PublicRuntimeConfig, RuntimeConfig } from 'nuxt/schema'
 import type { IgnisDBOptions, NuxtIgnisDBOptions } from './module'
 
+function isEnabled(value: boolean | { enabled?: boolean } | undefined): boolean {
+  if (typeof value === 'boolean') return value
+  return value?.enabled ?? false
+}
+
 export function ignisModuleDependencies(nuxtOptions: NuxtIgnisDBOptions) {
   console.debug('@nuxt-ignis/db - module dependencies are being resolved')
 
@@ -9,16 +14,16 @@ export function ignisModuleDependencies(nuxtOptions: NuxtIgnisDBOptions) {
 
   const options = nuxtOptions.ignis?.db
 
-  if (options?.neon?.enabled === true) {
+  if (isEnabled(options?.neon)) {
     modules['nuxt-neon'] = { }
     console.debug('nuxt-neon module installed')
   }
 
-  if (options?.supabase?.enabled === true) {
+  if (isEnabled(options?.supabase)) {
     modules['@nuxtjs/supabase'] = {
       defaults: {
         redirect: false, // https://github.com/supabase/supabase/issues/16551#issuecomment-1685300935
-        types: options.supabase?.types || false as const,
+        types: (typeof options.supabase === 'object' ? options.supabase.types : false) || false as const,
       },
     }
     console.debug('@nuxtjs/supabase module installed')
@@ -41,16 +46,17 @@ export function ignisModuleSetup(nuxtOptions: NuxtIgnisDBOptions, nuxt: Nuxt) {
   runtimeConfig.ignis ??= {}
   runtimeConfig.ignis.db ??= {}
   runtimeConfig.ignis.db.neon ??= {}
-  runtimeConfig.ignis.db.neon.enabled ??= options?.neon?.enabled ?? false
+  if (typeof options?.neon === 'boolean') runtimeConfig.ignis.db.neon = { enabled: options.neon }
+  else runtimeConfig.ignis.db.neon = options?.neon ?? { enabled: false }
   runtimeConfig.ignis.db.supabase ??= {}
-  runtimeConfig.ignis.db.supabase.enabled ??= options?.supabase?.enabled ?? false
-  runtimeConfig.ignis.db.supabase.types ??= options?.supabase?.types ?? false
+  if (typeof options?.supabase === 'boolean') runtimeConfig.ignis.db.supabase = { enabled: options.supabase, types: false }
+  else runtimeConfig.ignis.db.supabase = options?.supabase ?? { enabled: false, types: false }
 
   // additional processing
 
   // fix for nuxt-neon integration - increase default limit of Node.js event listeners
   // to prevent possible MaxListenersExceededWarning in dev mode
-  if (options?.neon?.enabled) {
+  if (isEnabled(options?.neon)) {
     nuxt.hook('vite:serverCreated', (viteServer) => {
       viteServer.middlewares.use((_req, res, next) => {
         res.setMaxListeners(20)

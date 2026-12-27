@@ -16,6 +16,11 @@ type I18nRegisterFn = (cfg: {
   locales: Array<{ code: string, language: string, file: string }>
 }) => void
 
+function isEnabled(value: boolean | { enabled?: boolean } | undefined): boolean {
+  if (typeof value === 'boolean') return value
+  return value?.enabled ?? false
+}
+
 declare module '@nuxt/schema' {
   interface NuxtHooks {
     'i18n:registerModule': (register: I18nRegisterFn) => void
@@ -31,9 +36,9 @@ export function ignisModuleDependencies(nuxtOptions: NuxtIgnisContentOptions) {
   const options = nuxtOptions.ignis?.content
 
   // I18N
-  if (options?.i18n?.enabled) {
+  if (isEnabled(options?.i18n)) {
     // evaluate passed in default locale
-    let ignisDefaultLocale = options.i18n?.default || 'en'
+    let ignisDefaultLocale = typeof options?.i18n === 'object' ? options.i18n.default || 'en' : 'en'
 
     // scan locale files now so @nuxtjs/i18n has them when it initializes
     const localesDir = join(nuxtOptions.rootDir, 'i18n', 'locales')
@@ -66,7 +71,7 @@ export function ignisModuleDependencies(nuxtOptions: NuxtIgnisContentOptions) {
   // module must be installed before @nuxt/content
   // (https://nuxtseo.com/docs/nuxt-seo/guides/nuxt-content)
   // + additional processing for modules included in SEO meta-module
-  if (options?.seo?.enabled === true) {
+  if (isEnabled(options?.seo)) {
     modules['@nuxtjs/seo'] = {}
     console.debug('@nuxtjs/seo module installed')
 
@@ -82,7 +87,7 @@ export function ignisModuleDependencies(nuxtOptions: NuxtIgnisContentOptions) {
     }
 
     // enable zero-runtime sitemap generation for static sites
-    if (options.seo?.staticsite === true) {
+    if (typeof options?.seo === 'object' && options.seo.staticsite === true) {
       modules['@nuxtjs/sitemap'] = {
         defaults: { zeroRuntime: true },
       }
@@ -100,7 +105,7 @@ export function ignisModuleDependencies(nuxtOptions: NuxtIgnisContentOptions) {
     const userOgImage = (nuxtOptions as { ogImage?: { enabled?: boolean, zeroRuntime?: boolean } }).ogImage
     const ssrEnabled = nuxtOptions.ignis?.config?.nuxt?.ssr !== false
     const ogImageDisabled = userOgImage?.enabled === false
-    const zeroRuntime = userOgImage?.zeroRuntime === true || options.seo?.staticsite === true
+    const zeroRuntime = userOgImage?.zeroRuntime === true || (typeof options?.seo === 'object' && options.seo.staticsite === true)
     const devMode = nuxtOptions.dev === true
     if (devMode && ssrEnabled && !ogImageDisabled && !zeroRuntime && !process.env.NUXT_OG_IMAGE_SECRET) {
       const secret = randomBytes(32).toString('hex')
@@ -130,7 +135,7 @@ export function ignisModuleDependencies(nuxtOptions: NuxtIgnisContentOptions) {
   }
 
   // Nuxt Content
-  if (options?.content?.enabled === true) {
+  if (isEnabled(options?.content)) {
     modules['@nuxt/content'] = {
       defaults: {
         experimental: {
@@ -164,10 +169,11 @@ export function ignisModuleDependencies(nuxtOptions: NuxtIgnisContentOptions) {
   }
 
   // Social Share
-  if (options?.social?.enabled === true) {
+  if (isEnabled(options?.social)) {
+    const socialUrl = typeof options?.social === 'object' ? options.social.url || '' : ''
     modules['@stefanobartoletti/nuxt-social-share'] = {
       defaults: {
-        baseUrl: options.social?.url || '',
+        baseUrl: socialUrl,
       },
     }
     console.debug('@stefanobartoletti/nuxt-social-share module installed')
@@ -189,26 +195,27 @@ export function ignisModuleSetup(nuxtOptions: NuxtIgnisContentOptions, nuxt: Nux
   const runtimeConfig = nuxtOptions.runtimeConfig.public as { ignis?: { content?: IgnisContentOptions } }
   runtimeConfig.ignis ??= {}
   runtimeConfig.ignis.content ??= {}
-  runtimeConfig.ignis.content.content ??= {}
-  runtimeConfig.ignis.content.content.enabled ??= options?.content?.enabled ?? false
-  runtimeConfig.ignis.content.i18n ??= {}
-  runtimeConfig.ignis.content.i18n.enabled ??= options?.i18n?.enabled ?? false
-  runtimeConfig.ignis.content.i18n.default ??= options?.i18n?.default ?? 'en'
-  runtimeConfig.ignis.content.seo ??= {}
-  runtimeConfig.ignis.content.seo.enabled ??= options?.seo?.enabled ?? false
-  runtimeConfig.ignis.content.seo.staticsite ??= options?.seo?.staticsite ?? false
-  runtimeConfig.ignis.content.social ??= {}
-  runtimeConfig.ignis.content.social.enabled ??= options?.social?.enabled ?? false
-  runtimeConfig.ignis.content.social.url ??= options?.social?.url ?? ''
-  runtimeConfig.ignis.content.pslo ??= {}
-  runtimeConfig.ignis.content.pslo.enabled ??= options?.pslo?.enabled ?? false
-  runtimeConfig.ignis.content.pslo.content ??= options?.pslo?.content ?? false
+  runtimeConfig.ignis.content.content = typeof options?.content === 'boolean'
+    ? { enabled: options.content }
+    : options?.content ?? { enabled: false }
+  runtimeConfig.ignis.content.i18n = typeof options?.i18n === 'boolean'
+    ? { enabled: options.i18n, default: 'en' }
+    : options?.i18n ?? { enabled: false, default: 'en' }
+  runtimeConfig.ignis.content.seo = typeof options?.seo === 'boolean'
+    ? { enabled: options.seo, staticsite: false }
+    : options?.seo ?? { enabled: false, staticsite: false }
+  runtimeConfig.ignis.content.social = typeof options?.social === 'boolean'
+    ? { enabled: options.social, url: '' }
+    : options?.social ?? { enabled: false, url: '' }
+  runtimeConfig.ignis.content.pslo = typeof options?.pslo === 'boolean'
+    ? { enabled: options.pslo, content: false }
+    : options?.pslo ?? { enabled: false, content: false }
 
   // additional processing
   const effectiveOptions = runtimeConfig.ignis.content
 
   // i18n
-  if (effectiveOptions.i18n?.enabled === true) {
+  if (isEnabled(effectiveOptions.i18n)) {
     // scan user's i18n/locales/*.json at build time and generate static imports
     const localesDir = join(nuxtOptions.rootDir, 'i18n', 'locales')
     let localeFiles: string[] = []
@@ -275,14 +282,15 @@ export function ignisModuleSetup(nuxtOptions: NuxtIgnisContentOptions, nuxt: Nux
   }
 
   // elrh-pslo
-  if (effectiveOptions.pslo?.enabled === true) {
+  if (isEnabled(effectiveOptions.pslo)) {
     console.debug('elrh-pslo enabled')
   }
 
   // pslo content hook (requires nuxt instance)
-  if (effectiveOptions?.pslo?.enabled === true
-    && effectiveOptions?.content?.enabled === true
-    && effectiveOptions?.pslo?.content === true) {
+  if (isEnabled(effectiveOptions?.pslo)
+    && isEnabled(effectiveOptions?.content)
+    && typeof effectiveOptions?.pslo === 'object'
+    && effectiveOptions.pslo.content === true) {
     // integration with Nuxt Content
     // if enabled, all Nuxt Content page data will be treated with "preventSingleLetterOrphans" function
 
@@ -307,7 +315,7 @@ export function ignisModuleSetup(nuxtOptions: NuxtIgnisContentOptions, nuxt: Nux
     console.debug('elrh-pslo + @nuxt/content integration enabled')
   }
 
-  if (effectiveOptions.social?.enabled === true) {
+  if (isEnabled(effectiveOptions.social)) {
     // @ts-expect-error 'socialShare' option will exist at this point
     if (!nuxtOptions.socialShare?.baseUrl && !effectiveOptions.social?.url) {
       console.warn('Base URL for `nuxt-social-share` is not set. Check https://nuxt-ignis.com/3-7-features-utils.html#nuxt-social-share to set it up correctly.')

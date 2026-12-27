@@ -1,6 +1,6 @@
 {
   "name": "@nuxt-ignis/default",
-  "version": "0.7.0-dev.3",
+  "version": "0.7.0-dev.4",
   "type": "module",
   "description": "Nuxt Ignis module - Default features",
   "publishConfig": {

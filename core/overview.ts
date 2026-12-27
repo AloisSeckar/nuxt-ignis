@@ -1,4 +1,5 @@
 import type { IgnisOptions } from './modules/02-features'
+import { isIntegrationEnabled } from './modules/utils/activation'
 
 // go through resolved Ignis config object (after all sub-modules run) and make
 // a structured text summary of what will be used by current Nuxt Ignis instance
@@ -24,32 +25,32 @@ export function getIgnisFeaturesOverview(ignisConfig: Partial<IgnisOptions> | fa
   const defaultConfig = ignisConfig.default
   if (defaultConfig) {
     // modules
-    if (defaultConfig.eslint) {
+    if (isIntegrationEnabled(defaultConfig.eslint)) {
       modules.push('@nuxt/eslint')
     }
-    if (defaultConfig.fonts) {
+    if (isIntegrationEnabled(defaultConfig.fonts)) {
       modules.push('@nuxt/fonts')
     }
-    if (defaultConfig.image) {
+    if (isIntegrationEnabled(defaultConfig.image)) {
       modules.push('@nuxt/image')
     }
-    if (defaultConfig.scripts) {
+    if (isIntegrationEnabled(defaultConfig.scripts)) {
       modules.push('@nuxt/scripts')
     }
-    if (defaultConfig.security) {
+    if (isIntegrationEnabled(defaultConfig.security)) {
       modules.push('nuxt-security')
     }
-    if (defaultConfig.auth) {
+    if (isIntegrationEnabled(defaultConfig.auth)) {
       modules.push('nuxt-auth-utils')
     }
-    if (defaultConfig.vueuse) {
+    if (isIntegrationEnabled(defaultConfig.vueuse)) {
       modules.push('@vueuse/nuxt')
     }
-    if (defaultConfig.pinia) {
+    if (isIntegrationEnabled(defaultConfig.pinia)) {
       modules.push('@pinia/nuxt')
     }
     // extras
-    if (defaultConfig.css) {
+    if (isIntegrationEnabled(defaultConfig.css)) {
       extras.push('Ignis CSS')
     }
   }
@@ -58,18 +59,18 @@ export function getIgnisFeaturesOverview(ignisConfig: Partial<IgnisOptions> | fa
   const uiConfig = ignisConfig.ui
   if (uiConfig) {
     // modules
-    if (uiConfig.ui) {
+    if (isIntegrationEnabled(uiConfig.ui)) {
       modules.push('@nuxt/ui')
     }
-    if (uiConfig.charts) {
+    if (isIntegrationEnabled(uiConfig.charts)) {
       modules.push('nuxt-charts')
     }
     // extras
-    if (uiConfig.tailwind) {
+    if (isIntegrationEnabled(uiConfig.tailwind)) {
       // currently not via a module
       extras.push('Tailwind CSS')
     }
-    if (uiConfig.openprops) {
+    if (isIntegrationEnabled(uiConfig.openprops)) {
       // currently not via a module
       extras.push('Open Props CSS')
     }
@@ -79,10 +80,10 @@ export function getIgnisFeaturesOverview(ignisConfig: Partial<IgnisOptions> | fa
   const dbConfig = ignisConfig.db
   if (dbConfig) {
     // modules
-    if (dbConfig.neon?.enabled) {
+    if (isIntegrationEnabled(dbConfig.neon)) {
       modules.push('nuxt-neon')
     }
-    if (dbConfig.supabase?.enabled) {
+    if (isIntegrationEnabled(dbConfig.supabase)) {
       modules.push('@nuxtjs/supabase')
     }
   }
@@ -91,10 +92,10 @@ export function getIgnisFeaturesOverview(ignisConfig: Partial<IgnisOptions> | fa
   const formsConfig = ignisConfig.forms
   if (formsConfig) {
     // modules
-    if (formsConfig.vueform?.enabled) {
+    if (isIntegrationEnabled(formsConfig.vueform)) {
       modules.push('@vueform/nuxt')
     }
-    if (formsConfig.formkit?.enabled) {
+    if (isIntegrationEnabled(formsConfig.formkit)) {
       modules.push('@formkit/nuxt')
     }
   }
@@ -103,10 +104,10 @@ export function getIgnisFeaturesOverview(ignisConfig: Partial<IgnisOptions> | fa
   const validationConfig = ignisConfig.validation
   if (validationConfig) {
     // extras
-    if (validationConfig.zod) {
+    if (isIntegrationEnabled(validationConfig.zod)) {
       extras.push('Zod')
     }
-    if (validationConfig.valibot) {
+    if (isIntegrationEnabled(validationConfig.valibot)) {
       extras.push('Valibot')
     }
   }
@@ -115,20 +116,20 @@ export function getIgnisFeaturesOverview(ignisConfig: Partial<IgnisOptions> | fa
   const contentConfig = ignisConfig.content
   if (contentConfig) {
     // modules
-    if (contentConfig.content?.enabled) {
+    if (isIntegrationEnabled(contentConfig.content)) {
       modules.push('@nuxt/content')
     }
-    if (contentConfig.i18n?.enabled) {
+    if (isIntegrationEnabled(contentConfig.i18n)) {
       modules.push('@nuxtjs/i18n')
     }
-    if (contentConfig.seo?.enabled) {
+    if (isIntegrationEnabled(contentConfig.seo)) {
       modules.push('@nuxtjs/seo')
     }
-    if (contentConfig.social?.enabled) {
+    if (isIntegrationEnabled(contentConfig.social)) {
       modules.push('@stefanobartoletti/nuxt-social-share')
     }
     // extras
-    if (contentConfig.pslo?.enabled) {
+    if (isIntegrationEnabled(contentConfig.pslo)) {
       extras.push('elrh-pslo')
     }
   }
@@ -137,10 +138,10 @@ export function getIgnisFeaturesOverview(ignisConfig: Partial<IgnisOptions> | fa
   const utilsConfig = ignisConfig.utils
   if (utilsConfig) {
     // modules
-    if (utilsConfig.equipment?.enabled) {
+    if (isIntegrationEnabled(utilsConfig.equipment)) {
       modules.push('@maas/vue-equipment/nuxt')
     }
-    if (utilsConfig.regexp?.enabled) {
+    if (isIntegrationEnabled(utilsConfig.regexp)) {
       modules.push('magic-regexp/nuxt')
     }
   }

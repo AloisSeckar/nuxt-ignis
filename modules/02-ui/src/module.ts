@@ -3,10 +3,10 @@ import { ignisModuleDependencies, ignisModuleSetup } from './ignisUISetup'
 import type { NuxtOptions } from 'nuxt/schema'
 
 export interface IgnisUIOptions {
-  ui?: boolean
-  tailwind?: boolean
-  openprops?: boolean
-  charts?: boolean
+  ui?: boolean | { enabled: boolean }
+  tailwind?: boolean | { enabled: boolean }
+  openprops?: boolean | { enabled: boolean }
+  charts?: boolean | { enabled: boolean }
 }
 
 export type NuxtIgnisUIOptions = NuxtOptions & {

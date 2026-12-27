@@ -17,7 +17,8 @@ import lang from '@/../i18n/locales/en.json'
  * @returns translated text from i18n sources
  */
 export function useT(key: string): string {
-  if (useRuntimeConfig().public.ignis.content?.i18n?.enabled) {
+  const i18n = useRuntimeConfig().public.ignis.content?.i18n
+  if (typeof i18n === 'object' && i18n.enabled) {
     // i18n available => just use it
     return (useNuxtApp().$i18n as { t: (key: string) => string }).t(key)
   } else {

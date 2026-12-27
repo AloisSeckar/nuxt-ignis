@@ -10,6 +10,7 @@ Group entries under `## YYYY-MM-DD` headings with the newest day at the top (imm
 
 ## 2026-12-27
 
+- Implemented unified integration config that toggles as `boolean | { enabled: boolean }`, while preserving integration-specific object settings and existing boolean configuration.
 - Keep the former module publisher's dev-version transitions in the new version-setting scripts, and update the installation example along with release links.
 
 ## 2026-12-26

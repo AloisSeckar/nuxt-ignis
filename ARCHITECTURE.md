@@ -128,6 +128,7 @@ Configuration resolution order is:
 ## Conventions
 
 - Environment settings use `NUXT_PUBLIC_IGNIS_<AREA>_<KEY>` names and override direct Nuxt configuration values.
+- Integration settings accept `boolean` or an object with mandatory `enabled: boolean`.
 - Runtime feature state is exposed under `useRuntimeConfig().public.ignis.*`.
 - Core feature configuration is merged and defaulted with `defu`-style option handling and explicit activation checks.
 - Optional feature modules are split into named domains and activated independently.

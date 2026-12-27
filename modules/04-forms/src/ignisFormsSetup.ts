@@ -3,6 +3,11 @@ import { join } from 'node:path'
 import type { PublicRuntimeConfig, RuntimeConfig } from 'nuxt/schema'
 import type { IgnisFormsOptions, NuxtIgnisFormsOptions } from './module'
 
+function isEnabled(value: boolean | { enabled?: boolean } | undefined): boolean {
+  if (typeof value === 'boolean') return value
+  return value?.enabled ?? false
+}
+
 export function ignisModuleDependencies(nuxtOptions: NuxtIgnisFormsOptions) {
   console.debug('@nuxt-ignis/forms - module dependencies are being resolved')
 
@@ -12,7 +17,7 @@ export function ignisModuleDependencies(nuxtOptions: NuxtIgnisFormsOptions) {
   const options = nuxtOptions.ignis?.forms
   const rootDir = nuxtOptions.rootDir
 
-  if (options?.vueform?.enabled === true) {
+  if (isEnabled(options?.vueform)) {
     const userConfig = existsSync(join(rootDir, 'vueform.config.ts'))
       || existsSync(join(rootDir, 'vueform.config.js'))
     if (!userConfig) {
@@ -47,8 +52,9 @@ export function ignisModuleDependencies(nuxtOptions: NuxtIgnisFormsOptions) {
     console.debug('@vueform/nuxt module installed')
   }
 
-  if (options?.formkit?.enabled === true) {
-    const hasUserConfig = options.formkit?.config
+  if (isEnabled(options?.formkit)) {
+    const formkit = typeof options?.formkit === 'object' ? options.formkit : {}
+    const hasUserConfig = formkit.config
       || existsSync(join(rootDir, 'formkit.config.ts'))
     if (!hasUserConfig) {
       // auto-generate default configuration file if not exists
@@ -71,8 +77,8 @@ export function ignisModuleDependencies(nuxtOptions: NuxtIgnisFormsOptions) {
     modules['@formkit/nuxt'] = {
       defaults: {
         autoImport: true,
-        default: options.formkit?.default || 'en',
-        configFile: options.formkit?.config || './formkit.config.ts',
+        default: formkit.default || 'en',
+        configFile: formkit.config || './formkit.config.ts',
       },
     }
     console.debug('@formkit/nuxt module installed')
@@ -94,10 +100,10 @@ export function ignisModuleSetup(nuxtOptions: NuxtIgnisFormsOptions) {
   const runtimeConfig = nuxtOptions.runtimeConfig.public as { ignis?: { forms?: IgnisFormsOptions } }
   runtimeConfig.ignis ??= {}
   runtimeConfig.ignis.forms ??= {}
-  runtimeConfig.ignis.forms.formkit ??= {}
-  runtimeConfig.ignis.forms.formkit.enabled ??= options?.formkit?.enabled ?? false
-  runtimeConfig.ignis.forms.formkit.default ??= options?.formkit?.default ?? 'en'
-  runtimeConfig.ignis.forms.formkit.config ??= options?.formkit?.config ?? './formkit.config.ts'
-  runtimeConfig.ignis.forms.vueform ??= {}
-  runtimeConfig.ignis.forms.vueform.enabled ??= options?.vueform?.enabled ?? false
+  runtimeConfig.ignis.forms.formkit = typeof options?.formkit === 'boolean'
+    ? { enabled: options.formkit, default: 'en', config: './formkit.config.ts' }
+    : options?.formkit ?? { enabled: false, default: 'en', config: './formkit.config.ts' }
+  runtimeConfig.ignis.forms.vueform = typeof options?.vueform === 'boolean'
+    ? { enabled: options.vueform }
+    : options?.vueform ?? { enabled: false }
 }

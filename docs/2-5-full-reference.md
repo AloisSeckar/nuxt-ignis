@@ -4,21 +4,23 @@ Detailed list of all configuration options.
 
 Every option can be configured in two equivalent ways - either as an environment variable in `.env` (or via your hosting provider) or as a typed property under the `ignis` key in `nuxt.config.ts`. Environment variables take precedence over `nuxt.config.ts` values when both are provided.
 
+Integration options accept `true`, `false`, or an object with `enabled: boolean`. `true` enables the integration with defaults. `false` disables it. An object enables or disables it and can include integration-specific settings. Environment variables accept the JSON object form in addition to `true` or `false`.
+
 ## Default features
 
 Following Nuxt modules are enabled by default and can be opted-out by setting respective config value:
 
 | .env variable | `nuxt.config.ts` (`ignis.*`) | Values | Default | Description |
 | --- | --- | --- | --- | :--  |
-| `NUXT_PUBLIC_IGNIS_DEFAULT_ESLINT` | `default.eslint` | `boolean` | `true` | Enable or disable `@nuxt/eslint` module |
-| `NUXT_PUBLIC_IGNIS_DEFAULT_FONTS` | `default.fonts` | `boolean` | `true` | Enable or disable `@nuxt/fonts` module |
-| `NUXT_PUBLIC_IGNIS_DEFAULT_IMAGE` | `default.image` | `boolean` | `true` | Enable or disable `@nuxt/image` module |
-| `NUXT_PUBLIC_IGNIS_DEFAULT_SCRIPTS` | `default.scripts` | `boolean` | `true` | Enable or disable `@nuxt/scripts` module |
-| `NUXT_PUBLIC_IGNIS_DEFAULT_SECURITY` | `default.security` | `boolean` | `true` | Enable or disable `nuxt-security` module |
-| `NUXT_PUBLIC_IGNIS_DEFAULT_AUTH` | `default.auth` | `boolean` | `true` | Enable or disable `nuxt-auth-utils` module |
-| `NUXT_PUBLIC_IGNIS_DEFAULT_VUEUSE` | `default.vueuse` | `boolean` | `true` | Enable or disable `@vueuse/nuxt` module |
-| `NUXT_PUBLIC_IGNIS_DEFAULT_PINIA` | `default.pinia` | `boolean` | `true` | Enable or disable `@pinia/nuxt` module |
-| `NUXT_PUBLIC_IGNIS_DEFAULT_CSS` | `default.css` | `boolean` | `true` | Default `ignis.css` stylesheet will (not) be included |
+| `NUXT_PUBLIC_IGNIS_DEFAULT_ESLINT` | `default.eslint` | `boolean \| { enabled: boolean }` | `true` | Enable or disable `@nuxt/eslint` module |
+| `NUXT_PUBLIC_IGNIS_DEFAULT_FONTS` | `default.fonts` | `boolean \| { enabled: boolean }` | `true` | Enable or disable `@nuxt/fonts` module |
+| `NUXT_PUBLIC_IGNIS_DEFAULT_IMAGE` | `default.image` | `boolean \| { enabled: boolean }` | `true` | Enable or disable `@nuxt/image` module |
+| `NUXT_PUBLIC_IGNIS_DEFAULT_SCRIPTS` | `default.scripts` | `boolean \| { enabled: boolean }` | `true` | Enable or disable `@nuxt/scripts` module |
+| `NUXT_PUBLIC_IGNIS_DEFAULT_SECURITY` | `default.security` | `boolean \| { enabled: boolean }` | `true` | Enable or disable `nuxt-security` module |
+| `NUXT_PUBLIC_IGNIS_DEFAULT_AUTH` | `default.auth` | `boolean \| { enabled: boolean }` | `true` | Enable or disable `nuxt-auth-utils` module |
+| `NUXT_PUBLIC_IGNIS_DEFAULT_VUEUSE` | `default.vueuse` | `boolean \| { enabled: boolean }` | `true` | Enable or disable `@vueuse/nuxt` module |
+| `NUXT_PUBLIC_IGNIS_DEFAULT_PINIA` | `default.pinia` | `boolean \| { enabled: boolean }` | `true` | Enable or disable `@pinia/nuxt` module |
+| `NUXT_PUBLIC_IGNIS_DEFAULT_CSS` | `default.css` | `boolean \| { enabled: boolean }` | `true` | Default `ignis.css` stylesheet will (not) be included |
 
 ## Optional modules/features
 
@@ -26,24 +28,24 @@ Following Nuxt modules/features are disabled by default and can be opted-in by s
 
 | .env variable | `nuxt.config.ts` (`ignis.*`) | Values | Default | Description |
 | --- | --- | --- | --- | :--  |
-| `NUXT_PUBLIC_IGNIS_UI_UI` | `ui.ui` | `boolean` | `false` | Enable or disable `@nuxt/ui` module |
-| `NUXT_PUBLIC_IGNIS_UI_TAILWIND` | `ui.tailwind` | `boolean` | `false` | Enable or disable `Tailwind CSS` (ignored if `ui.ui=true`) |
-| `NUXT_PUBLIC_IGNIS_UI_OPENPROPS` | `ui.openprops` | `boolean` | `false` | Enable or disable `Open Props CSS` |
-| `NUXT_PUBLIC_IGNIS_UI_CHARTS` | `ui.charts` | `boolean` | `false` | Enable or disable `nuxt-charts` module |
-| `NUXT_PUBLIC_IGNIS_DB_NEON_ENABLED` | `db.neon.enabled` | `boolean` | `false` | Enable or disable `nuxt-neon` module |
-| `NUXT_PUBLIC_IGNIS_DB_SUPABASE_ENABLED` | `db.supabase.enabled` | `boolean` | `false` | Enable or disable `@nuxtjs/supabase` module |
-| `NUXT_PUBLIC_IGNIS_FORMS_VUEFORM_ENABLED` | `forms.vueform.enabled` | `boolean` | `false` | Enable or disable `@vueform/nuxt` module |
-| `NUXT_PUBLIC_IGNIS_FORMS_FORMKIT_ENABLED` | `forms.formkit.enabled` | `boolean` | `false` | Enable or disable `@formkit/nuxt` module |
-| `NUXT_PUBLIC_IGNIS_VALIDATION_VALIBOT` | `validation.valibot` | `boolean` | `false` | Enable or disable `valibot` |
-| `NUXT_PUBLIC_IGNIS_VALIDATION_ZOD` | `validation.zod` | `boolean` | `false` | Enable or disable `zod` |
-| `NUXT_PUBLIC_IGNIS_CONTENT_CONTENT_ENABLED` | `content.content.enabled` | `boolean` | `false` | Enable or disable `@nuxt/content` module |
-| `NUXT_PUBLIC_IGNIS_CONTENT_I18N_ENABLED` | `content.i18n.enabled` | `boolean` | `false` | Enable or disable `@nuxtjs/i18n` module |
-| `NUXT_PUBLIC_IGNIS_CONTENT_SEO_ENABLED` | `content.seo.enabled` | `boolean` | `false` | Enable or disable `@nuxtjs/seo` module |
+| `NUXT_PUBLIC_IGNIS_UI_UI` | `ui.ui` | `boolean \| { enabled: boolean }` | `false` | Enable or disable `@nuxt/ui` module |
+| `NUXT_PUBLIC_IGNIS_UI_TAILWIND` | `ui.tailwind` | `boolean \| { enabled: boolean }` | `false` | Enable or disable `Tailwind CSS` (ignored if `ui.ui=true`) |
+| `NUXT_PUBLIC_IGNIS_UI_OPENPROPS` | `ui.openprops` | `boolean \| { enabled: boolean }` | `false` | Enable or disable `Open Props CSS` |
+| `NUXT_PUBLIC_IGNIS_UI_CHARTS` | `ui.charts` | `boolean \| { enabled: boolean }` | `false` | Enable or disable `nuxt-charts` module |
+| `NUXT_PUBLIC_IGNIS_DB_NEON_ENABLED` | `db.neon` | `boolean \| { enabled: boolean }` | `false` | Enable or disable `nuxt-neon` module |
+| `NUXT_PUBLIC_IGNIS_DB_SUPABASE_ENABLED` | `db.supabase` | `boolean \| { enabled: boolean, types?: string \| false }` | `false` | Enable or disable `@nuxtjs/supabase` module |
+| `NUXT_PUBLIC_IGNIS_FORMS_VUEFORM_ENABLED` | `forms.vueform` | `boolean \| { enabled: boolean }` | `false` | Enable or disable `@vueform/nuxt` module |
+| `NUXT_PUBLIC_IGNIS_FORMS_FORMKIT_ENABLED` | `forms.formkit` | `boolean \| { enabled: boolean, default?: string, config?: string }` | `false` | Enable or disable `@formkit/nuxt` module |
+| `NUXT_PUBLIC_IGNIS_VALIDATION_VALIBOT` | `validation.valibot` | `boolean \| { enabled: boolean }` | `false` | Enable or disable `valibot` |
+| `NUXT_PUBLIC_IGNIS_VALIDATION_ZOD` | `validation.zod` | `boolean \| { enabled: boolean }` | `false` | Enable or disable `zod` |
+| `NUXT_PUBLIC_IGNIS_CONTENT_CONTENT_ENABLED` | `content.content` | `boolean \| { enabled: boolean }` | `false` | Enable or disable `@nuxt/content` module |
+| `NUXT_PUBLIC_IGNIS_CONTENT_I18N_ENABLED` | `content.i18n` | `boolean \| { enabled: boolean, default?: string }` | `false` | Enable or disable `@nuxtjs/i18n` module |
+| `NUXT_PUBLIC_IGNIS_CONTENT_SEO_ENABLED` | `content.seo` | `boolean \| { enabled: boolean, staticsite?: boolean }` | `false` | Enable or disable `@nuxtjs/seo` module |
 | `NUXT_PUBLIC_IGNIS_CONTENT_SEO_STATICSITE` | `content.seo.staticsite` | `boolean` | `false` | If SEO is enabled, set to `true` for zero-runtime sitemap generation |
-| `NUXT_PUBLIC_IGNIS_CONTENT_SOCIAL_ENABLED` | `content.social.enabled` | `boolean` | `false` | Enable or disable `@stefanobartoletti/nuxt-social-share` module |
-| `NUXT_PUBLIC_IGNIS_CONTENT_PSLO_ENABLED` | `content.pslo.enabled` | `boolean` | `false` | Enable or disable `elrh-pslo` |
-| `NUXT_PUBLIC_IGNIS_UTILS_REGEXP_ENABLED` | `utils.regexp.enabled` | `boolean` | `false` | Enable or disable `magic-regexp` module |
-| `NUXT_PUBLIC_IGNIS_UTILS_EQUIPMENT_ENABLED` | `utils.equipment.enabled` | `boolean` | `false` | Enable or disable `Vue Equipment` |
+| `NUXT_PUBLIC_IGNIS_CONTENT_SOCIAL_ENABLED` | `content.social` | `boolean \| { enabled: boolean, url?: string }` | `false` | Enable or disable `@stefanobartoletti/nuxt-social-share` module |
+| `NUXT_PUBLIC_IGNIS_CONTENT_PSLO_ENABLED` | `content.pslo` | `boolean \| { enabled: boolean, content?: boolean }` | `false` | Enable or disable `elrh-pslo` |
+| `NUXT_PUBLIC_IGNIS_UTILS_REGEXP_ENABLED` | `utils.regexp` | `boolean \| { enabled: boolean }` | `false` | Enable or disable `magic-regexp` module |
+| `NUXT_PUBLIC_IGNIS_UTILS_EQUIPMENT_ENABLED` | `utils.equipment` | `boolean \| { enabled: boolean, composables?: string, plugins?: string }` | `false` | Enable or disable `Vue Equipment` |
 
 ## Presets
 
