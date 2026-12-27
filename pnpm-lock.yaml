@@ -190,26 +190,26 @@ catalogs:
       specifier: 1.0.0-beta.88
       version: 1.0.0-beta.88
     '@nuxt-ignis/content':
-      specifier: 0.7.0-dev.2
-      version: 0.7.0-dev.2
-    '@nuxt-ignis/db':
-      specifier: 0.7.0-dev.2
-      version: 0.7.0-dev.2
-    '@nuxt-ignis/default':
       specifier: 0.7.0-dev.3
       version: 0.7.0-dev.3
+    '@nuxt-ignis/db':
+      specifier: 0.7.0-dev.3
+      version: 0.7.0-dev.3
+    '@nuxt-ignis/default':
+      specifier: 0.7.0-dev.4
+      version: 0.7.0-dev.4
     '@nuxt-ignis/forms':
-      specifier: 0.7.0-dev.2
-      version: 0.7.0-dev.2
+      specifier: 0.7.0-dev.3
+      version: 0.7.0-dev.3
     '@nuxt-ignis/ui':
-      specifier: 0.7.0-dev.2
-      version: 0.7.0-dev.2
+      specifier: 0.7.0-dev.3
+      version: 0.7.0-dev.3
     '@nuxt-ignis/utils':
-      specifier: 0.7.0-dev.2
-      version: 0.7.0-dev.2
+      specifier: 0.7.0-dev.3
+      version: 0.7.0-dev.3
     '@nuxt-ignis/validation':
-      specifier: 0.7.0-dev.2
-      version: 0.7.0-dev.2
+      specifier: 0.7.0-dev.3
+      version: 0.7.0-dev.3
     '@nuxt/content':
       specifier: 3.17.0
       version: 3.17.0
@@ -410,25 +410,25 @@ importers:
     dependencies:
       '@nuxt-ignis/content':
         specifier: 'catalog:'
-        version: 0.7.0-dev.2(c48ff83a555f17acfa4adc878cd8d0c6)
+        version: 0.7.0-dev.3(c48ff83a555f17acfa4adc878cd8d0c6)
       '@nuxt-ignis/db':
         specifier: 'catalog:'
-        version: 0.7.0-dev.2(@nuxt/schema@4.7.1)(@opentelemetry/api@1.9.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.159.0)(rolldown@1.5.0)(typescript@6.0.3)(unplugin@3.7.0(@vitejs/devtools@0.8.3)(esbuild@0.28.2)(jiti@2.7.0)(rolldown@1.5.0)(rollup@4.70.2)(vite@8.4.2))
+        version: 0.7.0-dev.3(@nuxt/schema@4.7.1)(@opentelemetry/api@1.9.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.159.0)(rolldown@1.5.0)(typescript@6.0.3)(unplugin@3.7.0(@vitejs/devtools@0.8.3)(esbuild@0.28.2)(jiti@2.7.0)(rolldown@1.5.0)(rollup@4.70.2)(vite@8.4.2))
       '@nuxt-ignis/default':
         specifier: 'catalog:'
-        version: 0.7.0-dev.3(68d0ac64f457cad68fb1c1e432a92ddf)
+        version: 0.7.0-dev.4(68d0ac64f457cad68fb1c1e432a92ddf)
       '@nuxt-ignis/forms':
         specifier: 'catalog:'
-        version: 0.7.0-dev.2(@nuxt/schema@4.7.1)(@vitejs/devtools@0.8.3)(confbox@0.3.2)(debug@4.4.3(supports-color@10.2.2))(dotenv@17.4.2)(esbuild@0.28.2)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.4.5)(magicast@0.5.5)(mlly@1.8.2)(oxc-parser@0.159.0)(rolldown@1.5.0)(rollup@4.70.2)(supports-color@10.2.2)(unplugin@3.7.0(@vitejs/devtools@0.8.3)(esbuild@0.28.2)(jiti@2.7.0)(rolldown@1.5.0)(rollup@4.70.2)(vite@8.4.2))(vite@8.4.2)(vue@3.5.47(typescript@6.0.3))
+        version: 0.7.0-dev.3(@nuxt/schema@4.7.1)(@vitejs/devtools@0.8.3)(confbox@0.3.2)(debug@4.4.3(supports-color@10.2.2))(dotenv@17.4.2)(esbuild@0.28.2)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.4.5)(magicast@0.5.5)(mlly@1.8.2)(oxc-parser@0.159.0)(rolldown@1.5.0)(rollup@4.70.2)(supports-color@10.2.2)(unplugin@3.7.0(@vitejs/devtools@0.8.3)(esbuild@0.28.2)(jiti@2.7.0)(rolldown@1.5.0)(rollup@4.70.2)(vite@8.4.2))(vite@8.4.2)(vue@3.5.47(typescript@6.0.3))
       '@nuxt-ignis/ui':
         specifier: 'catalog:'
-        version: 0.7.0-dev.2(079b4a5e38d6cda7463960942a44936e)
+        version: 0.7.0-dev.3(079b4a5e38d6cda7463960942a44936e)
       '@nuxt-ignis/utils':
         specifier: 'catalog:'
-        version: 0.7.0-dev.2(c0653e6e36004d7b94dd2fa9bc1b42c1)
+        version: 0.7.0-dev.3(c0653e6e36004d7b94dd2fa9bc1b42c1)
       '@nuxt-ignis/validation':
         specifier: 'catalog:'
-        version: 0.7.0-dev.2(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.159.0)(rolldown@1.5.0)(typescript@6.0.3)(unplugin@3.7.0(@vitejs/devtools@0.8.3)(esbuild@0.28.2)(jiti@2.7.0)(rolldown@1.5.0)(rollup@4.70.2)(vite@8.4.2))
+        version: 0.7.0-dev.3(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.159.0)(rolldown@1.5.0)(typescript@6.0.3)(unplugin@3.7.0(@vitejs/devtools@0.8.3)(esbuild@0.28.2)(jiti@2.7.0)(rolldown@1.5.0)(rollup@4.70.2)(vite@8.4.2))
       '@nuxt/eslint':
         specifier: 'catalog:'
         version: 1.17.0(@nuxt/schema@4.7.1)(@typescript-eslint/utils@8.75.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(@vitejs/devtools@0.8.3)(@vue/compiler-sfc@3.5.47)(confbox@0.3.2)(crossws@0.4.17(srvx@1.0.10))(dotenv@17.4.2)(esbuild@0.28.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(giget@3.3.2)(jiti@2.7.0)(magic-string@1.4.5)(oxc-parser@0.159.0)(rolldown@1.5.0)(rollup@4.70.2)(srvx@1.0.10)(supports-color@10.2.2)(typescript@6.0.3)(unplugin@3.7.0(@vitejs/devtools@0.8.3)(esbuild@0.28.2)(jiti@2.7.0)(rolldown@1.5.0)(rollup@4.70.2)(vite@8.4.2))(vite@8.4.2)
@@ -2554,26 +2554,26 @@ packages:
     resolution: {integrity: sha512-oGB+UxlgWcgQkgwo8GcEGwemoTFt3FIO9ababBmaGwXIoBKZ+GTy0pP185beGg7Llih/NSHSV2XAs1lnznocSg==}
     engines: {node: '>= 8'}
 
-  '@nuxt-ignis/content@0.7.0-dev.2':
-    resolution: {integrity: sha512-GW58bdtYT0J5WKFqYUkkrNnw20HsOFXtgoj2RJhZRRyWD/else9Sc3g91KD8mvGp7ywjMuzWB+2NvIbJUTVYFA==}
+  '@nuxt-ignis/content@0.7.0-dev.3':
+    resolution: {integrity: sha512-n+epag54uCxC9u6/Sar7XoJ6GkZYd10iBCXI4By63BpIsu3S8cjh1RdEl5PcL0cBEiq7xdi90hD/KICL62SKnw==}
 
-  '@nuxt-ignis/db@0.7.0-dev.2':
-    resolution: {integrity: sha512-yNmc365g3qxBgbvDvrnjqIOiJ66hdQgXHJ7uBv35xOJ9A8TOEFAPeJOZ6DtXnZHVHbYrSfJSDTL5bCQ8GzTJ9g==}
+  '@nuxt-ignis/db@0.7.0-dev.3':
+    resolution: {integrity: sha512-3/u8YFpKmIIKQXrGGg/q8HEBJb+W5grnWRgEUWxcXrDs8hlV/PMs9Xk5ahGghaLmIINPoDIZLcJYdg3pWSDPDw==}
 
-  '@nuxt-ignis/default@0.7.0-dev.3':
-    resolution: {integrity: sha512-xpLLjES1wWKncfn24futd+9vdQawwoLKoqWgxVsV6nZ79i7EovXWBqf0kUTqvfcFfyAvEiWiQa2zzJq6KP7YYA==}
+  '@nuxt-ignis/default@0.7.0-dev.4':
+    resolution: {integrity: sha512-atl15/KDvDdPe0c6hDiOp9szvR+In02qUb5+eS9EdQPZxtFa+yM3FLxAnVfNZ2quYRaw6KXtNLhZfgDeEqQQyA==}
 
-  '@nuxt-ignis/forms@0.7.0-dev.2':
-    resolution: {integrity: sha512-89avP02rOYMuKEoqIsKZBZKrfUgR0+cwYZFCstQU+I8LS6u74fUCQX0Tr9DefjSYB5diZW3sdxTi+7U1jo70kg==}
+  '@nuxt-ignis/forms@0.7.0-dev.3':
+    resolution: {integrity: sha512-FO8rPlFLpHn6QPJV2PL/sYvmEmmJPj7PXw5Z9q9wtWgcvqxM5VhPkxdpqTpEdpaaZIxgErgDKyybGrgy/vyfhw==}
 
-  '@nuxt-ignis/ui@0.7.0-dev.2':
-    resolution: {integrity: sha512-ZBzdeEoWdzKbZF5Z9QLxKZZ/MXkRKpATZNUnrzpj855XrOGBF2BuE63s2NGh+ndr+06Y4rJbo5IENzENOEHlwg==}
+  '@nuxt-ignis/ui@0.7.0-dev.3':
+    resolution: {integrity: sha512-kNRA0CbS3CPa9rz5vE2HbJOQ7X8O3x7YOVmKqKUeEQsSoFJ5yEJZs6StJgNfigq2p/3LoxxQ2Lzs1bhTzPCRoA==}
 
-  '@nuxt-ignis/utils@0.7.0-dev.2':
-    resolution: {integrity: sha512-WcEVcIjXbrmEjccw5i6p+KPJTaScoL77+RvTpQCMXBS7IzOQjdgAqhyJQNA1VEGrEa7GLlInM/Y3v8TuMR5QCQ==}
+  '@nuxt-ignis/utils@0.7.0-dev.3':
+    resolution: {integrity: sha512-cApBWkUNq4mrGzLUPpBkd6CnvZvFBeFn2YeEu2/ZRI8Jxrio6VRzKzqukv0SdqtSc6t5SSemxBzunh4rMjbGNw==}
 
-  '@nuxt-ignis/validation@0.7.0-dev.2':
-    resolution: {integrity: sha512-9lUU+xLEnKOPFWFYHgdFZxOpohJyOhDwBVqd8jQ15PdWnrMiJbmbWWNQjiUR5YZG0Wpt5VBfHTHXOf3VwTMATA==}
+  '@nuxt-ignis/validation@0.7.0-dev.3':
+    resolution: {integrity: sha512-1TnA224vd4ToqAe92WPmYLg1dh9T9F5rQ1bWG1qTwF+3TZR9UmfAiTE0XSb0OapOVSyl0rTsi5QqiOteDM3+pw==}
 
   '@nuxt/cli@4.1.1':
     resolution: {integrity: sha512-QHFVeBB4XDpyHrAXYirSHH4++m1+T6Cg5jFCavGIXEdXnDZZ8rOmw+drF7lqhgoQLKIuRVf0awQfHmxN4Eth3w==}
@@ -12355,7 +12355,7 @@ snapshots:
       '@nodelib/fs.scandir': 2.1.5
       fastq: 1.20.3
 
-  '@nuxt-ignis/content@0.7.0-dev.2(c48ff83a555f17acfa4adc878cd8d0c6)':
+  '@nuxt-ignis/content@0.7.0-dev.3(c48ff83a555f17acfa4adc878cd8d0c6)':
     dependencies:
       '@nuxt/content': 3.17.0(@nuxt/schema@4.7.1)(@oxc-project/types@0.162.0)(@vitejs/devtools@0.8.3)(confbox@0.3.2)(dotenv@17.4.2)(esbuild@0.28.2)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.4.5)(magicast@0.5.5)(mlly@1.8.2)(oxc-parser@0.159.0)(rolldown@1.5.0)(rollup@4.70.2)(supports-color@10.2.2)(valibot@1.6.0(typescript@6.0.3))(vite@8.4.2)
       '@nuxt/kit': 4.7.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.159.0)(rolldown@1.5.0)(unplugin@3.7.0(@vitejs/devtools@0.8.3)(esbuild@0.28.2)(jiti@2.7.0)(rolldown@1.5.0)(rollup@4.70.2)(vite@8.4.2))
@@ -12445,7 +12445,7 @@ snapshots:
       - webpack
       - zod
 
-  '@nuxt-ignis/db@0.7.0-dev.2(@nuxt/schema@4.7.1)(@opentelemetry/api@1.9.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.159.0)(rolldown@1.5.0)(typescript@6.0.3)(unplugin@3.7.0(@vitejs/devtools@0.8.3)(esbuild@0.28.2)(jiti@2.7.0)(rolldown@1.5.0)(rollup@4.70.2)(vite@8.4.2))':
+  '@nuxt-ignis/db@0.7.0-dev.3(@nuxt/schema@4.7.1)(@opentelemetry/api@1.9.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.159.0)(rolldown@1.5.0)(typescript@6.0.3)(unplugin@3.7.0(@vitejs/devtools@0.8.3)(esbuild@0.28.2)(jiti@2.7.0)(rolldown@1.5.0)(rollup@4.70.2)(vite@8.4.2))':
     dependencies:
       '@nuxt/kit': 4.7.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.159.0)(rolldown@1.5.0)(unplugin@3.7.0(@vitejs/devtools@0.8.3)(esbuild@0.28.2)(jiti@2.7.0)(rolldown@1.5.0)(rollup@4.70.2)(vite@8.4.2))
       '@nuxtjs/supabase': 2.1.0(@opentelemetry/api@1.9.1)
@@ -12464,7 +12464,7 @@ snapshots:
       - typescript
       - unplugin
 
-  '@nuxt-ignis/default@0.7.0-dev.3(68d0ac64f457cad68fb1c1e432a92ddf)':
+  '@nuxt-ignis/default@0.7.0-dev.4(68d0ac64f457cad68fb1c1e432a92ddf)':
     dependencies:
       '@nuxt/eslint': 1.17.0(@nuxt/schema@4.7.1)(@typescript-eslint/utils@8.75.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(@vitejs/devtools@0.8.3)(@vue/compiler-sfc@3.5.47)(confbox@0.3.2)(crossws@0.4.17(srvx@1.0.10))(dotenv@17.4.2)(esbuild@0.28.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(giget@3.3.2)(jiti@2.7.0)(magic-string@1.4.5)(oxc-parser@0.159.0)(rolldown@1.5.0)(rollup@4.70.2)(srvx@1.0.10)(supports-color@10.2.2)(typescript@6.0.3)(unplugin@3.7.0(@vitejs/devtools@0.8.3)(esbuild@0.28.2)(jiti@2.7.0)(rolldown@1.5.0)(rollup@4.70.2)(vite@8.4.2))(vite@8.4.2)
       '@nuxt/fonts': 1.2.2(@babel/parser@7.29.19)(@devframes/agentic@1.4.0)(@nuxt/schema@4.7.1)(@vitejs/devtools@0.8.3)(cac@7.1.1)(confbox@0.3.2)(db0@0.4.2)(devframe@1.4.0)(dotenv@17.4.2)(esbuild@0.28.2)(giget@3.3.2)(jiti@2.7.0)(lightningcss@1.33.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.159.0)(postcss@8.5.35)(rolldown@1.5.0)(rollup@4.70.2)(srvx@1.0.10)(vite@8.4.2)
@@ -12559,7 +12559,7 @@ snapshots:
       - vue
       - webpack
 
-  '@nuxt-ignis/forms@0.7.0-dev.2(@nuxt/schema@4.7.1)(@vitejs/devtools@0.8.3)(confbox@0.3.2)(debug@4.4.3(supports-color@10.2.2))(dotenv@17.4.2)(esbuild@0.28.2)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.4.5)(magicast@0.5.5)(mlly@1.8.2)(oxc-parser@0.159.0)(rolldown@1.5.0)(rollup@4.70.2)(supports-color@10.2.2)(unplugin@3.7.0(@vitejs/devtools@0.8.3)(esbuild@0.28.2)(jiti@2.7.0)(rolldown@1.5.0)(rollup@4.70.2)(vite@8.4.2))(vite@8.4.2)(vue@3.5.47(typescript@6.0.3))':
+  '@nuxt-ignis/forms@0.7.0-dev.3(@nuxt/schema@4.7.1)(@vitejs/devtools@0.8.3)(confbox@0.3.2)(debug@4.4.3(supports-color@10.2.2))(dotenv@17.4.2)(esbuild@0.28.2)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.4.5)(magicast@0.5.5)(mlly@1.8.2)(oxc-parser@0.159.0)(rolldown@1.5.0)(rollup@4.70.2)(supports-color@10.2.2)(unplugin@3.7.0(@vitejs/devtools@0.8.3)(esbuild@0.28.2)(jiti@2.7.0)(rolldown@1.5.0)(rollup@4.70.2)(vite@8.4.2))(vite@8.4.2)(vue@3.5.47(typescript@6.0.3))':
     dependencies:
       '@formkit/nuxt': 2.10.0(@nuxt/kit@4.7.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.159.0)(rolldown@1.5.0)(unplugin@3.7.0(@vitejs/devtools@0.8.3)(esbuild@0.28.2)(jiti@2.7.0)(rolldown@1.5.0)(rollup@4.70.2)(vite@8.4.2)))(@vitejs/devtools@0.8.3)(esbuild@0.28.2)(jiti@2.7.0)(rollup@4.70.2)(vite@8.4.2)(vue@3.5.47(typescript@6.0.3))
       '@nuxt/kit': 4.7.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.159.0)(rolldown@1.5.0)(unplugin@3.7.0(@vitejs/devtools@0.8.3)(esbuild@0.28.2)(jiti@2.7.0)(rolldown@1.5.0)(rollup@4.70.2)(vite@8.4.2))
@@ -12587,7 +12587,7 @@ snapshots:
       - vue
       - webpack
 
-  '@nuxt-ignis/ui@0.7.0-dev.2(079b4a5e38d6cda7463960942a44936e)':
+  '@nuxt-ignis/ui@0.7.0-dev.3(079b4a5e38d6cda7463960942a44936e)':
     dependencies:
       '@nuxt/kit': 4.7.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.159.0)(rolldown@1.5.0)(unplugin@3.7.0(@vitejs/devtools@0.8.3)(esbuild@0.28.2)(jiti@2.7.0)(rolldown@1.5.0)(rollup@4.70.2)(vite@8.4.2))
       '@nuxt/ui': 4.13.1(70152aca4477d1956144db257fc75eed)
@@ -12706,7 +12706,7 @@ snapshots:
       - yup
       - zod
 
-  '@nuxt-ignis/utils@0.7.0-dev.2(c0653e6e36004d7b94dd2fa9bc1b42c1)':
+  '@nuxt-ignis/utils@0.7.0-dev.3(c0653e6e36004d7b94dd2fa9bc1b42c1)':
     dependencies:
       '@maas/vue-equipment': 1.0.0-beta.88(e07bdaeab327b490ce73569ff47b3e60)
       '@nuxt/kit': 4.7.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.159.0)(rolldown@1.5.0)(unplugin@3.7.0(@vitejs/devtools@0.8.3)(esbuild@0.28.2)(jiti@2.7.0)(rolldown@1.5.0)(rollup@4.70.2)(vite@8.4.2))
@@ -12750,7 +12750,7 @@ snapshots:
       - webpack
       - wheel-gestures
 
-  '@nuxt-ignis/validation@0.7.0-dev.2(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.159.0)(rolldown@1.5.0)(typescript@6.0.3)(unplugin@3.7.0(@vitejs/devtools@0.8.3)(esbuild@0.28.2)(jiti@2.7.0)(rolldown@1.5.0)(rollup@4.70.2)(vite@8.4.2))':
+  '@nuxt-ignis/validation@0.7.0-dev.3(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.159.0)(rolldown@1.5.0)(typescript@6.0.3)(unplugin@3.7.0(@vitejs/devtools@0.8.3)(esbuild@0.28.2)(jiti@2.7.0)(rolldown@1.5.0)(rollup@4.70.2)(vite@8.4.2))':
     dependencies:
       '@nuxt/kit': 4.7.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.159.0)(rolldown@1.5.0)(unplugin@3.7.0(@vitejs/devtools@0.8.3)(esbuild@0.28.2)(jiti@2.7.0)(rolldown@1.5.0)(rollup@4.70.2)(vite@8.4.2))
       valibot: 1.5.0(typescript@6.0.3)
