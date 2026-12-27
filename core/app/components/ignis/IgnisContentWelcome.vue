@@ -15,7 +15,7 @@
     </h2>
     <div class="ignis-welcome-resources">
       <NuxtLink to="/_ignis-info" class="feature">Features Overview</NuxtLink>
-      <NuxtLink to="/_ignis-config" class="feature">Configuration Overview</NuxtLink>
+      <NuxtLink v-if="dev" :to="configRoute" class="feature">Configuration Overview</NuxtLink>
       <NuxtLink to="https://nuxt-ignis.com/" class="feature">Documentation &#x1F517;</NuxtLink>
     </div>
     <a href="https://github.com/AloisSeckar/nuxt-ignis" title="Nuxt Ignis on GitHub">
@@ -26,6 +26,10 @@
 
 <script setup lang="ts">
 const pages = !!useRuntimeConfig().public.ignis.config?.nuxt?.pages
+const dev = import.meta.dev
+
+// static route directly in template will cause built-time static validation error during production build (#210)
+const configRoute = '/_ignis-config'
 </script>
 
 <style scoped lang="css">

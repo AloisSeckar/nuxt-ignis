@@ -13,6 +13,7 @@ import { envValidate } from './utils/env-validate'
 import { checkForDuplicateModules } from './utils/duplicates'
 import { resolveUiPreset, resolveDbPreset, resolveFormsPreset, resolveValidationPreset } from './utils/presets'
 import { isDefaultActive, isUiActive, isDbActive, isFormsActive, isValidationActive, isContentActive, isUtilsActive } from './utils/activation'
+import { removeIgnisConfigPage } from './utils/diagnostics'
 
 declare module 'nuxt/schema' {
   interface IgnisPublicRuntimeConfig {
@@ -133,6 +134,11 @@ export default defineNuxtModule<IgnisOptions>({
 
     const nuxtOpts = nuxt.options as NuxtOptions & { ignis?: IgnisOptions }
     const ignisOpts = nuxtOpts.ignis || {}
+
+    // #210 - configuration diagnostics are development-only
+    nuxt.hook('pages:extend', (pages) => {
+      removeIgnisConfigPage(pages, nuxt.options.dev)
+    })
 
     // ensure proper runtime config type inference for modules that are NOT active
     const ignis = (nuxt.options.runtimeConfig.public.ignis ||= {}) as IgnisOptions

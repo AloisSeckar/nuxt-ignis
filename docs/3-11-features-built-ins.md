@@ -32,7 +32,7 @@ The page route starts with an underscore to avoid clashes with your own routes.
 
 ### Usage notice
 
-To display data on this page, Nuxt Ignis auto-generates `/public/_ignis-config.json` and `/public/_nuxt-config.json` on startup to hold the configuration that was used. Those files are not meant to be stored in Git and should be added into `.gitignore`.
+To display data on this page, Nuxt Ignis auto-generates `/public/_ignis-config.json` and `/public/_nuxt-config.json` on startup during development to hold the configuration that was used. Those files are not meant to be stored in Git and should be added into `.gitignore`. This feature is dev-only. The JSON files and the `/_ignis-config` route are removed from production builds to avoid disclosing configuration details.
 
 However, if you want to store the configuration for reference, there is no problem with doing so.
 

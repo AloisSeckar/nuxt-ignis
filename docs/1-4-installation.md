@@ -158,6 +158,8 @@ _nuxt-config.json
 <summary>Reason why</summary>
 
 Nuxt Ignis always creates `public/_ignis-config.json` and `public/_nuxt-config.json` files when done with resolving `nuxt.config.ts` to expose the actual configuration used for reference and potential debugging. As those files are re-generated automatically every time the app starts, it is not recommended to add it to Git. They _could_ be stored for reference but this might tempt devs to edit it manually which would have no effect and should cause unnecessary confusion. Since the files are JSONs, comments can't be included to add auto-generation warning.
+
+**NOTE:** These diagnostic JSON files and the `/_ignis-config` page are available only during development. Nuxt Ignis removes the generated JSON files and the diagnostics route from production builds.
 </details>
 
 7) Optionally replace default `app/app.vue` in fresh project (the file contains `<NuxtWelcome />` component) with the [Nuxt Ignis default](https://github.com/AloisSeckar/nuxt-ignis/blob/v0.7.0-dev.2/core/app/app.vue).

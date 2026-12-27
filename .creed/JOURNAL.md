@@ -10,6 +10,7 @@ Group entries under `## YYYY-MM-DD` headings with the newest day at the top (imm
 
 ## 2026-12-27
 
+- The env unit snapshots were stale after unified integration values allowed booleans or object settings; update external snapshots together and verify all env tests pass.
 - The maintainer approved widening the `mkdist@2.4.1` peer range to include `vue-sfc-transformer` 0.3, following unjs/mkdist#348; module builds were not run to verify compatibility.
 - Implemented unified integration config that toggles as `boolean | { enabled: boolean }`, while preserving integration-specific object settings and existing boolean configuration.
 - Keep the former module publisher's dev-version transitions in the new version-setting scripts, and update the installation example along with release links.

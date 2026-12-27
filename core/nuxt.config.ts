@@ -1,4 +1,4 @@
-import { writeFileSync, existsSync, mkdirSync } from 'fs'
+import { writeFileSync, unlinkSync, existsSync, mkdirSync } from 'fs'
 import { getIgnisFeaturesOverview } from './overview'
 
 // https://nuxt.com/docs/4.x/directory-structure/nuxt-config
@@ -47,15 +47,25 @@ export default defineNuxtConfig({
 
   hooks: {
     'ready'(nuxt) {
-      // write current config to file (for use in app)
+      // write current config to files (dev only)
       const outDir = './public'
       if (!existsSync(outDir)) {
         mkdirSync(outDir, { recursive: true })
       }
-      // resolved ignis configuration for quick reference
-      writeFileSync('./public/_ignis-config.json', JSON.stringify(nuxt.options.ignis, null, 2))
-      // full Nuxt config object for possible debugging
-      writeFileSync('./public/_nuxt-config.json', JSON.stringify(nuxt.options, null, 2))
+      const diagnosticsFiles = ['./public/_ignis-config.json', './public/_nuxt-config.json']
+      if (nuxt.options.dev) {
+        // resolved ignis configuration for quick reference
+        writeFileSync(diagnosticsFiles[0]!, JSON.stringify(nuxt.options.ignis, null, 2))
+        // full Nuxt config object for possible debugging
+        writeFileSync(diagnosticsFiles[1]!, JSON.stringify(nuxt.options, null, 2))
+      } else {
+        // #210 - remove diagnostics from production builds
+        diagnosticsFiles.forEach((file) => {
+          if (existsSync(file)) {
+            unlinkSync(file)
+          }
+        })
+      }
 
       // evaluate and display settings overview in console
       // (when placed into this hook, it will only run once)
