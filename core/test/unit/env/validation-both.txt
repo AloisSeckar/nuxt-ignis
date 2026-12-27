@@ -18,30 +18,14 @@
     },
   },
   "content": {
-    "content": {
-      "enabled": false,
-    },
-    "i18n": {
-      "default": "en",
-      "enabled": false,
-    },
-    "pslo": {
-      "content": false,
-      "enabled": false,
-    },
-    "seo": {
-      "enabled": false,
-      "staticsite": false,
-    },
-    "social": {
-      "enabled": false,
-      "url": "",
-    },
+    "content": false,
+    "i18n": false,
+    "pslo": false,
+    "seo": false,
+    "social": false,
   },
   "db": {
-    "neon": {
-      "enabled": false,
-    },
+    "neon": false,
     "supabase": {
       "enabled": false,
       "types": false,
@@ -59,14 +43,8 @@
     "vueuse": true,
   },
   "forms": {
-    "formkit": {
-      "config": "",
-      "default": "",
-      "enabled": false,
-    },
-    "vueform": {
-      "enabled": false,
-    },
+    "formkit": false,
+    "vueform": false,
   },
   "preset": {
     "db": "off",
@@ -81,14 +59,8 @@
     "ui": false,
   },
   "utils": {
-    "equipment": {
-      "composables": "",
-      "enabled": false,
-      "plugins": "",
-    },
-    "regexp": {
-      "enabled": false,
-    },
+    "equipment": false,
+    "regexp": false,
   },
   "validation": {
     "valibot": true,
