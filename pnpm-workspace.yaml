@@ -49,7 +49,7 @@ catalog:
   'cross-env': ^10.1.0
   'date-fns': 4.4.0
   'defu': 6.1.7
-  'elrh-cosca': 0.6.0
+  'elrh-cosca': 0.6.1
   'elrh-pslo': 1.1.6
   'eslint': ^10.16.0
   'magic-regexp': 0.11.3
@@ -93,6 +93,8 @@ minimumReleaseAgeExclude:
   - '@nuxt-ignis/validation'
   # exclusions for trusted Vue/Nuxt packages
   # and manually checked one-time exceptions
+  # build 2026-12-28
+  - 'elrh-cosca@0.6.1'
 
 allowBuilds:
   # allows node-gyp build of associated native binaries from local sources
