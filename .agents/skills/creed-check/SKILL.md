@@ -88,7 +88,7 @@ Additionally, for each item of `documented-facts` list, verify it is:
 
 For each temporary override (a rule marked with `<!-- TEMPORARY OVERRIDE of AgentCreed: ... -->` in the project-specific part of any `creed-file` or `linked-file`), verify it is:
 
-1. Still needed. If the AgentCreed-managed text it works around no longer has the flaw (e.g. after `agentcreed update`), add a question into `questions` asking whether to remove the override and its `[agentcreed]` item in `.creed/SUGGESTIONS.md`.
+1. Still needed. If the AgentCreed-managed text it works around no longer has the flaw (e.g. after `agentcreed setup`), add a question into `questions` asking whether to remove the override and its `[agentcreed]` item in `.creed/SUGGESTIONS.md`.
 2. Backed by an `[agentcreed]` item in `.creed/SUGGESTIONS.md`. If not, add a question into `questions` asking whether to log it there.
 3. Not conflicting with `security-boundaries`. If it does, security rules win; add a question into `questions` asking whether to remove it.
 

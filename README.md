@@ -20,7 +20,7 @@ See [CHANGELOG](https://nuxt-ignis.com/4-1-changelog.html) for the latest change
 npx nuxt-ignix setup
 ```
 
-2) Setup your `.env` to fit your project needs. 
+2) Set up your `.env` to fit your project needs.
 
 3) You are ready to build your next awesome project in Nuxt!
 

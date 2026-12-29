@@ -8,7 +8,7 @@ This project uses the `AgentCreed` methodology for AI-assisted software developm
 
 Always use the `creed-dev` skill when tasked to interact with the codebase.
 
-Lines `<!-- ↓↓↓ agentcreed ↓↓↓ -->` and `<!-- ↑↑↑ agentcreed ↑↑↑ -->` are structural markers, not instructions. Text between them is managed by AgentCreed and gets overwritten on `agentcreed setup` and `agentcreed update`: each file has a single managed block, project-specific content belongs AFTER `<!-- ↑↑↑ agentcreed ↑↑↑ -->`, and managed text must not be edited unless `AGENTS.md` allows it.
+Lines `<!-- ↓↓↓ agentcreed ↓↓↓ -->` and `<!-- ↑↑↑ agentcreed ↑↑↑ -->` are structural markers, not instructions. Text between them is managed by AgentCreed and gets overwritten on `agentcreed setup`: each file has a single managed block, project-specific content belongs AFTER `<!-- ↑↑↑ agentcreed ↑↑↑ -->`, and managed text must not be edited unless `AGENTS.md` allows it.
 
 Project-specific rules (outside AgentCreed-managed text) may intentionally override AgentCreed-managed rules, including rules in `SECURITY.md`. Always include any such rule in summary response.
 
@@ -58,19 +58,24 @@ Rules for `SUGGESTIONS.md` only:
 
 - Start every item with one of two tags:
   - `[local]` - the finding is caused by project-specific instructions (anything outside AgentCreed-managed text). Describe the issue and propose a fix. The user can fix it on his/her own.
-  - `[agentcreed]` - the finding has origin in AgentCreed-managed text (managed blocks of any file, shipped skills). Persistent fix must be made in AgentCreed repository. Append the item with the note `Report to AgentCreed repository.` and add a draft of a temporary local override: the exact rule text the user can place into the project-specific part of `AGENTS.md` (after the closing marker). Start the draft with the line `<!-- TEMPORARY OVERRIDE of AgentCreed: re-assess after the next agentcreed update and remove if fixed upstream -->`. Never apply the override yourself.
+  - `[agentcreed]` - the finding has origin in AgentCreed-managed text (managed blocks of any file, shipped skills). Persistent fix must be made in AgentCreed repository. Append the item with the note `Report to AgentCreed repository.` and add a draft of a temporary local override: the exact rule text the user can place into the project-specific part of `AGENTS.md` (after the closing marker). Start the draft with the line `<!-- TEMPORARY OVERRIDE of AgentCreed: re-assess after the next setup and remove if fixed upstream -->`. Never apply the override yourself.
 
 ## Journal
 
-- [JOURNAL.md](./.creed/JOURNAL.md) - open journal recording decisions made during conversations and lessons learned from troubles encountered during development and debugging.
+- [JOURNAL.md](./.creed/JOURNAL.md) - open journal recording lasting reasons behind non-obvious decisions and non-obvious pitfalls to avoid repeating.
 
 Rules for `JOURNAL.md`:
 
 - Consult `JOURNAL.md` on demand when investigating historical reasons, debugging issues or making design decisions, to avoid repeating past mistakes.
-- When a notable decision is made or a lesson is learned during development or debugging, add it to `JOURNAL.md` and notify the user.
+- Add an entry only when it serves one of two purposes:
+  - **Lasting "why"**: a non-obvious design, architecture, naming or policy decision whose reason might not be clear from the code a year later (e.g. trade-offs, rejected alternatives, external constraints).
+  - **Recurring pitfalls**: a non-obvious bug, tooling/environment quirk or debugging lesson that someone could easily hit again.
+- Do not log what was implemented (feature summaries, changelogs, domain specs or formulas), routine fixes (e.g. stale snapshots, standard refactors), one-off task approvals or temporary plans. When in doubt, consult the proposed entry with user first.
 - Group entries under `## YYYY-MM-DD` headings with the newest day at the top (immediately after `<!-- ↑↑↑ agentcreed ↑↑↑ -->`). If today's heading already exists, add to it; otherwise prepend a new heading.
-- Use unordered, unstructured bullet points (`- ...`). Keep each entry descriptive and short, not long prose.
+- Use unordered bullet points (`- ...`). Keep each entry to 1–2 short sentences focused on the reason or pitfall, not a task summary.
 - Before adding an entry, read `JOURNAL.md` to avoid duplicating an existing note.
+- Journal entries are permanent and must not be deleted once settled. Exception: if a decision changes on the same day as part of ongoing development or testing, erase the original entry and keep only the finalized decision.
+- Always notify user when adding an entry.
 
 <!-- ↑↑↑ agentcreed ↑↑↑ -->
 
@@ -127,4 +132,4 @@ Rules for `JOURNAL.md`:
 - Env variables follow the `NUXT_PUBLIC_IGNIS_<MODULE>_<KEY>` pattern and override `nuxt.config.ts` values.
 - Configs are merged with `defu()`; runtime gating is done via `useRuntimeConfig().public.ignis.*`.
 - When touching forms/validation/UI/db/content, check both `core/` (layer-level wiring) and `modules/<feature>/` (module implementation).
-- Do not try to verify solution by running tests or starting dev server. Do not build or deploy new versions of core package and/or modules. Only perform code changes and do a summary of them.
+- **Intentional project override of the creed-dev testing guidance:** Do not verify solutions by running tests or starting a dev server. Do not build or deploy new versions of the core package or modules. Only perform code changes and summarize them.

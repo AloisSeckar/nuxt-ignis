@@ -12,3 +12,4 @@ This file holds pending tasks only, as a numbered list. Resolved items are delet
 2. Remove the Vite v8 `dev.sourcemap` compatibility workaround in `core/modules/01-config.ts:107` after Nuxt compatibility is updated.
 3. Remove the Nuxt 4.4.4 `viteEnvironmentApi` compatibility workaround in `core/modules/02-features.ts:203` after Nuxt 4.4.5 or a patched replacement is integrated.
 4. Investigate the deprecated transitive dependency `@koa/router@12.0.2` reported by pnpm during workspace resolution.
+5. Complete the missing development setup instructions in `docs/5-1-contributing.md:17` under the TODO marker.
