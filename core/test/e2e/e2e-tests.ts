@@ -13,6 +13,27 @@ export async function testDemo(demo: string) {
     test('index page renders correctly', async () => {
       await testIndexPage(demo)
     })
+
+    if (demo === '01-01-default') {
+      test('native form controls inherit the surrounding font family', async () => {
+        const page = await createPage('/')
+        const mismatches = await page.evaluate(() => {
+          const parent = document.createElement('div')
+          parent.style.fontFamily = 'Georgia, serif'
+          document.body.append(parent)
+          const family = getComputedStyle(parent).fontFamily
+          const controls = ['input', 'button', 'textarea', 'select']
+          const different = controls.filter((tag) => {
+            const control = document.createElement(tag)
+            parent.append(control)
+            return getComputedStyle(control).fontFamily !== family
+          })
+          parent.remove()
+          return different
+        })
+        expect(mismatches).toEqual([])
+      })
+    }
   })
 }
 

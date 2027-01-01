@@ -26,6 +26,11 @@ html {
     box-sizing: inherit;
 }
 
+input, button, textarea, select {
+    /* browsers set their own font family on native controls (#220) */
+    font-family: inherit;
+}
+
 h1, h2, h3, h4, h5, h6 {
     /* sans-serif fonts are better for readability */
     font-family: sans-serif;
