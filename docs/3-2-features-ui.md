@@ -5,6 +5,8 @@ Nuxt Ignis contains following customizable UI related features:
 ## Default CSS file
 There is a default CSS file [`ignis.css`](https://github.com/AloisSeckar/nuxt-ignis/blob/v0.7.0-dev.2/modules/01-default/src/runtime/css/ignis.css) that is included in the project by default. It contains basic styling for the HTML apps based on good practices and recommendations.
 
+Native `input`, `button`, `textarea` and `select` elements inherit the font family of their parent. The default stylesheet leaves their font size and weight unchanged.
+
 You can disable its inclusion by setting the following environment variable:
 
 ```dotenv [.env]
